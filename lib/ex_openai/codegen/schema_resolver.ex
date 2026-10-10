@@ -273,6 +273,10 @@ defmodule ExOpenAI.Codegen.SchemaResolver do
         when is_list(members) and nullable != true ->
           members
 
+        %Schema{any_of: members, discriminator: nil, nullable: nullable}
+        when is_list(members) and nullable != true ->
+          members
+
         schema ->
           [schema]
       end)

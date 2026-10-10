@@ -85,7 +85,7 @@ defmodule ExOpenAI.Codegen.PathModuleGeneratorResponseSchemaTest do
            } = PathModuleGenerator.get_response_schema(op, "200", %{})
   end
 
-  test "get_response_schema handles inline anyOf members" do
+  test "get_response_schema flattens inline anyOf members into a union" do
     responses = %{
       "200" => %{
         content: %{
@@ -110,7 +110,7 @@ defmodule ExOpenAI.Codegen.PathModuleGeneratorResponseSchemaTest do
     op = %Operation{responses: responses}
 
     assert %Schema{
-             any_of: [
+             one_of: [
                %Schema{
                  type: "object",
                  properties: %{"status" => %Schema{type: "string"}}
