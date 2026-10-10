@@ -94,17 +94,50 @@ defmodule ExOpenAI.Codegen.SchemaResolver do
     case get_in(request_body.content || %{}, [content_type, "schema"]) do
       %{"$ref" => "#/components/schemas/" <> name} ->
         case Map.get(schemas, name) do
-          %Schema{} = schema -> resolve_schema(schema, schemas)
+          %Schema{} = schema -> resolve_request_schema(schema, schemas)
           _ -> nil
         end
 
       schema when is_map(schema) ->
-        "request_body" |> Schema.parse_schema(schema) |> resolve_schema(schemas)
+        "request_body" |> Schema.parse_schema(schema) |> resolve_request_schema(schemas)
 
       _ ->
         nil
     end
   end
+
+  # A union request body accepts the fields of every member. Only fields that
+  # every member requires stay required.
+  defp resolve_request_schema(%Schema{properties: nil} = schema, schemas) do
+    case schema.one_of || schema.any_of do
+      [_ | _] = members ->
+        members = Enum.map(members, &(&1 |> dereference(schemas) |> resolve_schema(schemas)))
+
+        %Schema{
+          schema
+          | type: "object",
+            properties: members |> Enum.map(&(&1.properties || %{})) |> Enum.reduce(&Map.merge/2),
+            required:
+              members
+              |> Enum.map(&MapSet.new(&1.required || []))
+              |> Enum.reduce(&MapSet.intersection/2)
+              |> Enum.sort(),
+            one_of: nil,
+            any_of: nil,
+            discriminator: nil
+        }
+
+      _ ->
+        resolve_schema(schema, schemas)
+    end
+  end
+
+  defp resolve_request_schema(schema, schemas), do: resolve_schema(schema, schemas)
+
+  defp dereference(%Schema{ref: "#/components/schemas/" <> name} = schema, schemas),
+    do: Map.get(schemas, name, schema)
+
+  defp dereference(schema, _schemas), do: schema
 
   @doc "Selects the request representation used by the generated function."
   def request_content_type(nil), do: "application/json"

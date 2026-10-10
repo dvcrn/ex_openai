@@ -148,6 +148,58 @@ defmodule ExOpenAI.Codegen.SchemaResolverTest do
       assert resolved == schema
     end
 
+    # Excerpt of HostedEnvironmentFileParam, the request body of
+    # POST /agents/environments/{environment_id}/files.
+    test "merges union members and keeps only fields every member requires" do
+      schemas = %{
+        "HostedEnvironmentFileParam" => %Schema{
+          one_of: [
+            %Schema{ref: "#/components/schemas/HostedEnvironmentFileParamFileId"},
+            %Schema{ref: "#/components/schemas/HostedEnvironmentFileParamInline"}
+          ],
+          discriminator: %{property_name: "type", mapping: %{}}
+        },
+        "HostedEnvironmentFileParamFileId" => %Schema{
+          type: "object",
+          properties: %{
+            "type" => %Schema{type: "string", enum: ["file_id"]},
+            "file_id" => %Schema{type: "string"},
+            "path" => %Schema{type: "string"}
+          },
+          required: ["type", "file_id", "path"]
+        },
+        "HostedEnvironmentFileParamInline" => %Schema{
+          type: "object",
+          properties: %{
+            "type" => %Schema{type: "string", enum: ["inline"]},
+            "data" => %Schema{type: "string"},
+            "path" => %Schema{type: "string"}
+          },
+          required: ["type", "data", "path"]
+        }
+      }
+
+      request_body = %{
+        content: %{
+          "application/json" => %{
+            "schema" => %{"$ref" => "#/components/schemas/HostedEnvironmentFileParam"}
+          }
+        }
+      }
+
+      assert %Schema{type: "object", one_of: nil, discriminator: nil} =
+               resolved = SchemaResolver.get_request_body_schema(request_body, schemas)
+
+      assert resolved.properties |> Map.keys() |> Enum.sort() == [
+               "data",
+               "file_id",
+               "path",
+               "type"
+             ]
+
+      assert resolved.required == ["path", "type"]
+    end
+
     test "returns nil when schema not found in schemas map" do
       request_body = %{
         content: %{
