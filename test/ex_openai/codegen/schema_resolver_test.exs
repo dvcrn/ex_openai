@@ -198,6 +198,7 @@ defmodule ExOpenAI.Codegen.SchemaResolverTest do
              ]
 
       assert resolved.required == ["path", "type"]
+      assert resolved.properties["type"].enum == ["file_id", "inline"]
     end
 
     test "returns nil when schema not found in schemas map" do

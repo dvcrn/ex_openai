@@ -189,7 +189,7 @@ For `/completions`, the body is required, so its required properties become posi
 - `SchemaResolver.resolve_schema/2` merges properties and required fields from object `allOf` members into one object schema.
 - `oneOf` and `anyOf` retain their alternatives and become Elixir union types. An Elixir union does not enforce JSON Schema's distinction between matching exactly one alternative and matching at least one.
 
-A `oneOf` or `anyOf` request body is merged into one object: the function accepts every member's properties, and only properties that all members require stay required.
+A `oneOf` or `anyOf` request body is merged into one object: the function accepts every member's properties, and only properties that all members require stay required. A property the members define differently accepts either definition, and differing enums of the same type are combined.
 
 The resolver handles both component references and inline request schemas. It also selects the representation used by the generated request. When both multipart and JSON are offered, it selects multipart, so the argument schema and the HTTP encoding describe the same request.
 

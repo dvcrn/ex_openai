@@ -59,6 +59,15 @@ defmodule ExOpenAI.ReleaseRegressionTest do
 
     assert_receive {:request, :post, "/agents/environments/env_1/files", body, _, []}
     assert Enum.sort(body) == [file_id: "file_1", path: "/data/input.csv", type: :file_id]
+
+    ExOpenAI.Agents.create_agent_environment_file("env_1",
+      type: :inline,
+      data: "a,b\n",
+      path: "/data/inline.csv"
+    )
+
+    assert_receive {:request, :post, "/agents/environments/env_1/files", body, _, []}
+    assert Enum.sort(body) == [data: "a,b\n", path: "/data/inline.csv", type: :inline]
   end
 
   test "array and object query filters use bracketed keys" do

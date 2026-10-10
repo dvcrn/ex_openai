@@ -899,15 +899,13 @@ defmodule ExOpenAI.Agents do
       The absolute destination path inside `/workspace`.
       Constraints: minLength: 1, maxLength: 4096
 
-    * `type` - **optional** - `:file_id | String.t()`
-      The type of the object. Always `file_id`.
-      Allowed values: `"file_id"`
-      Default: `"file_id"`
+    * `type` - **optional** - `:file_id | :inline | String.t()`
+      Allowed values: `"file_id"`, `"inline"`
     """
     (
       @type create_agent_environment_file_opt() ::
               ((({:data, String.t()} | {:file_id, String.t()}) | {:path, String.t()})
-               | {:type, :file_id | String.t()})
+               | {:type, (:file_id | :inline) | String.t()})
               | ExOpenAI.request_option()
       @spec create_agent_environment_file(
               environment_id :: String.t(),

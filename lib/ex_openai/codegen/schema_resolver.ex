@@ -107,7 +107,8 @@ defmodule ExOpenAI.Codegen.SchemaResolver do
   end
 
   # A union request body accepts the fields of every member. Only fields that
-  # every member requires stay required.
+  # every member requires stay required. A field the members define differently
+  # accepts either definition.
   defp resolve_request_schema(%Schema{properties: nil} = schema, schemas) do
     case schema.one_of || schema.any_of do
       [_ | _] = members ->
@@ -116,7 +117,12 @@ defmodule ExOpenAI.Codegen.SchemaResolver do
         %Schema{
           schema
           | type: "object",
-            properties: members |> Enum.map(&(&1.properties || %{})) |> Enum.reduce(&Map.merge/2),
+            properties:
+              members
+              |> Enum.map(&(&1.properties || %{}))
+              |> Enum.reduce(
+                &Map.merge(&2, &1, fn _name, left, right -> merge_property(left, right) end)
+              ),
             required:
               members
               |> Enum.map(&MapSet.new(&1.required || []))
@@ -133,6 +139,22 @@ defmodule ExOpenAI.Codegen.SchemaResolver do
   end
 
   defp resolve_request_schema(schema, schemas), do: resolve_schema(schema, schemas)
+
+  defp merge_property(same, same), do: same
+
+  defp merge_property(%Schema{type: type, enum: [_ | _] = left} = schema, %Schema{
+         type: type,
+         enum: [_ | _] = right
+       }),
+       do: %Schema{
+         schema
+         | enum: Enum.uniq(left ++ right),
+           description: nil,
+           default: nil,
+           raw: nil
+       }
+
+  defp merge_property(left, right), do: %Schema{one_of: [left, right]}
 
   defp dereference(%Schema{ref: "#/components/schemas/" <> name} = schema, schemas),
     do: Map.get(schemas, name, schema)
