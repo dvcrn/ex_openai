@@ -261,7 +261,7 @@ list(String.t())
 integer() | nil
 ```
 
-The nullable wrapper comes from the schema's `nullable` flag. An explicit JSON Schema `type: "null"` also becomes `nil`. It must remain a specific union member: `String.t() | any()` would allow every value and lose the intended constraint.
+The nullable wrapper comes from the schema's `nullable` flag, which the parser also sets for an OpenAPI 3.1 type list such as `["string", "null"]`. An explicit JSON Schema `type: "null"` also becomes `nil`. It must remain a specific union member: `String.t() | any()` would allow every value and lose the intended constraint.
 
 For an enum, the generator joins literal atoms with `|`. For a reference, it builds a remote type call:
 

@@ -47,8 +47,10 @@ Otherwise they remain available through keyword options.
 | component reference | `ExOpenAI.Components.Name.t()` |
 | `anyOf` or `oneOf` | Union of the member types |
 
-`nullable: true` adds `nil`. An explicit `type: "null"` also contributes `nil`
-when it appears inside a union.
+`nullable: true` adds `nil`. An OpenAPI 3.1 type list such as
+`["string", "null"]` is parsed as a nullable `string`, and `null` is removed from
+its enum values. An explicit `type: "null"` also contributes `nil` when it
+appears inside a union.
 
 `schema_to_input_typespec/2` emits input types. These use component `input()`
 types, allow atom-keyed maps, accept strings for enum inputs, and represent file

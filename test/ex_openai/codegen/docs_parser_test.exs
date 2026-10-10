@@ -508,6 +508,54 @@ defmodule ExOpenAI.Codegen.DocsParserTest do
     end
   end
 
+  describe "OpenAPI 3.1 nullable types" do
+    # Excerpts of DecisionRequest.safety_identifier and CreateImageRequest.style.
+    @nullable_yaml """
+    openapi: 3.1.0
+    components:
+      schemas:
+        DecisionRequest:
+          type: object
+          properties:
+            safety_identifier:
+              type:
+                - string
+                - "null"
+              minLength: 0
+              maxLength: 128
+        CreateImageRequest:
+          type: object
+          properties:
+            style:
+              type:
+                - string
+                - "null"
+              enum:
+                - vivid
+                - natural
+                - null
+              example: vivid
+              deprecated: true
+    paths: {}
+    """
+
+    test "type lists with null become a nullable single type" do
+      %{components: components} = DocsParser.get_documentation(@nullable_yaml)
+
+      assert %Schema{type: "string", nullable: true, enum: nil} =
+               components["DecisionRequest"].properties["safety_identifier"]
+
+      assert %Schema{type: "string", nullable: true, enum: ["vivid", "natural"]} =
+               components["CreateImageRequest"].properties["style"]
+    end
+
+    # docs.yaml only has multi-type lists inside `not` clauses, none with null.
+    test "type lists with several non-null types stay untyped" do
+      schema = Schema.parse_schema("value", %{"type" => ["string", "boolean", "null"]})
+      assert %Schema{type: nil, nullable: true} = schema
+    end
+  end
+
   describe "error handling" do
     test "raises on invalid YAML" do
       invalid_yaml = """

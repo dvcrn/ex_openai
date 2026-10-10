@@ -76,13 +76,15 @@ defmodule ExOpenAI.Codegen.DocsParser.Schema do
   """
   @spec parse_schema(String.t(), map()) :: t()
   def parse_schema(name, data) when is_map(data) do
+    {type, enum, nullable} = normalize_nullability(data)
+
     %__MODULE__{
       name: name,
-      type: data["type"],
+      type: type,
       description: data["description"],
       properties: parse_properties(data["properties"]),
       required: data["required"],
-      enum: data["enum"],
+      enum: enum,
       all_of: parse_schema_array(data["allOf"]),
       one_of: parse_schema_array(data["oneOf"]),
       any_of: parse_schema_array(data["anyOf"]),
@@ -92,7 +94,7 @@ defmodule ExOpenAI.Codegen.DocsParser.Schema do
       additional_properties: data["additionalProperties"],
       example: data["example"],
       default: data["default"],
-      nullable: data["nullable"],
+      nullable: nullable,
       discriminator: normalize_discriminator(data["discriminator"]),
       read_only: data["readOnly"],
       write_only: data["writeOnly"],
@@ -100,6 +102,22 @@ defmodule ExOpenAI.Codegen.DocsParser.Schema do
       raw: data
     }
   end
+
+  # OpenAPI 3.1 expresses nullability as a type list such as `["string", "null"]`,
+  # and an enum on such a type also lists `null`. Lists with more than one
+  # non-null type have no single base type and stay untyped.
+  @spec normalize_nullability(map()) :: {String.t() | nil, [any()] | nil, boolean() | nil}
+  defp normalize_nullability(%{"type" => types} = data) when is_list(types) do
+    nullable = if "null" in types, do: true, else: data["nullable"]
+    enum = if is_list(data["enum"]), do: List.delete(data["enum"], nil), else: data["enum"]
+
+    case List.delete(types, "null") do
+      [type] -> {type, enum, nullable}
+      _ -> {nil, enum, nullable}
+    end
+  end
+
+  defp normalize_nullability(data), do: {data["type"], data["enum"], data["nullable"]}
 
   # Parse properties recursively
   defp parse_properties(nil), do: nil
