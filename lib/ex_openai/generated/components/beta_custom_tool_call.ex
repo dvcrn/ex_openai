@@ -10,6 +10,9 @@ defmodule ExOpenAI.Components.BetaCustomToolCall do
   * `:agent` - **optional** - `ExOpenAI.Components.BetaAgentTag.t() | nil`
     The agent that produced this item.
 
+  * `:async` - **optional** - `boolean()`
+    Whether the custom tool call runs asynchronously.
+
   * `:call_id` - **required** - `String.t()`
     An identifier used to map this custom tool call to a tool call output.
 
@@ -34,6 +37,7 @@ defmodule ExOpenAI.Components.BetaCustomToolCall do
   @type t() :: %{
           __struct__: __MODULE__,
           agent: (ExOpenAI.Components.BetaAgentTag.t() | nil) | nil,
+          async: boolean() | nil,
           call_id: String.t(),
           caller: (ExOpenAI.Components.BetaToolCallCaller.t() | nil) | nil,
           id: String.t() | nil,
@@ -47,6 +51,7 @@ defmodule ExOpenAI.Components.BetaCustomToolCall do
           t()
           | %{
               optional(:agent) => ExOpenAI.Components.BetaAgentTag.input() | nil,
+              optional(:async) => boolean(),
               required(:call_id) => String.t(),
               optional(:caller) => ExOpenAI.Components.BetaToolCallCaller.input() | nil,
               optional(:id) => String.t(),
@@ -55,5 +60,5 @@ defmodule ExOpenAI.Components.BetaCustomToolCall do
               optional(:namespace) => String.t(),
               required(:type) => :custom_tool_call | String.t()
             }
-  defstruct [:agent, :call_id, :caller, :id, :input, :name, :namespace, :type]
+  defstruct [:agent, :async, :call_id, :caller, :id, :input, :name, :namespace, :type]
 end

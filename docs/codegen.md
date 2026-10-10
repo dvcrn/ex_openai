@@ -88,7 +88,7 @@ The parser preserves a `$ref` as a reference. Resolving it is a later operation,
 
 The overlay keeps API-specific corrections outside the generic parser and generators.
 Each entry names an existing map with a `target` list and declares new fields in
-`add`. For example, the transcription correction adds `text/plain` under the
+`add`. For example, an entry can add a `text/plain` response under an
 operation's successful response content while retaining its JSON schema.
 
 `SchemaOverlay.apply!/2` requires every target to exist and every added field to

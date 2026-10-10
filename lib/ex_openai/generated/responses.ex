@@ -4,16 +4,20 @@ defmodule ExOpenAI.Responses do
   """
   (
     @doc """
-    Creates a model response. Provide [text](https://platform.openai.com/docs/guides/text) or
-    [image](https://platform.openai.com/docs/guides/images) inputs to generate [text](https://platform.openai.com/docs/guides/text)
-    or [JSON](https://platform.openai.com/docs/guides/structured-outputs) outputs. Have the model call
-    your own [custom code](https://platform.openai.com/docs/guides/function-calling) or use built-in
-    [tools](https://platform.openai.com/docs/guides/tools) like [web search](https://platform.openai.com/docs/guides/tools-web-search)
-    or [file search](https://platform.openai.com/docs/guides/tools-file-search) to use your own data
+    Create a model response
+
+    Creates a model response. Provide [text](https://developers.openai.com/api/docs/guides/text) or
+    [image](https://developers.openai.com/api/docs/guides/images-vision) inputs to generate [text](https://developers.openai.com/api/docs/guides/text)
+    or [JSON](https://developers.openai.com/api/docs/guides/structured-outputs) outputs. Have the model call
+    your own [custom code](https://developers.openai.com/api/docs/guides/function-calling) or use built-in
+    [tools](https://developers.openai.com/api/docs/guides/tools) like [web search](https://developers.openai.com/api/docs/guides/tools-web-search)
+    or [file search](https://developers.openai.com/api/docs/guides/tools-file-search) to use your own data
     as input for the model's response.
 
 
     ## Options
+
+    * `access_programs` - **optional** - `ExOpenAI.Components.AccessProgramsParam.input()`
 
     * `background` - **optional** - `boolean() | nil`
 
@@ -34,9 +38,9 @@ defmodule ExOpenAI.Responses do
     * `metadata` - **optional** - `ExOpenAI.Components.Metadata.input()`
 
     * `model` - **optional** - `ExOpenAI.Components.ModelIdsResponses.input()`
-      Model ID used to generate the response, like `gpt-4o` or `o3`. OpenAI
+      Model ID used to generate the response, like `gpt-6-astra`. OpenAI
     offers a wide range of models with different capabilities, performance
-    characteristics, and price points. Refer to the [model guide](https://platform.openai.com/docs/models)
+    characteristics, and price points. Refer to the [model guide](https://developers.openai.com/api/docs/models)
     to browse and compare available models.
 
     * `moderation` - **optional** - `ExOpenAI.Components.ModerationParam.input() | nil`
@@ -49,7 +53,7 @@ defmodule ExOpenAI.Responses do
 
     * `prompt_cache_key` - **optional** - `String.t() | nil`
 
-    * `prompt_cache_options` - **optional** - `ExOpenAI.Components.PromptCacheOptionsParam.input()`
+    * `prompt_cache_options` - **optional** - `ExOpenAI.Components.ResponsePromptCacheOptionsParam.input()`
 
     * `prompt_cache_retention` - **optional** - `:in_memory | :"24h" | String.t() | nil`
 
@@ -57,7 +61,7 @@ defmodule ExOpenAI.Responses do
 
     * `safety_identifier` - **optional** - `String.t() | nil`
 
-    * `service_tier` - **optional** - `ExOpenAI.Components.ServiceTier.input()`
+    * `service_tier` - **optional** - `ExOpenAI.Components.ServiceTierResponses.input()`
 
     * `store` - **optional** - `boolean() | nil`
 
@@ -84,15 +88,17 @@ defmodule ExOpenAI.Responses do
 
     * `truncation` - **optional** - `:auto | :disabled | String.t() | nil`
 
-    * `user` - **optional** - `String.t()`
+    * `user` - **optional** - `String.t() | nil`
       This field is being replaced by `safety_identifier` and `prompt_cache_key`. Use `prompt_cache_key` instead to maintain caching optimizations.
     A stable identifier for your end-users.
-    Used to boost cache hit rates by better bucketing similar requests and  to help OpenAI detect and prevent abuse. [Learn more](https://platform.openai.com/docs/guides/safety-best-practices#safety-identifiers).
+    Used to boost cache hit rates by better bucketing similar requests and  to help OpenAI detect and prevent abuse. [Learn more](https://developers.openai.com/api/docs/guides/safety-best-practices#implement-safety-identifiers).
       Example: `"user-1234"`
     """
     (
       @type create_response_opt() ::
-              (((((((((((((((((((((((((((((({:background, boolean() | nil}
+              ((((((((((((((((((((((((((((((({:access_programs,
+                                              ExOpenAI.Components.AccessProgramsParam.input()}
+                                             | {:background, boolean() | nil})
                                             | {:context_management,
                                                list(
                                                  ExOpenAI.Components.ContextManagementParam.input()
@@ -115,12 +121,12 @@ defmodule ExOpenAI.Responses do
                                 | {:prompt, ExOpenAI.Components.Prompt.input()})
                                | {:prompt_cache_key, String.t() | nil})
                               | {:prompt_cache_options,
-                                 ExOpenAI.Components.PromptCacheOptionsParam.input()})
+                                 ExOpenAI.Components.ResponsePromptCacheOptionsParam.input()})
                              | {:prompt_cache_retention,
                                 ((:in_memory | :"24h") | String.t()) | nil})
                             | {:reasoning, ExOpenAI.Components.Reasoning.input() | nil})
                            | {:safety_identifier, String.t() | nil})
-                          | {:service_tier, ExOpenAI.Components.ServiceTier.input()})
+                          | {:service_tier, ExOpenAI.Components.ServiceTierResponses.input()})
                          | {:store, boolean() | nil})
                         | {:stream, boolean() | nil})
                        | {:stream_options, ExOpenAI.Components.ResponseStreamOptions.input()})
@@ -131,7 +137,7 @@ defmodule ExOpenAI.Responses do
                   | {:top_logprobs, integer()})
                  | {:top_p, number() | nil})
                 | {:truncation, ((:auto | :disabled) | String.t()) | nil})
-               | {:user, String.t()})
+               | {:user, String.t() | nil})
               | ExOpenAI.request_option()
       @spec create_response(opts :: [create_response_opt()]) ::
               {:ok, ExOpenAI.Components.Response.t() | reference()} | {:error, any()}
@@ -145,6 +151,7 @@ defmodule ExOpenAI.Responses do
 
       optional_body_params =
         Keyword.take(opts, [
+          :access_programs,
           :background,
           :context_management,
           :conversation,
@@ -182,6 +189,7 @@ defmodule ExOpenAI.Responses do
 
       optional_params_to_drop =
         [
+          :access_programs,
           :background,
           :context_management,
           :conversation,
@@ -250,9 +258,11 @@ defmodule ExOpenAI.Responses do
 
   (
     @doc """
+    Compact conversation
+
     Compact a conversation. Returns a compacted response object.
 
-    Learn when and how to compact long-running conversations in the [conversation state guide](https://platform.openai.com/docs/guides/conversation-state#managing-the-context-window). For ZDR-compatible compaction details, see [Compaction (advanced)](https://platform.openai.com/docs/guides/conversation-state#compaction-advanced).
+    Learn when and how to compact long-running conversations in the [conversation state guide](https://developers.openai.com/api/docs/guides/conversation-state#managing-the-context-window). For ZDR-compatible compaction details, see [Compaction (advanced)](https://developers.openai.com/api/docs/guides/conversation-state#compaction-advanced).
 
     ## Options
 
@@ -346,9 +356,11 @@ defmodule ExOpenAI.Responses do
 
   (
     @doc """
+    Compact conversation
+
     Compact a conversation. Returns a compacted response object.
 
-    Learn when and how to compact long-running conversations in the [conversation state guide](https://platform.openai.com/docs/guides/conversation-state#managing-the-context-window). For ZDR-compatible compaction details, see [Compaction (advanced)](https://platform.openai.com/docs/guides/conversation-state#compaction-advanced).
+    Learn when and how to compact long-running conversations in the [conversation state guide](https://developers.openai.com/api/docs/guides/conversation-state#managing-the-context-window). For ZDR-compatible compaction details, see [Compaction (advanced)](https://developers.openai.com/api/docs/guides/conversation-state#compaction-advanced).
 
     ## Options
 
@@ -462,6 +474,8 @@ defmodule ExOpenAI.Responses do
 
   (
     @doc """
+    Get input token counts
+
     Returns input token counts of the request.
 
     Returns an object with `object` set to `response.input_tokens` and an `input_tokens` count.
@@ -579,6 +593,8 @@ defmodule ExOpenAI.Responses do
 
   (
     @doc """
+    Get input token counts
+
     Returns input token counts of the request.
 
     Returns an object with `object` set to `response.input_tokens` and an `input_tokens` count.
@@ -716,6 +732,8 @@ defmodule ExOpenAI.Responses do
 
   (
     @doc """
+    Delete a model response
+
     Deletes a model response with the given ID.
 
 
@@ -727,7 +745,13 @@ defmodule ExOpenAI.Responses do
     (
       @type delete_response_opt() :: ExOpenAI.request_option()
       @spec delete_response(response_id :: String.t(), opts :: [delete_response_opt()]) ::
-              {:ok, term()} | {:error, any()}
+              {:ok,
+               %{
+                 required(:deleted) => boolean(),
+                 required(:id) => String.t(),
+                 required(:object) => :"response.deleted"
+               }}
+              | {:error, any()}
     )
 
     def delete_response(response_id, opts \\ []) do
@@ -742,7 +766,21 @@ defmodule ExOpenAI.Responses do
       opts = Keyword.drop(opts, optional_params_to_drop)
 
       convert_response = fn response ->
-        ExOpenAI.Codegen.ResponseConverter.convert_response(response, nil)
+        ExOpenAI.Codegen.ResponseConverter.convert_response(
+          response,
+          %ExOpenAI.Codegen.DocsParser.Schema{
+            type: "object",
+            properties: %{
+              "deleted" => %ExOpenAI.Codegen.DocsParser.Schema{type: "boolean"},
+              "id" => %ExOpenAI.Codegen.DocsParser.Schema{type: "string"},
+              "object" => %ExOpenAI.Codegen.DocsParser.Schema{
+                type: "string",
+                enum: ["response.deleted"]
+              }
+            },
+            required: ["object", "deleted", "id"]
+          }
+        )
       end
 
       nil
@@ -760,6 +798,8 @@ defmodule ExOpenAI.Responses do
 
   (
     @doc """
+    Get a model response
+
     Retrieves a model response with the given ID.
 
 
@@ -777,7 +817,7 @@ defmodule ExOpenAI.Responses do
     * `:stream` - **optional** - `boolean()`
       If set to true, the model response data will be streamed to the client
     as it is generated using [server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events#Event_stream_format).
-    See the [Streaming section below](https://platform.openai.com/docs/api-reference/responses-streaming)
+    See the [Streaming section below](https://developers.openai.com/api/reference/resources/responses/streaming-events)
     for more information.
 
     * `:starting_after` - **optional** - `integer()`
@@ -852,9 +892,11 @@ defmodule ExOpenAI.Responses do
 
   (
     @doc """
+    Cancel a response
+
     Cancels a model response with the given ID. Only responses created with
     the `background` parameter set to `true` can be cancelled.
-    [Learn more](https://platform.openai.com/docs/guides/background).
+    [Learn more](https://developers.openai.com/api/docs/guides/background).
 
 
     ## Parameters
@@ -901,9 +943,11 @@ defmodule ExOpenAI.Responses do
 
   (
     @doc """
+    Cancel a response
+
     Cancels a model response with the given ID. Only responses created with
     the `background` parameter set to `true` can be cancelled.
-    [Learn more](https://platform.openai.com/docs/guides/background).
+    [Learn more](https://developers.openai.com/api/docs/guides/background).
 
 
     ## Parameters
@@ -972,6 +1016,8 @@ defmodule ExOpenAI.Responses do
 
   (
     @doc """
+    List input items
+
     Returns a list of input items for a given response.
 
     ## Parameters
@@ -1045,6 +1091,8 @@ defmodule ExOpenAI.Responses do
 
   (
     @doc """
+    List input items
+
     Returns a list of input items for a given response.
 
     ## Parameters
@@ -1138,6 +1186,8 @@ defmodule ExOpenAI.Responses do
 
   (
     @doc """
+    Delete a model response
+
     Deletes a model response with the given ID.
 
 
@@ -1156,7 +1206,13 @@ defmodule ExOpenAI.Responses do
               {:"openai-beta", list(:"responses_multi_agent=v1" | String.t())}
               | ExOpenAI.request_option()
       @spec beta_delete_response(response_id :: String.t(), opts :: [beta_delete_response_opt()]) ::
-              {:ok, term()} | {:error, any()}
+              {:ok,
+               %{
+                 required(:deleted) => boolean(),
+                 required(:id) => String.t(),
+                 required(:object) => :"response.deleted"
+               }}
+              | {:error, any()}
     )
 
     def beta_delete_response(response_id, opts \\ []) do
@@ -1186,7 +1242,21 @@ defmodule ExOpenAI.Responses do
       opts = Keyword.drop(opts, optional_params_to_drop)
 
       convert_response = fn response ->
-        ExOpenAI.Codegen.ResponseConverter.convert_response(response, nil)
+        ExOpenAI.Codegen.ResponseConverter.convert_response(
+          response,
+          %ExOpenAI.Codegen.DocsParser.Schema{
+            type: "object",
+            properties: %{
+              "deleted" => %ExOpenAI.Codegen.DocsParser.Schema{type: "boolean"},
+              "id" => %ExOpenAI.Codegen.DocsParser.Schema{type: "string"},
+              "object" => %ExOpenAI.Codegen.DocsParser.Schema{
+                type: "string",
+                enum: ["response.deleted"]
+              }
+            },
+            required: ["object", "deleted", "id"]
+          }
+        )
       end
 
       nil
@@ -1204,6 +1274,8 @@ defmodule ExOpenAI.Responses do
 
   (
     @doc """
+    Get a model response
+
     Retrieves a model response with the given ID.
 
 
@@ -1221,7 +1293,7 @@ defmodule ExOpenAI.Responses do
     * `:stream` - **optional** - `boolean()`
       If set to true, the model response data will be streamed to the client
     as it is generated using [server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events#Event_stream_format).
-    See the [Streaming section below](https://platform.openai.com/docs/api-reference/responses-streaming)
+    See the [Streaming section below](https://developers.openai.com/api/reference/resources/responses/streaming-events)
     for more information.
 
     * `:starting_after` - **optional** - `integer()`
@@ -1315,16 +1387,20 @@ defmodule ExOpenAI.Responses do
 
   (
     @doc """
-    Creates a model response. Provide [text](https://platform.openai.com/docs/guides/text) or
-    [image](https://platform.openai.com/docs/guides/images) inputs to generate [text](https://platform.openai.com/docs/guides/text)
-    or [JSON](https://platform.openai.com/docs/guides/structured-outputs) outputs. Have the model call
-    your own [custom code](https://platform.openai.com/docs/guides/function-calling) or use built-in
-    [tools](https://platform.openai.com/docs/guides/tools) like [web search](https://platform.openai.com/docs/guides/tools-web-search)
-    or [file search](https://platform.openai.com/docs/guides/tools-file-search) to use your own data
+    Create a model response
+
+    Creates a model response. Provide [text](https://developers.openai.com/api/docs/guides/text) or
+    [image](https://developers.openai.com/api/docs/guides/images-vision) inputs to generate [text](https://developers.openai.com/api/docs/guides/text)
+    or [JSON](https://developers.openai.com/api/docs/guides/structured-outputs) outputs. Have the model call
+    your own [custom code](https://developers.openai.com/api/docs/guides/function-calling) or use built-in
+    [tools](https://developers.openai.com/api/docs/guides/tools) like [web search](https://developers.openai.com/api/docs/guides/tools-web-search)
+    or [file search](https://developers.openai.com/api/docs/guides/tools-file-search) to use your own data
     as input for the model's response.
 
 
     ## Options
+
+    * `access_programs` - **optional** - `ExOpenAI.Components.BetaAccessProgramsParam.input()`
 
     * `background` - **optional** - `boolean() | nil`
 
@@ -1345,9 +1421,9 @@ defmodule ExOpenAI.Responses do
     * `metadata` - **optional** - `ExOpenAI.Components.BetaMetadata.input()`
 
     * `model` - **optional** - `ExOpenAI.Components.BetaModelIdsResponses.input()`
-      Model ID used to generate the response, like `gpt-4o` or `o3`. OpenAI
+      Model ID used to generate the response, like `gpt-6-astra`. OpenAI
     offers a wide range of models with different capabilities, performance
-    characteristics, and price points. Refer to the [model guide](https://platform.openai.com/docs/models)
+    characteristics, and price points. Refer to the [model guide](https://developers.openai.com/api/docs/models)
     to browse and compare available models.
 
     * `moderation` - **optional** - `ExOpenAI.Components.BetaModerationParam.input() | nil`
@@ -1362,7 +1438,7 @@ defmodule ExOpenAI.Responses do
 
     * `prompt_cache_key` - **optional** - `String.t() | nil`
 
-    * `prompt_cache_options` - **optional** - `ExOpenAI.Components.BetaPromptCacheOptionsParam.input()`
+    * `prompt_cache_options` - **optional** - `ExOpenAI.Components.BetaResponsePromptCacheOptionsParam.input()`
 
     * `prompt_cache_retention` - **optional** - `:in_memory | :"24h" | String.t() | nil`
 
@@ -1370,7 +1446,7 @@ defmodule ExOpenAI.Responses do
 
     * `safety_identifier` - **optional** - `String.t() | nil`
 
-    * `service_tier` - **optional** - `ExOpenAI.Components.BetaServiceTier.input()`
+    * `service_tier` - **optional** - `ExOpenAI.Components.BetaServiceTierResponses.input()`
 
     * `store` - **optional** - `boolean() | nil`
 
@@ -1397,10 +1473,10 @@ defmodule ExOpenAI.Responses do
 
     * `truncation` - **optional** - `:auto | :disabled | String.t() | nil`
 
-    * `user` - **optional** - `String.t()`
+    * `user` - **optional** - `String.t() | nil`
       This field is being replaced by `safety_identifier` and `prompt_cache_key`. Use `prompt_cache_key` instead to maintain caching optimizations.
     A stable identifier for your end-users.
-    Used to boost cache hit rates by better bucketing similar requests and  to help OpenAI detect and prevent abuse. [Learn more](https://platform.openai.com/docs/guides/safety-best-practices#safety-identifiers).
+    Used to boost cache hit rates by better bucketing similar requests and  to help OpenAI detect and prevent abuse. [Learn more](https://developers.openai.com/api/docs/guides/safety-best-practices#implement-safety-identifiers).
       Example: `"user-1234"`
 
     * `:openai-beta` - **optional** - `list(:"responses_multi_agent=v1" | String.t())`
@@ -1408,8 +1484,10 @@ defmodule ExOpenAI.Responses do
     """
     (
       @type beta_create_response_opt() ::
-              (((((((((((((((((((((((((((((((({:"openai-beta",
-                                               list(:"responses_multi_agent=v1" | String.t())}
+              ((((((((((((((((((((((((((((((((({:"openai-beta",
+                                                list(:"responses_multi_agent=v1" | String.t())}
+                                               | {:access_programs,
+                                                  ExOpenAI.Components.BetaAccessProgramsParam.input()})
                                               | {:background, boolean() | nil})
                                              | {:context_management,
                                                 list(
@@ -1437,12 +1515,12 @@ defmodule ExOpenAI.Responses do
                                 | {:prompt, ExOpenAI.Components.BetaPrompt.input()})
                                | {:prompt_cache_key, String.t() | nil})
                               | {:prompt_cache_options,
-                                 ExOpenAI.Components.BetaPromptCacheOptionsParam.input()})
+                                 ExOpenAI.Components.BetaResponsePromptCacheOptionsParam.input()})
                              | {:prompt_cache_retention,
                                 ((:in_memory | :"24h") | String.t()) | nil})
                             | {:reasoning, ExOpenAI.Components.BetaReasoning.input() | nil})
                            | {:safety_identifier, String.t() | nil})
-                          | {:service_tier, ExOpenAI.Components.BetaServiceTier.input()})
+                          | {:service_tier, ExOpenAI.Components.BetaServiceTierResponses.input()})
                          | {:store, boolean() | nil})
                         | {:stream, boolean() | nil})
                        | {:stream_options, ExOpenAI.Components.BetaResponseStreamOptions.input()})
@@ -1453,7 +1531,7 @@ defmodule ExOpenAI.Responses do
                   | {:top_logprobs, integer()})
                  | {:top_p, number() | nil})
                 | {:truncation, ((:auto | :disabled) | String.t()) | nil})
-               | {:user, String.t()})
+               | {:user, String.t() | nil})
               | ExOpenAI.request_option()
       @spec beta_create_response(opts :: [beta_create_response_opt()]) ::
               {:ok, ExOpenAI.Components.BetaResponse.t() | reference()} | {:error, any()}
@@ -1467,6 +1545,7 @@ defmodule ExOpenAI.Responses do
 
       optional_body_params =
         Keyword.take(opts, [
+          :access_programs,
           :background,
           :context_management,
           :conversation,
@@ -1519,6 +1598,7 @@ defmodule ExOpenAI.Responses do
 
       optional_params_to_drop =
         [
+          :access_programs,
           :background,
           :context_management,
           :conversation,

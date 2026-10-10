@@ -10,13 +10,13 @@ defmodule ExOpenAI.Components.ChatCompletionList do
   * `:data` - **required** - `list(ExOpenAI.Components.CreateChatCompletionResponse.t())`
     An array of chat completion objects.
 
-  * `:first_id` - **required** - `String.t()`
+  * `:first_id` - **required** - `String.t() | nil`
     The identifier of the first chat completion in the data array.
 
   * `:has_more` - **required** - `boolean()`
     Indicates whether there are more Chat Completions available.
 
-  * `:last_id` - **required** - `String.t()`
+  * `:last_id` - **required** - `String.t() | nil`
     The identifier of the last chat completion in the data array.
 
   * `:object` - **required** - `:list`
@@ -27,9 +27,9 @@ defmodule ExOpenAI.Components.ChatCompletionList do
   @type t() :: %{
           __struct__: __MODULE__,
           data: list(ExOpenAI.Components.CreateChatCompletionResponse.t()),
-          first_id: String.t(),
+          first_id: String.t() | nil,
           has_more: boolean(),
-          last_id: String.t(),
+          last_id: String.t() | nil,
           object: :list
         }
   @typedoc "Accepted struct or atom-keyed input map."
@@ -37,9 +37,9 @@ defmodule ExOpenAI.Components.ChatCompletionList do
           t()
           | %{
               required(:data) => list(ExOpenAI.Components.CreateChatCompletionResponse.input()),
-              required(:first_id) => String.t(),
+              required(:first_id) => String.t() | nil,
               required(:has_more) => boolean(),
-              required(:last_id) => String.t(),
+              required(:last_id) => String.t() | nil,
               required(:object) => :list | String.t()
             }
   defstruct [:data, :first_id, :has_more, :last_id, :object]

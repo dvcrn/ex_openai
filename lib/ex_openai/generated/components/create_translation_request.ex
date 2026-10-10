@@ -7,14 +7,14 @@ defmodule ExOpenAI.Components.CreateTranslationRequest do
   ## Fields
 
   * `:file` - **required** - `binary()`
-    The audio file object (not file name) translate, in one of these formats: flac, mp3, mp4, mpeg, mpga, m4a, ogg, wav, or webm.
+    The audio file object (not file name) translate, in one of these formats: flac, mp3, mp4, mpeg, mpga, m4a, ogg, wav, or webm. The request must include enough format metadata for the file to be identified. We recommend an extension-bearing filename and an appropriate content type.
     Format: `binary`
 
   * `:model` - **required** - `String.t() | :"whisper-1"`
     ID of the model to use. Only `whisper-1` (which is powered by our open source Whisper V2 model) is currently available.
 
   * `:prompt` - **optional** - `String.t()`
-    An optional text to guide the model's style or continue a previous audio segment. The [prompt](https://platform.openai.com/docs/guides/speech-to-text#prompting) should be in English.
+    An optional text to guide the model's style or continue a previous audio segment. The [prompt](https://developers.openai.com/api/docs/guides/speech-to-text#prompting) should be in English.
 
   * `:response_format` - **optional** - `:json | :text | :srt | :verbose_json | :vtt`
     The format of the output, in one of these options: `json`, `text`, `srt`, `verbose_json`, or `vtt`.

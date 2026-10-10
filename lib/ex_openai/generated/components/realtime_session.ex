@@ -22,13 +22,13 @@ defmodule ExOpenAI.Components.RealtimeSession do
     Allowed values: `"pcm16"`, `"g711_ulaw"`, `"g711_alaw"`
     Default: `"pcm16"`
 
-  * `:input_audio_noise_reduction` - **optional** - `%{optional(:type) => ExOpenAI.Components.NoiseReductionType.t()}`
+  * `:input_audio_noise_reduction` - **optional** - `any()`
     Configuration for input audio noise reduction. This can be set to `null` to turn off.
   Noise reduction filters audio added to the input audio buffer before it is sent to VAD and the model.
   Filtering the audio can improve VAD and turn detection accuracy (reducing false positives) and model performance by improving perception of the input audio.
     Default: `nil`
 
-  * `:input_audio_transcription` - **optional** - `%{ optional(:language) => String.t(), optional(:languages) => list(String.t()), optional(:model) => String.t() | :"whisper-1" | :"gpt-transcribe" | :"gpt-live-transcribe" | :"gpt-4o-mini-transcribe" | :"gpt-4o-mini-transcribe-2025-12-15" | :"gpt-4o-transcribe" | :"gpt-4o-transcribe-diarize" | :"gpt-realtime-whisper", optional(:prompt) => String.t() } | nil`
+  * `:input_audio_transcription` - **optional** - `%{ optional(:language) => String.t() | nil, optional(:languages) => list(String.t()), optional(:model) => String.t() | :"whisper-1" | :"gpt-transcribe" | :"gpt-live-transcribe" | :"gpt-4o-mini-transcribe" | :"gpt-4o-mini-transcribe-2025-12-15" | :"gpt-4o-transcribe" | :"gpt-4o-transcribe-diarize" | :"gpt-realtime-whisper", optional(:prompt) => String.t() } | nil`
 
   * `:instructions` - **optional** - `String.t()`
     The default system instructions (i.e. system message) prepended to model
@@ -51,7 +51,7 @@ defmodule ExOpenAI.Components.RealtimeSession do
   limit output tokens, or `inf` for the maximum available tokens for a
   given model. Defaults to `inf`.
 
-  * `:modalities` - **optional** - `any()`
+  * `:modalities` - **optional** - `list(:text | :audio)`
     The set of modalities the model can respond with. To disable audio,
   set this to ["text"].
 
@@ -105,11 +105,10 @@ defmodule ExOpenAI.Components.RealtimeSession do
           id: String.t() | nil,
           include: (list(:"item.input_audio_transcription.logprobs") | nil) | nil,
           input_audio_format: ((:pcm16 | :g711_ulaw) | :g711_alaw) | nil,
-          input_audio_noise_reduction:
-            %{optional(:type) => ExOpenAI.Components.NoiseReductionType.t()} | nil,
+          input_audio_noise_reduction: any() | nil,
           input_audio_transcription:
             (%{
-               optional(:language) => String.t(),
+               optional(:language) => String.t() | nil,
                optional(:languages) => list(String.t()),
                optional(:model) =>
                  String.t()
@@ -125,7 +124,7 @@ defmodule ExOpenAI.Components.RealtimeSession do
             | nil,
           instructions: String.t() | nil,
           max_response_output_tokens: (integer() | :inf) | nil,
-          modalities: any() | nil,
+          modalities: list(:text | :audio) | nil,
           model:
             (String.t()
              | ((((((((((((((:"gpt-realtime" | :"gpt-realtime-1.5") | :"gpt-realtime-2025-08-28")
@@ -176,7 +175,7 @@ defmodule ExOpenAI.Components.RealtimeSession do
               },
               optional(:input_audio_transcription) =>
                 %{
-                  optional(:language) => String.t(),
+                  optional(:language) => String.t() | nil,
                   optional(:languages) => list(String.t()),
                   optional(:model) =>
                     String.t()
@@ -192,7 +191,7 @@ defmodule ExOpenAI.Components.RealtimeSession do
                 | nil,
               optional(:instructions) => String.t(),
               optional(:max_response_output_tokens) => integer() | :inf | String.t(),
-              optional(:modalities) => any(),
+              optional(:modalities) => list((:text | :audio) | String.t()),
               optional(:model) =>
                 String.t()
                 | (((((((((((((((:"gpt-realtime" | :"gpt-realtime-1.5")

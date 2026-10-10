@@ -22,7 +22,7 @@ defmodule ExOpenAI.Components.CreateCompletionRequest do
   * `:frequency_penalty` - **optional** - `number() | nil`
     Number between -2.0 and 2.0. Positive values penalize new tokens based on their existing frequency in the text so far, decreasing the model's likelihood to repeat the same line verbatim.
 
-  [See more information about frequency and presence penalties.](https://platform.openai.com/docs/guides/text-generation)
+  [See more information about frequency and presence penalties.](https://developers.openai.com/api/docs/guides/text)
     Default: `0`
     Constraints: minimum: -2, maximum: 2
 
@@ -49,7 +49,7 @@ defmodule ExOpenAI.Components.CreateCompletionRequest do
     Constraints: minimum: 0
 
   * `:model` - **required** - `String.t() | :"gpt-3.5-turbo-instruct" | :"davinci-002" | :"babbage-002"`
-    ID of the model to use. You can use the [List models](https://platform.openai.com/docs/api-reference/models/list) API to see all of your available models, or see our [Model overview](https://platform.openai.com/docs/models) for descriptions of them.
+    ID of the model to use. You can use the [List models](https://developers.openai.com/api/reference/resources/models/methods/list) API to see all of your available models, or see our [Model overview](https://developers.openai.com/api/docs/models) for descriptions of them.
 
   * `:n` - **optional** - `integer() | nil`
     How many completions to generate for each prompt.
@@ -61,7 +61,7 @@ defmodule ExOpenAI.Components.CreateCompletionRequest do
   * `:presence_penalty` - **optional** - `number() | nil`
     Number between -2.0 and 2.0. Positive values penalize new tokens based on whether they appear in the text so far, increasing the model's likelihood to talk about new topics.
 
-  [See more information about frequency and presence penalties.](https://platform.openai.com/docs/guides/text-generation)
+  [See more information about frequency and presence penalties.](https://developers.openai.com/api/docs/guides/text)
     Default: `0`
     Constraints: minimum: -2, maximum: 2
 
@@ -106,7 +106,7 @@ defmodule ExOpenAI.Components.CreateCompletionRequest do
     Constraints: minimum: 0, maximum: 1
 
   * `:user` - **optional** - `String.t()`
-    A unique identifier representing your end-user, which can help OpenAI to monitor and detect abuse. [Learn more](https://platform.openai.com/docs/guides/safety-best-practices#end-user-ids).
+    A unique identifier representing your end-user, which can help OpenAI to monitor and detect abuse. [Learn more](https://developers.openai.com/api/docs/guides/safety-best-practices#implement-safety-identifiers).
   """
   @type t() :: %{
           __struct__: __MODULE__,

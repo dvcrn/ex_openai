@@ -6,7 +6,7 @@ defmodule ExOpenAI.Components.CompoundFilter do
 
   ## Fields
 
-  * `:filters` - **required** - `list(ExOpenAI.Components.ComparisonFilter.t() | any())`
+  * `:filters` - **required** - `list(ExOpenAI.Components.ComparisonFilter.t() | ExOpenAI.Components.CompoundFilter.t())`
     Array of filters to combine. Items can be `ComparisonFilter` or `CompoundFilter`.
 
   * `:type` - **required** - `:and | :or`
@@ -15,14 +15,22 @@ defmodule ExOpenAI.Components.CompoundFilter do
   """
   @type t() :: %{
           __struct__: __MODULE__,
-          filters: list(ExOpenAI.Components.ComparisonFilter.t() | any()),
+          filters:
+            list(
+              ExOpenAI.Components.ComparisonFilter.t()
+              | ExOpenAI.Components.CompoundFilter.t()
+            ),
           type: :and | :or
         }
   @typedoc "Accepted struct or atom-keyed input map."
   @type input() ::
           t()
           | %{
-              required(:filters) => list(ExOpenAI.Components.ComparisonFilter.input() | any()),
+              required(:filters) =>
+                list(
+                  ExOpenAI.Components.ComparisonFilter.input()
+                  | ExOpenAI.Components.CompoundFilter.input()
+                ),
               required(:type) => (:and | :or) | String.t()
             }
   defstruct [:filters, :type]

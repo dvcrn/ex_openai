@@ -48,6 +48,12 @@ defmodule ExOpenAI.Components.AuditLog do
   * `:external_key.removed` - **optional** - `%{optional(:id) => String.t()}`
     The details for events with this `type`.
 
+  * `:external_storage.registered` - **optional** - `%{ optional(:data) => %{ optional(:geography) => String.t(), optional(:provider) => :"Elixir.ExOpenAI.Components.provider".t() }, optional(:id) => String.t() }`
+    The details for events with this `type`.
+
+  * `:external_storage.removed` - **optional** - `%{optional(:id) => String.t()}`
+    The details for events with this `type`.
+
   * `:group.created` - **optional** - `%{optional(:data) => %{optional(:group_name) => String.t()}, optional(:id) => String.t()}`
     The details for events with this `type`.
 
@@ -238,6 +244,16 @@ defmodule ExOpenAI.Components.AuditLog do
           "external_key.registered":
             %{optional(:data) => map(), optional(:id) => String.t()} | nil,
           "external_key.removed": %{optional(:id) => String.t()} | nil,
+          "external_storage.registered":
+            %{
+              optional(:data) => %{
+                optional(:geography) => String.t(),
+                optional(:provider) => :"Elixir.ExOpenAI.Components.provider".t()
+              },
+              optional(:id) => String.t()
+            }
+            | nil,
+          "external_storage.removed": %{optional(:id) => String.t()} | nil,
           "group.created":
             %{
               optional(:data) => %{optional(:group_name) => String.t()},
@@ -514,6 +530,14 @@ defmodule ExOpenAI.Components.AuditLog do
                 optional(:id) => String.t()
               },
               optional(:"external_key.removed") => %{optional(:id) => String.t()},
+              optional(:"external_storage.registered") => %{
+                optional(:data) => %{
+                  optional(:geography) => String.t(),
+                  optional(:provider) => :"Elixir.ExOpenAI.Components.provider".input()
+                },
+                optional(:id) => String.t()
+              },
+              optional(:"external_storage.removed") => %{optional(:id) => String.t()},
               optional(:"group.created") => %{
                 optional(:data) => %{optional(:group_name) => String.t()},
                 optional(:id) => String.t()
@@ -734,6 +758,8 @@ defmodule ExOpenAI.Components.AuditLog do
     :effective_at,
     :"external_key.registered",
     :"external_key.removed",
+    :"external_storage.registered",
+    :"external_storage.removed",
     :"group.created",
     :"group.deleted",
     :"group.updated",

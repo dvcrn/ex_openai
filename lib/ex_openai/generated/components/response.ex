@@ -6,6 +6,8 @@ defmodule ExOpenAI.Components.Response do
 
   ## Fields
 
+  * `:access_programs` - **required** - `ExOpenAI.Components.AccessProgramsBody.t() | nil`
+
   * `:background` - **optional** - `boolean() | nil`
 
   * `:completed_at` - **optional** - `number() | nil`
@@ -21,7 +23,7 @@ defmodule ExOpenAI.Components.Response do
   * `:id` - **required** - `String.t()`
     Unique identifier for this Response.
 
-  * `:incomplete_details` - **required** - `%{optional(:reason) => :max_output_tokens | :content_filter} | nil`
+  * `:incomplete_details` - **required** - `%{optional(:reason) => :max_output_tokens | :max_messages | :content_filter | :steered} | nil`
 
   * `:instructions` - **required** - `String.t() | list(ExOpenAI.Components.InputItem.t()) | nil`
 
@@ -32,9 +34,9 @@ defmodule ExOpenAI.Components.Response do
   * `:metadata` - **required** - `ExOpenAI.Components.Metadata.t()`
 
   * `:model` - **required** - `ExOpenAI.Components.ModelIdsResponses.t()`
-    Model ID used to generate the response, like `gpt-4o` or `o3`. OpenAI
+    Model ID used to generate the response, like `gpt-6-astra`. OpenAI
   offers a wide range of models with different capabilities, performance
-  characteristics, and price points. Refer to the [model guide](https://platform.openai.com/docs/models)
+  characteristics, and price points. Refer to the [model guide](https://developers.openai.com/api/docs/models)
   to browse and compare available models.
 
   * `:moderation` - **optional** - `ExOpenAI.Components.Moderation.t() | nil`
@@ -63,6 +65,8 @@ defmodule ExOpenAI.Components.Response do
 
   * `:prompt` - **optional** - `ExOpenAI.Components.Prompt.t()`
 
+  * `:prompt_cache_diagnostics` - **optional** - `ExOpenAI.Components.PromptCacheDiagnostics.t()`
+
   * `:prompt_cache_key` - **optional** - `String.t() | nil`
 
   * `:prompt_cache_options` - **optional** - `ExOpenAI.Components.PromptCacheOptions.t()`
@@ -73,7 +77,7 @@ defmodule ExOpenAI.Components.Response do
 
   * `:safety_identifier` - **optional** - `String.t() | nil`
 
-  * `:service_tier` - **optional** - `ExOpenAI.Components.ServiceTier.t()`
+  * `:service_tier` - **optional** - `ExOpenAI.Components.ServiceTierResponses.t()`
 
   * `:status` - **optional** - `:completed | :failed | :in_progress | :cancelled | :queued | :incomplete`
     The status of the response generation. One of `completed`, `failed`,
@@ -94,22 +98,28 @@ defmodule ExOpenAI.Components.Response do
 
   * `:truncation` - **optional** - `:auto | :disabled | nil`
 
-  * `:usage` - **optional** - `ExOpenAI.Components.ResponseUsage.t()`
+  * `:usage` - **optional** - `ExOpenAI.Components.ResponseUsage.t() | nil`
 
-  * `:user` - **optional** - `String.t()`
+  * `:user` - **optional** - `String.t() | nil`
     This field is being replaced by `safety_identifier` and `prompt_cache_key`. Use `prompt_cache_key` instead to maintain caching optimizations.
   A stable identifier for your end-users.
-  Used to boost cache hit rates by better bucketing similar requests and  to help OpenAI detect and prevent abuse. [Learn more](https://platform.openai.com/docs/guides/safety-best-practices#safety-identifiers).
+  Used to boost cache hit rates by better bucketing similar requests and  to help OpenAI detect and prevent abuse. [Learn more](https://developers.openai.com/api/docs/guides/safety-best-practices#implement-safety-identifiers).
   """
   @type t() :: %{
           __struct__: __MODULE__,
+          access_programs: ExOpenAI.Components.AccessProgramsBody.t() | nil,
           background: (boolean() | nil) | nil,
           completed_at: (number() | nil) | nil,
           conversation: (ExOpenAI.Components.ResponseConversation.t() | nil) | nil,
           created_at: number(),
           error: ExOpenAI.Components.ResponseError.t(),
           id: String.t(),
-          incomplete_details: %{optional(:reason) => :max_output_tokens | :content_filter} | nil,
+          incomplete_details:
+            %{
+              optional(:reason) =>
+                ((:max_output_tokens | :max_messages) | :content_filter) | :steered
+            }
+            | nil,
           instructions: (String.t() | list(ExOpenAI.Components.InputItem.t())) | nil,
           max_output_tokens: (integer() | nil) | nil,
           max_tool_calls: (integer() | nil) | nil,
@@ -122,12 +132,13 @@ defmodule ExOpenAI.Components.Response do
           parallel_tool_calls: boolean(),
           previous_response_id: (String.t() | nil) | nil,
           prompt: ExOpenAI.Components.Prompt.t() | nil,
+          prompt_cache_diagnostics: ExOpenAI.Components.PromptCacheDiagnostics.t() | nil,
           prompt_cache_key: (String.t() | nil) | nil,
           prompt_cache_options: ExOpenAI.Components.PromptCacheOptions.t() | nil,
           prompt_cache_retention: ((:in_memory | :"24h") | nil) | nil,
           reasoning: (ExOpenAI.Components.Reasoning.t() | nil) | nil,
           safety_identifier: (String.t() | nil) | nil,
-          service_tier: ExOpenAI.Components.ServiceTier.t() | nil,
+          service_tier: ExOpenAI.Components.ServiceTierResponses.t() | nil,
           status:
             (((((:completed | :failed) | :in_progress) | :cancelled) | :queued) | :incomplete)
             | nil,
@@ -138,13 +149,14 @@ defmodule ExOpenAI.Components.Response do
           top_logprobs: (integer() | nil) | nil,
           top_p: number() | nil,
           truncation: ((:auto | :disabled) | nil) | nil,
-          usage: ExOpenAI.Components.ResponseUsage.t() | nil,
+          usage: (ExOpenAI.Components.ResponseUsage.t() | nil) | nil,
           user: String.t() | nil
         }
   @typedoc "Accepted struct or atom-keyed input map."
   @type input() ::
           t()
           | %{
+              required(:access_programs) => ExOpenAI.Components.AccessProgramsBody.input() | nil,
               optional(:background) => boolean() | nil,
               optional(:completed_at) => number() | nil,
               optional(:conversation) => ExOpenAI.Components.ResponseConversation.input() | nil,
@@ -152,7 +164,12 @@ defmodule ExOpenAI.Components.Response do
               required(:error) => ExOpenAI.Components.ResponseError.input(),
               required(:id) => String.t(),
               required(:incomplete_details) =>
-                %{optional(:reason) => (:max_output_tokens | :content_filter) | String.t()} | nil,
+                %{
+                  optional(:reason) =>
+                    (((:max_output_tokens | :max_messages) | :content_filter) | :steered)
+                    | String.t()
+                }
+                | nil,
               required(:instructions) =>
                 (String.t() | list(ExOpenAI.Components.InputItem.input())) | nil,
               optional(:max_output_tokens) => integer() | nil,
@@ -166,12 +183,14 @@ defmodule ExOpenAI.Components.Response do
               required(:parallel_tool_calls) => boolean(),
               optional(:previous_response_id) => String.t() | nil,
               optional(:prompt) => ExOpenAI.Components.Prompt.input(),
+              optional(:prompt_cache_diagnostics) =>
+                ExOpenAI.Components.PromptCacheDiagnostics.input(),
               optional(:prompt_cache_key) => String.t() | nil,
               optional(:prompt_cache_options) => ExOpenAI.Components.PromptCacheOptions.input(),
               optional(:prompt_cache_retention) => ((:in_memory | :"24h") | String.t()) | nil,
               optional(:reasoning) => ExOpenAI.Components.Reasoning.input() | nil,
               optional(:safety_identifier) => String.t() | nil,
-              optional(:service_tier) => ExOpenAI.Components.ServiceTier.input(),
+              optional(:service_tier) => ExOpenAI.Components.ServiceTierResponses.input(),
               optional(:status) =>
                 (((((:completed | :failed) | :in_progress) | :cancelled) | :queued) | :incomplete)
                 | String.t(),
@@ -182,10 +201,11 @@ defmodule ExOpenAI.Components.Response do
               optional(:top_logprobs) => integer() | nil,
               required(:top_p) => number() | nil,
               optional(:truncation) => ((:auto | :disabled) | String.t()) | nil,
-              optional(:usage) => ExOpenAI.Components.ResponseUsage.input(),
-              optional(:user) => String.t()
+              optional(:usage) => ExOpenAI.Components.ResponseUsage.input() | nil,
+              optional(:user) => String.t() | nil
             }
   defstruct [
+    :access_programs,
     :background,
     :completed_at,
     :conversation,
@@ -205,6 +225,7 @@ defmodule ExOpenAI.Components.Response do
     :parallel_tool_calls,
     :previous_response_id,
     :prompt,
+    :prompt_cache_diagnostics,
     :prompt_cache_key,
     :prompt_cache_options,
     :prompt_cache_retention,

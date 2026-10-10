@@ -6,6 +6,8 @@ defmodule ExOpenAI.Components.BetaResponse do
 
   ## Fields
 
+  * `:access_programs` - **required** - `ExOpenAI.Components.BetaAccessProgramsBody.t() | nil`
+
   * `:background` - **optional** - `boolean() | nil`
 
   * `:completed_at` - **optional** - `number() | nil`
@@ -21,7 +23,7 @@ defmodule ExOpenAI.Components.BetaResponse do
   * `:id` - **required** - `String.t()`
     Unique identifier for this Response.
 
-  * `:incomplete_details` - **required** - `%{optional(:reason) => :max_output_tokens | :content_filter} | nil`
+  * `:incomplete_details` - **required** - `%{optional(:reason) => :max_output_tokens | :max_messages | :content_filter | :steered} | nil`
 
   * `:instructions` - **required** - `String.t() | list(ExOpenAI.Components.BetaInputItem.t()) | nil`
 
@@ -32,9 +34,9 @@ defmodule ExOpenAI.Components.BetaResponse do
   * `:metadata` - **required** - `ExOpenAI.Components.BetaMetadata.t()`
 
   * `:model` - **required** - `ExOpenAI.Components.BetaModelIdsResponses.t()`
-    Model ID used to generate the response, like `gpt-4o` or `o3`. OpenAI
+    Model ID used to generate the response, like `gpt-6-astra`. OpenAI
   offers a wide range of models with different capabilities, performance
-  characteristics, and price points. Refer to the [model guide](https://platform.openai.com/docs/models)
+  characteristics, and price points. Refer to the [model guide](https://developers.openai.com/api/docs/models)
   to browse and compare available models.
 
   * `:moderation` - **optional** - `ExOpenAI.Components.BetaModeration.t() | nil`
@@ -63,6 +65,8 @@ defmodule ExOpenAI.Components.BetaResponse do
 
   * `:prompt` - **optional** - `ExOpenAI.Components.BetaPrompt.t()`
 
+  * `:prompt_cache_diagnostics` - **optional** - `ExOpenAI.Components.BetaPromptCacheDiagnostics.t()`
+
   * `:prompt_cache_key` - **optional** - `String.t() | nil`
 
   * `:prompt_cache_options` - **optional** - `ExOpenAI.Components.BetaPromptCacheOptions.t()`
@@ -73,7 +77,7 @@ defmodule ExOpenAI.Components.BetaResponse do
 
   * `:safety_identifier` - **optional** - `String.t() | nil`
 
-  * `:service_tier` - **optional** - `ExOpenAI.Components.BetaServiceTier.t()`
+  * `:service_tier` - **optional** - `ExOpenAI.Components.BetaServiceTierResponses.t()`
 
   * `:status` - **optional** - `:completed | :failed | :in_progress | :cancelled | :queued | :incomplete`
     The status of the response generation. One of `completed`, `failed`,
@@ -94,22 +98,28 @@ defmodule ExOpenAI.Components.BetaResponse do
 
   * `:truncation` - **optional** - `:auto | :disabled | nil`
 
-  * `:usage` - **optional** - `ExOpenAI.Components.BetaResponseUsage.t()`
+  * `:usage` - **optional** - `ExOpenAI.Components.BetaResponseUsage.t() | nil`
 
-  * `:user` - **optional** - `String.t()`
+  * `:user` - **optional** - `String.t() | nil`
     This field is being replaced by `safety_identifier` and `prompt_cache_key`. Use `prompt_cache_key` instead to maintain caching optimizations.
   A stable identifier for your end-users.
-  Used to boost cache hit rates by better bucketing similar requests and  to help OpenAI detect and prevent abuse. [Learn more](https://platform.openai.com/docs/guides/safety-best-practices#safety-identifiers).
+  Used to boost cache hit rates by better bucketing similar requests and  to help OpenAI detect and prevent abuse. [Learn more](https://developers.openai.com/api/docs/guides/safety-best-practices#implement-safety-identifiers).
   """
   @type t() :: %{
           __struct__: __MODULE__,
+          access_programs: ExOpenAI.Components.BetaAccessProgramsBody.t() | nil,
           background: (boolean() | nil) | nil,
           completed_at: (number() | nil) | nil,
           conversation: (ExOpenAI.Components.BetaResponseConversation.t() | nil) | nil,
           created_at: number(),
           error: ExOpenAI.Components.BetaResponseError.t(),
           id: String.t(),
-          incomplete_details: %{optional(:reason) => :max_output_tokens | :content_filter} | nil,
+          incomplete_details:
+            %{
+              optional(:reason) =>
+                ((:max_output_tokens | :max_messages) | :content_filter) | :steered
+            }
+            | nil,
           instructions: (String.t() | list(ExOpenAI.Components.BetaInputItem.t())) | nil,
           max_output_tokens: (integer() | nil) | nil,
           max_tool_calls: (integer() | nil) | nil,
@@ -122,12 +132,13 @@ defmodule ExOpenAI.Components.BetaResponse do
           parallel_tool_calls: boolean(),
           previous_response_id: (String.t() | nil) | nil,
           prompt: ExOpenAI.Components.BetaPrompt.t() | nil,
+          prompt_cache_diagnostics: ExOpenAI.Components.BetaPromptCacheDiagnostics.t() | nil,
           prompt_cache_key: (String.t() | nil) | nil,
           prompt_cache_options: ExOpenAI.Components.BetaPromptCacheOptions.t() | nil,
           prompt_cache_retention: ((:in_memory | :"24h") | nil) | nil,
           reasoning: (ExOpenAI.Components.BetaReasoning.t() | nil) | nil,
           safety_identifier: (String.t() | nil) | nil,
-          service_tier: ExOpenAI.Components.BetaServiceTier.t() | nil,
+          service_tier: ExOpenAI.Components.BetaServiceTierResponses.t() | nil,
           status:
             (((((:completed | :failed) | :in_progress) | :cancelled) | :queued) | :incomplete)
             | nil,
@@ -138,13 +149,15 @@ defmodule ExOpenAI.Components.BetaResponse do
           top_logprobs: (integer() | nil) | nil,
           top_p: number() | nil,
           truncation: ((:auto | :disabled) | nil) | nil,
-          usage: ExOpenAI.Components.BetaResponseUsage.t() | nil,
+          usage: (ExOpenAI.Components.BetaResponseUsage.t() | nil) | nil,
           user: String.t() | nil
         }
   @typedoc "Accepted struct or atom-keyed input map."
   @type input() ::
           t()
           | %{
+              required(:access_programs) =>
+                ExOpenAI.Components.BetaAccessProgramsBody.input() | nil,
               optional(:background) => boolean() | nil,
               optional(:completed_at) => number() | nil,
               optional(:conversation) =>
@@ -153,7 +166,12 @@ defmodule ExOpenAI.Components.BetaResponse do
               required(:error) => ExOpenAI.Components.BetaResponseError.input(),
               required(:id) => String.t(),
               required(:incomplete_details) =>
-                %{optional(:reason) => (:max_output_tokens | :content_filter) | String.t()} | nil,
+                %{
+                  optional(:reason) =>
+                    (((:max_output_tokens | :max_messages) | :content_filter) | :steered)
+                    | String.t()
+                }
+                | nil,
               required(:instructions) =>
                 (String.t() | list(ExOpenAI.Components.BetaInputItem.input())) | nil,
               optional(:max_output_tokens) => integer() | nil,
@@ -167,13 +185,15 @@ defmodule ExOpenAI.Components.BetaResponse do
               required(:parallel_tool_calls) => boolean(),
               optional(:previous_response_id) => String.t() | nil,
               optional(:prompt) => ExOpenAI.Components.BetaPrompt.input(),
+              optional(:prompt_cache_diagnostics) =>
+                ExOpenAI.Components.BetaPromptCacheDiagnostics.input(),
               optional(:prompt_cache_key) => String.t() | nil,
               optional(:prompt_cache_options) =>
                 ExOpenAI.Components.BetaPromptCacheOptions.input(),
               optional(:prompt_cache_retention) => ((:in_memory | :"24h") | String.t()) | nil,
               optional(:reasoning) => ExOpenAI.Components.BetaReasoning.input() | nil,
               optional(:safety_identifier) => String.t() | nil,
-              optional(:service_tier) => ExOpenAI.Components.BetaServiceTier.input(),
+              optional(:service_tier) => ExOpenAI.Components.BetaServiceTierResponses.input(),
               optional(:status) =>
                 (((((:completed | :failed) | :in_progress) | :cancelled) | :queued) | :incomplete)
                 | String.t(),
@@ -184,10 +204,11 @@ defmodule ExOpenAI.Components.BetaResponse do
               optional(:top_logprobs) => integer() | nil,
               required(:top_p) => number() | nil,
               optional(:truncation) => ((:auto | :disabled) | String.t()) | nil,
-              optional(:usage) => ExOpenAI.Components.BetaResponseUsage.input(),
-              optional(:user) => String.t()
+              optional(:usage) => ExOpenAI.Components.BetaResponseUsage.input() | nil,
+              optional(:user) => String.t() | nil
             }
   defstruct [
+    :access_programs,
     :background,
     :completed_at,
     :conversation,
@@ -207,6 +228,7 @@ defmodule ExOpenAI.Components.BetaResponse do
     :parallel_tool_calls,
     :previous_response_id,
     :prompt,
+    :prompt_cache_diagnostics,
     :prompt_cache_key,
     :prompt_cache_options,
     :prompt_cache_retention,

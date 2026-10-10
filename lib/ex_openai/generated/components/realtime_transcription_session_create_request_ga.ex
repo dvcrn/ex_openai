@@ -6,7 +6,7 @@ defmodule ExOpenAI.Components.RealtimeTranscriptionSessionCreateRequestGA do
 
   ## Fields
 
-  * `:audio` - **optional** - `%{ optional(:input) => %{ optional(:format) => ExOpenAI.Components.RealtimeAudioFormats.t(), optional(:noise_reduction) => %{optional(:type) => ExOpenAI.Components.NoiseReductionType.t()}, optional(:transcription) => ExOpenAI.Components.AudioTranscription.t(), optional(:turn_detection) => ExOpenAI.Components.RealtimeTurnDetection.t() } }`
+  * `:audio` - **optional** - `%{ optional(:input) => %{ optional(:format) => ExOpenAI.Components.RealtimeAudioFormats.t(), optional(:noise_reduction) => any(), optional(:transcription) => ExOpenAI.Components.AudioTranscription.t(), optional(:turn_detection) => ExOpenAI.Components.RealtimeTurnDetection.t() } }`
     Configuration for input and output audio.
 
   * `:include` - **optional** - `list(:"item.input_audio_transcription.logprobs")`
@@ -24,9 +24,7 @@ defmodule ExOpenAI.Components.RealtimeTranscriptionSessionCreateRequestGA do
             %{
               optional(:input) => %{
                 optional(:format) => ExOpenAI.Components.RealtimeAudioFormats.t(),
-                optional(:noise_reduction) => %{
-                  optional(:type) => ExOpenAI.Components.NoiseReductionType.t()
-                },
+                optional(:noise_reduction) => any(),
                 optional(:transcription) => ExOpenAI.Components.AudioTranscription.t(),
                 optional(:turn_detection) => ExOpenAI.Components.RealtimeTurnDetection.t()
               }

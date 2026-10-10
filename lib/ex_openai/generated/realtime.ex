@@ -4,6 +4,8 @@ defmodule ExOpenAI.Realtime do
   """
   (
     @doc """
+    Create call
+
     Create a new Realtime API call over WebRTC and receive the SDP answer needed
     to complete the peer connection.
 
@@ -16,7 +18,7 @@ defmodule ExOpenAI.Realtime do
 
     * `session` - **optional** - `%{ optional(:audio) => %{ optional(:input) => %{ optional(:format) => ExOpenAI.Components.RealtimeAudioFormats.input(), optional(:noise_reduction) => %{ optional(:type) => ExOpenAI.Components.NoiseReductionType.input() }, optional(:transcription) => ExOpenAI.Components.AudioTranscription.input(), optional(:turn_detection) => ExOpenAI.Components.RealtimeTurnDetection.input() }, optional(:output) => %{ optional(:format) => ExOpenAI.Components.RealtimeAudioFormats.input(), optional(:speed) => number(), optional(:voice) => ExOpenAI.Components.VoiceIdsOrCustomVoice.input() } }, optional(:include) => list(:"item.input_audio_transcription.logprobs" | String.t()), optional(:instructions) => String.t(), optional(:max_output_tokens) => integer() | :inf | String.t(), optional(:model) => String.t() | :"gpt-realtime" | :"gpt-realtime-1.5" | :"gpt-realtime-2" | :"gpt-realtime-2.1" | :"gpt-realtime-2.1-mini" | :"gpt-realtime-2025-08-28" | :"gpt-4o-realtime-preview" | :"gpt-4o-realtime-preview-2024-10-01" | :"gpt-4o-realtime-preview-2024-12-17" | :"gpt-4o-realtime-preview-2025-06-03" | :"gpt-4o-mini-realtime-preview" | :"gpt-4o-mini-realtime-preview-2024-12-17" | :"gpt-realtime-mini" | :"gpt-realtime-mini-2025-10-06" | :"gpt-realtime-mini-2025-12-15" | :"gpt-audio-1.5" | :"gpt-audio-mini" | :"gpt-audio-mini-2025-10-06" | :"gpt-audio-mini-2025-12-15" | String.t(), optional(:output_modalities) => list(:text | :audio | String.t()), optional(:parallel_tool_calls) => boolean(), optional(:prompt) => ExOpenAI.Components.Prompt.input(), optional(:reasoning) => ExOpenAI.Components.RealtimeReasoning.input(), optional(:tool_choice) => ExOpenAI.Components.ToolChoiceOptions.input() | ExOpenAI.Components.ToolChoiceFunction.input() | ExOpenAI.Components.ToolChoiceMCP.input(), optional(:tools) => list(ExOpenAI.Components.RealtimeFunctionTool.input() | ExOpenAI.Components.MCPTool.input()), optional(:tracing) => :auto | String.t() | %{ optional(:group_id) => String.t(), optional(:metadata) => map(), optional(:workflow_name) => String.t() } | nil, optional(:truncation) => ExOpenAI.Components.RealtimeTruncation.input(), required(:type) => :realtime | String.t() }`
       Optional session configuration to apply before the realtime session is
-    created. Use the same parameters you would send in a [`create client secret`](https://platform.openai.com/docs/api-reference/realtime-sessions/create-realtime-client-secret)
+    created. Use the same parameters you would send in a [`create client secret`](https://developers.openai.com/api/reference/resources/realtime/subresources/client_secrets/methods/create)
     request.
     """
     (
@@ -129,6 +131,8 @@ defmodule ExOpenAI.Realtime do
 
   (
     @doc """
+    Accept call
+
     Accept an incoming SIP call and configure the realtime session that will
     handle it.
 
@@ -136,7 +140,7 @@ defmodule ExOpenAI.Realtime do
 
     * `:call_id` - **required** - `String.t()`
       The identifier for the call provided in the
-    [`realtime.call.incoming`](https://platform.openai.com/docs/api-reference/webhook-events/realtime/call/incoming)
+    [`realtime.call.incoming`](https://developers.openai.com/api/reference/resources/webhooks#realtime.call.incoming)
     webhook.
 
     * `type` - **required** - `:realtime | String.t()`
@@ -341,6 +345,8 @@ defmodule ExOpenAI.Realtime do
 
   (
     @doc """
+    Hang up call
+
     End an active Realtime API call, whether it was initiated over SIP or
     WebRTC.
 
@@ -348,10 +354,10 @@ defmodule ExOpenAI.Realtime do
 
     * `:call_id` - **required** - `String.t()`
       The identifier for the call. For SIP calls, use the value provided in the
-    [`realtime.call.incoming`](https://platform.openai.com/docs/api-reference/webhook-events/realtime/call/incoming)
+    [`realtime.call.incoming`](https://developers.openai.com/api/reference/resources/webhooks#realtime.call.incoming)
     webhook. For WebRTC sessions, reuse the call ID returned in the `Location`
     header when creating the call with
-    [`POST /v1/realtime/calls`](https://platform.openai.com/docs/api-reference/realtime/create-call).
+    [`POST /v1/realtime/calls`](https://developers.openai.com/api/reference/resources/realtime/subresources/calls/methods/create).
     """
     (
       @type hangup_realtime_call_opt() :: ExOpenAI.request_option()
@@ -389,13 +395,15 @@ defmodule ExOpenAI.Realtime do
 
   (
     @doc """
+    Refer call
+
     Transfer an active SIP call to a new destination using the SIP REFER verb.
 
     ## Parameters
 
     * `:call_id` - **required** - `String.t()`
       The identifier for the call provided in the
-    [`realtime.call.incoming`](https://platform.openai.com/docs/api-reference/webhook-events/realtime/call/incoming)
+    [`realtime.call.incoming`](https://developers.openai.com/api/reference/resources/webhooks#realtime.call.incoming)
     webhook.
 
     * `target_uri` - **required** - `String.t()`
@@ -442,13 +450,15 @@ defmodule ExOpenAI.Realtime do
 
   (
     @doc """
+    Reject call
+
     Decline an incoming SIP call by returning a SIP status code to the caller.
 
     ## Parameters
 
     * `:call_id` - **required** - `String.t()`
       The identifier for the call provided in the
-    [`realtime.call.incoming`](https://platform.openai.com/docs/api-reference/webhook-events/realtime/call/incoming)
+    [`realtime.call.incoming`](https://developers.openai.com/api/reference/resources/webhooks#realtime.call.incoming)
     webhook.
 
     ## Options
@@ -494,6 +504,8 @@ defmodule ExOpenAI.Realtime do
 
   (
     @doc """
+    Create client secret
+
     Create a Realtime client secret with an associated session configuration.
 
     Client secrets are short-lived tokens that can be passed to a client app,
@@ -504,7 +516,7 @@ defmodule ExOpenAI.Realtime do
     applied to any sessions created using that client secret, but these can also be overridden
     by the client connection.
 
-    [Learn more about authentication with client secrets over WebRTC](https://platform.openai.com/docs/guides/realtime-webrtc).
+    [Learn more about authentication with client secrets over WebRTC](https://developers.openai.com/api/docs/guides/realtime-webrtc).
 
     Returns the created client secret and the effective session object. The client secret is a string that looks like `ek_1234`.
 
@@ -567,6 +579,8 @@ defmodule ExOpenAI.Realtime do
 
   (
     @doc """
+    Create session
+
     Create an ephemeral API token for use in client-side applications with the
     Realtime API. Can be configured with the same session parameters as the
     `session.update` client event.
@@ -605,7 +619,7 @@ defmodule ExOpenAI.Realtime do
     limit output tokens, or `inf` for the maximum available tokens for a
     given model. Defaults to `inf`.
 
-    * `modalities` - **optional** - `any()`
+    * `modalities` - **optional** - `list(:text | :audio | String.t())`
       The set of modalities the model can respond with. To disable audio,
     set this to ["text"].
 
@@ -651,6 +665,7 @@ defmodule ExOpenAI.Realtime do
     `marin`, and `cedar`. You may also provide a custom voice object with an
     `id`, for example `{ "id": "voice_1234" }`. Voice cannot be changed during
     the session once the model has responded with audio at least once.
+    Custom voices must be created from audio samples.
     """
     (
       @type create_realtime_session_opt() ::
@@ -658,7 +673,7 @@ defmodule ExOpenAI.Realtime do
                             | {:input_audio_transcription, %{optional(:model) => String.t()}})
                            | {:instructions, String.t()})
                           | {:max_response_output_tokens, integer() | :inf | String.t()})
-                         | {:modalities, any()})
+                         | {:modalities, list((:text | :audio) | String.t())})
                         | {:output_audio_format, String.t()})
                        | {:prompt, ExOpenAI.Components.Prompt.input()})
                       | {:speed, number()})
@@ -770,6 +785,8 @@ defmodule ExOpenAI.Realtime do
 
   (
     @doc """
+    Create transcription session
+
     Create an ephemeral API token for use in client-side applications with the
     Realtime API specifically for realtime transcriptions.
     Can be configured with the same session parameters as the `transcription_session.update` client event.
@@ -880,6 +897,8 @@ defmodule ExOpenAI.Realtime do
 
   (
     @doc """
+    Create translation client secret
+
     Create a Realtime translation client secret with an associated translation session configuration.
 
     Client secrets are short-lived tokens that can be passed to a client app,

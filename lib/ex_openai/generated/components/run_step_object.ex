@@ -8,7 +8,7 @@ defmodule ExOpenAI.Components.RunStepObject do
   ## Fields
 
   * `:assistant_id` - **required** - `String.t()`
-    The ID of the [assistant](https://platform.openai.com/docs/api-reference/assistants) associated with the run step.
+    The ID of the [assistant](https://developers.openai.com/api/docs/assistants/migration) associated with the run step.
 
   * `:cancelled_at` - **required** - `integer() | nil`
 
@@ -34,7 +34,7 @@ defmodule ExOpenAI.Components.RunStepObject do
     Allowed values: `"thread.run.step"`
 
   * `:run_id` - **required** - `String.t()`
-    The ID of the [run](https://platform.openai.com/docs/api-reference/runs) that this run step is a part of.
+    The ID of the [run](https://developers.openai.com/api/docs/assistants/migration) that this run step is a part of.
 
   * `:status` - **required** - `:in_progress | :cancelled | :failed | :completed | :expired`
     The status of the run step, which can be either `in_progress`, `cancelled`, `failed`, `completed`, or `expired`.
@@ -44,7 +44,7 @@ defmodule ExOpenAI.Components.RunStepObject do
     The details of the run step.
 
   * `:thread_id` - **required** - `String.t()`
-    The ID of the [thread](https://platform.openai.com/docs/api-reference/threads) that was run.
+    The ID of the [thread](https://developers.openai.com/api/docs/assistants/migration) that was run.
 
   * `:type` - **required** - `:message_creation | :tool_calls`
     The type of run step, which can be either `message_creation` or `tool_calls`.

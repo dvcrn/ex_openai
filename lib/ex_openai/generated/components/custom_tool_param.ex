@@ -2,11 +2,14 @@ defmodule ExOpenAI.Components.CustomToolParam do
   use ExOpenAI.Jason
 
   @moduledoc """
-  A custom tool that processes input using a specified format. Learn more about   [custom tools](https://platform.openai.com/docs/guides/function-calling#custom-tools)
+  A custom tool that processes input using a specified format. Learn more about   [custom tools](https://developers.openai.com/api/docs/guides/function-calling#custom-tools)
 
   ## Fields
 
   * `:allowed_callers` - **optional** - `list(ExOpenAI.Components.CallableToolAllowedCaller.t()) | nil`
+
+  * `:async` - **optional** - `boolean()`
+    Whether the tool response can be returned asynchronously versus immediately returned on next response creation.
 
   * `:defer_loading` - **optional** - `boolean()`
     Whether this tool should be deferred and discovered via tool search.
@@ -28,6 +31,7 @@ defmodule ExOpenAI.Components.CustomToolParam do
   @type t() :: %{
           __struct__: __MODULE__,
           allowed_callers: (list(ExOpenAI.Components.CallableToolAllowedCaller.t()) | nil) | nil,
+          async: boolean() | nil,
           defer_loading: boolean() | nil,
           description: String.t() | nil,
           format:
@@ -43,6 +47,7 @@ defmodule ExOpenAI.Components.CustomToolParam do
           | %{
               optional(:allowed_callers) =>
                 list(ExOpenAI.Components.CallableToolAllowedCaller.input()) | nil,
+              optional(:async) => boolean(),
               optional(:defer_loading) => boolean(),
               optional(:description) => String.t(),
               optional(:format) =>
@@ -51,5 +56,5 @@ defmodule ExOpenAI.Components.CustomToolParam do
               required(:name) => String.t(),
               required(:type) => :custom | String.t()
             }
-  defstruct [:allowed_callers, :defer_loading, :description, :format, :name, :type]
+  defstruct [:allowed_callers, :async, :defer_loading, :description, :format, :name, :type]
 end

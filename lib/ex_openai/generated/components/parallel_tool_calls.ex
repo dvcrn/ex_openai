@@ -1,6 +1,6 @@
 defmodule ExOpenAI.Components.ParallelToolCalls do
   @moduledoc """
-  Whether to enable [parallel function calling](https://platform.openai.com/docs/guides/function-calling#configuring-parallel-function-calling) during tool use.
+  Whether to enable [parallel function calling](https://developers.openai.com/api/docs/guides/function-calling#parallel-function-calling) during tool use.
 
   ## Type
 

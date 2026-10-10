@@ -45,6 +45,22 @@ defmodule ExOpenAI.ReleaseRegressionTest do
                     [metadata: %{project: "test"}], _, []}
   end
 
+  test "union request bodies supply their members' properties" do
+    ExOpenAI.Audio.create_voice({"sample.wav", "audio"}, "cons_1", "Narrator")
+    assert_receive {:request, :post, "/audio/voices", body, :"multipart/form-data", []}
+    assert body[:consent] == "cons_1"
+    assert body[:name] == "Narrator"
+
+    ExOpenAI.Agents.create_agent_environment_file("env_1",
+      type: :file_id,
+      file_id: "file_1",
+      path: "/data/input.csv"
+    )
+
+    assert_receive {:request, :post, "/agents/environments/env_1/files", body, _, []}
+    assert Enum.sort(body) == [file_id: "file_1", path: "/data/input.csv", type: :file_id]
+  end
+
   test "array and object query filters use bracketed keys" do
     ExOpenAI.Conversations.list_conversation_items("conv_1",
       include: ["message.output_text.logprobs", "message.input_image.image_url"]

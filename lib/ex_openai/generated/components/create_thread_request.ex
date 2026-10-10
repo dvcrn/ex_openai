@@ -9,7 +9,7 @@ defmodule ExOpenAI.Components.CreateThreadRequest do
   ## Fields
 
   * `:messages` - **optional** - `list(ExOpenAI.Components.CreateMessageRequest.t())`
-    A list of [messages](https://platform.openai.com/docs/api-reference/messages) to start the thread with.
+    A list of [messages](https://developers.openai.com/api/docs/assistants/migration) to start the thread with.
 
   * `:metadata` - **optional** - `ExOpenAI.Components.Metadata.t()`
 

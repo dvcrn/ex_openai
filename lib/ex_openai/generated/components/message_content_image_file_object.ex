@@ -2,7 +2,7 @@ defmodule ExOpenAI.Components.MessageContentImageFileObject do
   use ExOpenAI.Jason
 
   @moduledoc """
-  References an image [File](https://platform.openai.com/docs/api-reference/files) in the content of a message.
+  References an image [File](https://developers.openai.com/api/reference/resources/files) in the content of a message.
 
   ## Fields
 

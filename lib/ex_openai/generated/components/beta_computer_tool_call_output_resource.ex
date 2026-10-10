@@ -20,7 +20,7 @@ defmodule ExOpenAI.Components.BetaComputerToolCallOutputResource do
     The identifier of the actor that created the item.
 
   * `:id` - **required** - `String.t()`
-    The unique ID of the computer call tool output.
+    The ID of the computer tool call output.
 
   * `:output` - **required** - `ExOpenAI.Components.BetaComputerScreenshotImage.t()`
 

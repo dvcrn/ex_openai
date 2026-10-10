@@ -4,6 +4,8 @@ defmodule ExOpenAI.Batches do
   """
   (
     @doc """
+    List batches
+
     List your organization's batches.
 
     ## Options
@@ -54,6 +56,8 @@ defmodule ExOpenAI.Batches do
 
   (
     @doc """
+    Create batch
+
     Creates and executes a batch from an uploaded file of requests
 
     ## Parameters
@@ -69,9 +73,9 @@ defmodule ExOpenAI.Batches do
     * `input_file_id` - **required** - `String.t()`
       The ID of an uploaded file that contains requests for the new batch.
 
-    See [upload file](https://platform.openai.com/docs/api-reference/files/create) for how to upload a file.
+    See [upload file](https://developers.openai.com/api/reference/resources/files/methods/create) for how to upload a file.
 
-    Your input file must be formatted as a [JSONL file](https://platform.openai.com/docs/api-reference/batch/request-input), and must be uploaded with the purpose `batch`. The file can contain up to 50,000 requests, and can be up to 200 MB in size.
+    Your input file must be formatted as a [JSONL file](https://developers.openai.com/api/docs/guides/batch#1-prepare-your-batch-file), and must be uploaded with the purpose `batch`. The file can contain up to 50,000 requests, and can be up to 200 MB in size.
 
     ## Options
 
@@ -140,6 +144,8 @@ defmodule ExOpenAI.Batches do
 
   (
     @doc """
+    Retrieve batch
+
     Retrieves a batch.
 
     ## Parameters
@@ -186,6 +192,8 @@ defmodule ExOpenAI.Batches do
 
   (
     @doc """
+    Cancel batch
+
     Cancels an in-progress batch. The batch will be in status `cancelling` for up to 10 minutes, before changing to `cancelled`, where it will have partial results (if any) available in the output file.
 
     ## Parameters

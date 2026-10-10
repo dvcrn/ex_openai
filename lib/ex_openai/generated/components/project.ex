@@ -25,6 +25,9 @@ defmodule ExOpenAI.Components.Project do
     The object type, which is always `organization.project`
     Allowed values: `"organization.project"`
 
+  * `:residency` - **optional** - `ExOpenAI.Components.PublicProjectResidency.t()`
+    The residency configuration for the project.
+
   * `:status` - **optional** - `String.t() | nil`
     `active` or `archived`
   """
@@ -36,6 +39,7 @@ defmodule ExOpenAI.Components.Project do
           id: String.t(),
           name: (String.t() | nil) | nil,
           object: :"organization.project",
+          residency: ExOpenAI.Components.PublicProjectResidency.t() | nil,
           status: (String.t() | nil) | nil
         }
   @typedoc "Accepted struct or atom-keyed input map."
@@ -48,7 +52,17 @@ defmodule ExOpenAI.Components.Project do
               required(:id) => String.t(),
               optional(:name) => String.t() | nil,
               required(:object) => :"organization.project" | String.t(),
+              optional(:residency) => ExOpenAI.Components.PublicProjectResidency.input(),
               optional(:status) => String.t() | nil
             }
-  defstruct [:archived_at, :created_at, :external_key_id, :id, :name, :object, :status]
+  defstruct [
+    :archived_at,
+    :created_at,
+    :external_key_id,
+    :id,
+    :name,
+    :object,
+    :residency,
+    :status
+  ]
 end

@@ -6,6 +6,9 @@ defmodule ExOpenAI.Components.CustomToolCallResource do
 
   ## Fields
 
+  * `:async` - **optional** - `boolean()`
+    Whether the custom tool call runs asynchronously.
+
   * `:call_id` - **required** - `String.t()`
     An identifier used to map this custom tool call to a tool call output.
 
@@ -36,6 +39,7 @@ defmodule ExOpenAI.Components.CustomToolCallResource do
   """
   @type t() :: %{
           __struct__: __MODULE__,
+          async: boolean() | nil,
           call_id: String.t(),
           caller: (ExOpenAI.Components.ToolCallCaller.t() | nil) | nil,
           created_by: String.t() | nil,
@@ -50,6 +54,7 @@ defmodule ExOpenAI.Components.CustomToolCallResource do
   @type input() ::
           t()
           | %{
+              optional(:async) => boolean(),
               required(:call_id) => String.t(),
               optional(:caller) => ExOpenAI.Components.ToolCallCaller.input() | nil,
               optional(:created_by) => String.t(),
@@ -60,5 +65,16 @@ defmodule ExOpenAI.Components.CustomToolCallResource do
               required(:status) => ExOpenAI.Components.FunctionCallStatus.input(),
               required(:type) => :custom_tool_call | String.t()
             }
-  defstruct [:call_id, :caller, :created_by, :id, :input, :name, :namespace, :status, :type]
+  defstruct [
+    :async,
+    :call_id,
+    :caller,
+    :created_by,
+    :id,
+    :input,
+    :name,
+    :namespace,
+    :status,
+    :type
+  ]
 end

@@ -10,7 +10,7 @@ defmodule ExOpenAI.Components.FineTuningJobEvent do
     The Unix timestamp (in seconds) for when the fine-tuning job was created.
     Format: `unixtime`
 
-  * `:data` - **optional** - `map()`
+  * `:data` - **optional** - `map() | nil`
     The data associated with the event.
 
   * `:id` - **required** - `String.t()`
@@ -46,7 +46,7 @@ defmodule ExOpenAI.Components.FineTuningJobEvent do
           t()
           | %{
               required(:created_at) => integer(),
-              optional(:data) => map(),
+              optional(:data) => map() | nil,
               required(:id) => String.t(),
               required(:level) => ((:info | :warn) | :error) | String.t(),
               required(:message) => String.t(),

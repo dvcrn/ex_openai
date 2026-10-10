@@ -4,6 +4,8 @@ defmodule ExOpenAI.Projects do
   """
   (
     @doc """
+    List project group role assignments
+
     Lists the project roles assigned to a group within a project.
 
     ## Parameters
@@ -73,6 +75,8 @@ defmodule ExOpenAI.Projects do
 
   (
     @doc """
+    Assign project role to group
+
     Assigns a project role to a group within a project.
 
     ## Parameters
@@ -130,6 +134,8 @@ defmodule ExOpenAI.Projects do
 
   (
     @doc """
+    Unassign project role from group
+
     Unassigns a project role from a group within a project.
 
     ## Parameters
@@ -190,6 +196,8 @@ defmodule ExOpenAI.Projects do
 
   (
     @doc """
+    Retrieve project group role
+
     Retrieves a project role assigned to a group.
 
     ## Parameters
@@ -248,6 +256,8 @@ defmodule ExOpenAI.Projects do
 
   (
     @doc """
+    List project roles
+
     Lists the roles configured for a project.
 
     ## Parameters
@@ -312,6 +322,8 @@ defmodule ExOpenAI.Projects do
 
   (
     @doc """
+    Create project role
+
     Creates a custom role for a project.
 
     ## Parameters
@@ -374,6 +386,8 @@ defmodule ExOpenAI.Projects do
 
   (
     @doc """
+    Delete project role
+
     Deletes a custom role from a project.
 
     ## Parameters
@@ -427,6 +441,8 @@ defmodule ExOpenAI.Projects do
 
   (
     @doc """
+    Retrieve project role
+
     Retrieves a project role.
 
     ## Parameters
@@ -480,6 +496,8 @@ defmodule ExOpenAI.Projects do
 
   (
     @doc """
+    Update project role
+
     Updates an existing project role.
 
     ## Parameters
@@ -550,6 +568,8 @@ defmodule ExOpenAI.Projects do
 
   (
     @doc """
+    List project user role assignments
+
     Lists the project roles assigned to a user within a project.
 
     ## Parameters
@@ -619,6 +639,8 @@ defmodule ExOpenAI.Projects do
 
   (
     @doc """
+    Assign project role to user
+
     Assigns a project role to a user within a project.
 
     ## Parameters
@@ -676,6 +698,8 @@ defmodule ExOpenAI.Projects do
 
   (
     @doc """
+    Unassign project role from user
+
     Unassigns a project role from a user within a project.
 
     ## Parameters
@@ -736,6 +760,8 @@ defmodule ExOpenAI.Projects do
 
   (
     @doc """
+    Retrieve project user role
+
     Retrieves a project role assigned to a user.
 
     ## Parameters

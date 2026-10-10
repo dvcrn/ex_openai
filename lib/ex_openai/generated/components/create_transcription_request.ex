@@ -10,6 +10,7 @@ defmodule ExOpenAI.Components.CreateTranscriptionRequest do
 
   * `:file` - **required** - `binary()`
     The audio file object (not file name) to transcribe, in one of these formats: flac, mp3, mp4, mpeg, mpga, m4a, ogg, wav, or webm.
+  The request must include enough format metadata for the file to be identified. We recommend an extension-bearing filename and an appropriate content type.
     Format: `binary`
 
   * `:include` - **optional** - `list(ExOpenAI.Components.TranscriptionInclude.t())`
@@ -41,7 +42,7 @@ defmodule ExOpenAI.Components.CreateTranscriptionRequest do
     ID of the model to use. The options are `gpt-transcribe`, `gpt-4o-transcribe`, `gpt-4o-mini-transcribe`, `gpt-4o-mini-transcribe-2025-12-15`, `whisper-1` (which is powered by our open source Whisper V2 model), and `gpt-4o-transcribe-diarize`.
 
   * `:prompt` - **optional** - `String.t()`
-    An optional text to guide the model's style or continue a previous audio segment. The [prompt](https://platform.openai.com/docs/guides/speech-to-text#prompting) should match the audio language. This field is not supported when using `gpt-4o-transcribe-diarize`.
+    An optional text to guide the model's style or continue a previous audio segment. The [prompt](https://developers.openai.com/api/docs/guides/speech-to-text#prompting) should match the audio language. This field is not supported when using `gpt-4o-transcribe-diarize`.
 
   * `:response_format` - **optional** - `ExOpenAI.Components.AudioResponseFormat.t()`
 

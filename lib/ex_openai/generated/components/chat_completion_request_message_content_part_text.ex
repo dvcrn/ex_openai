@@ -2,7 +2,7 @@ defmodule ExOpenAI.Components.ChatCompletionRequestMessageContentPartText do
   use ExOpenAI.Jason
 
   @moduledoc """
-  Learn about [text inputs](https://platform.openai.com/docs/guides/text-generation).
+  Learn about [text inputs](https://developers.openai.com/api/docs/guides/text).
 
 
   ## Fields

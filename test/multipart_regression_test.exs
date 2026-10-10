@@ -38,6 +38,7 @@ defmodule ExOpenAI.MultipartRegressionTest do
         assert {:ok, _} =
                  ExOpenAI.Images.create_image_edit(
                    [{"a.png", <<137, 80, 78, 71>>}, {"b.png", <<137, 80, 78, 71>>}],
+                   "gpt-image-1",
                    "combine",
                    n: 1,
                    base_url: base_url,

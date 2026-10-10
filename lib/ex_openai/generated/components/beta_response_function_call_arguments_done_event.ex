@@ -15,9 +15,6 @@ defmodule ExOpenAI.Components.BetaResponseFunctionCallArgumentsDoneEvent do
   * `:item_id` - **required** - `String.t()`
     The ID of the item.
 
-  * `:name` - **required** - `String.t()`
-    The name of the function that was called.
-
   * `:output_index` - **required** - `integer()`
     The index of the output item.
 
@@ -32,7 +29,6 @@ defmodule ExOpenAI.Components.BetaResponseFunctionCallArgumentsDoneEvent do
           agent: (ExOpenAI.Components.BetaAgentTag.t() | nil) | nil,
           arguments: String.t(),
           item_id: String.t(),
-          name: String.t(),
           output_index: integer(),
           sequence_number: integer(),
           type: :"response.function_call_arguments.done"
@@ -44,10 +40,9 @@ defmodule ExOpenAI.Components.BetaResponseFunctionCallArgumentsDoneEvent do
               optional(:agent) => ExOpenAI.Components.BetaAgentTag.input() | nil,
               required(:arguments) => String.t(),
               required(:item_id) => String.t(),
-              required(:name) => String.t(),
               required(:output_index) => integer(),
               required(:sequence_number) => integer(),
               required(:type) => :"response.function_call_arguments.done" | String.t()
             }
-  defstruct [:agent, :arguments, :item_id, :name, :output_index, :sequence_number, :type]
+  defstruct [:agent, :arguments, :item_id, :output_index, :sequence_number, :type]
 end

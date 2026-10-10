@@ -7,7 +7,10 @@ defmodule ExOpenAI.Components.ResponseOutputItemAddedEvent do
   ## Fields
 
   * `:item` - **required** - `ExOpenAI.Components.OutputItem.t()`
-    The output item that was added.
+    The output item that was added. For reasoning items, `encrypted_content`
+  may be incomplete while the item is in progress. Use the reasoning item
+  from the corresponding `response.output_item.done` event when passing it
+  as input to a subsequent request.
 
   * `:output_index` - **required** - `integer()`
     The index of the output item that was added.

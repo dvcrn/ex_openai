@@ -111,6 +111,34 @@ IO.inspect(response.output)
 IO.inspect(items)
 ```
 
+## Decisions
+
+Ask classification or scoring questions about one input. Answers come back in
+question order, and a question the model declines returns a refusal.
+
+```elixir
+{:ok, decision} = ExOpenAI.Decisions.create_decision(
+  "The package arrived with a broken screen.",
+  "gpt-6-luna",
+  [
+    %{type: :predicate, name: "damaged", instructions: "Does the customer report a damaged item?"},
+    %{
+      type: :choice,
+      name: "team",
+      instructions: "Which team should handle this?",
+      choices: [%{value: "shipping"}, %{value: "billing"}]
+    }
+  ]
+)
+
+Enum.each(decision.answers, fn
+  %ExOpenAI.Components.AnswerResourcePredicate{name: name, probability: p} -> IO.puts("#{name}: #{p}")
+  %ExOpenAI.Components.AnswerResourceChoice{name: name, choice: choice} -> IO.puts("#{name}: #{choice}")
+  %ExOpenAI.Components.AnswerResourceScore{name: name, score: score} -> IO.puts("#{name}: #{score}")
+  %ExOpenAI.Components.AnswerResourceRefusal{name: name} -> IO.puts("#{name}: refused")
+end)
+```
+
 ## Assistants and threads
 
 ```elixir
@@ -141,7 +169,7 @@ a result is available.
 ## Images
 
 ```elixir
-{:ok, response} = ExOpenAI.Images.create_image("A mountain lake at sunset", n: 1)
+{:ok, response} = ExOpenAI.Images.create_image("gpt-image-1", "A mountain lake at sunset", n: 1)
 IO.inspect(response.data)
 ```
 
@@ -151,7 +179,7 @@ list of uploads for the image argument. The mask is a keyword option.
 ```elixir
 image = {"image.png", File.read!("path/to/image.png")}
 mask = {"mask.png", File.read!("path/to/mask.png")}
-{:ok, edited} = ExOpenAI.Images.create_image_edit(image, "Add a cat", mask: mask, n: 1)
+{:ok, edited} = ExOpenAI.Images.create_image_edit(image, "gpt-image-1", "Add a cat", mask: mask, n: 1)
 IO.inspect(edited.data)
 ```
 

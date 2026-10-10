@@ -2,6 +2,8 @@ defmodule ExOpenAI.Components.WebhookLiveCallIncoming do
   use ExOpenAI.Jason
 
   @moduledoc """
+  Deprecated: use `live.transport.incoming`. Retained for existing subscriptions
+  during migration; new subscriptions to this event are not allowed.
   Sent when an incoming API SIP session is available for Live acceptance. The
   same pending session can also emit `realtime.call.incoming`; the first
   successful Realtime or Live accept endpoint selects the runtime surface.
@@ -13,7 +15,7 @@ defmodule ExOpenAI.Components.WebhookLiveCallIncoming do
     The Unix timestamp (in seconds) of when the event was created.
     Format: `unixtime`
 
-  * `:data` - **required** - `%{ required(:session_id) => String.t(), required(:sip_headers) => list(%{required(:name) => String.t(), required(:value) => String.t()}) }`
+  * `:data` - **required** - `%{ required(:session_id) => String.t(), required(:sip_headers) => list(%{required(:name) => String.t(), required(:value) => String.t()}), optional(:sip_media_security) => :rtp | :srtp | String.t() }`
     Event data payload.
 
   * `:id` - **required** - `String.t()`
@@ -33,7 +35,8 @@ defmodule ExOpenAI.Components.WebhookLiveCallIncoming do
           data: %{
             required(:session_id) => String.t(),
             required(:sip_headers) =>
-              list(%{required(:name) => String.t(), required(:value) => String.t()})
+              list(%{required(:name) => String.t(), required(:value) => String.t()}),
+            optional(:sip_media_security) => (:rtp | :srtp) | String.t()
           },
           id: String.t(),
           object: :event | nil,
@@ -47,7 +50,8 @@ defmodule ExOpenAI.Components.WebhookLiveCallIncoming do
               required(:data) => %{
                 required(:session_id) => String.t(),
                 required(:sip_headers) =>
-                  list(%{required(:name) => String.t(), required(:value) => String.t()})
+                  list(%{required(:name) => String.t(), required(:value) => String.t()}),
+                optional(:sip_media_security) => ((:rtp | :srtp) | String.t()) | String.t()
               },
               required(:id) => String.t(),
               optional(:object) => :event | String.t(),

@@ -17,7 +17,7 @@ defmodule ExOpenAI.Components.GraderScoreModel do
     The name of the grader.
 
   * `:range` - **optional** - `list(number())`
-    The range of the score. Defaults to `[0, 1]`.
+    The service requires two numbers for the score range. Defaults to `[0, 1]`.
 
   * `:sampling_params` - **optional** - `%{ optional(:max_completions_tokens) => integer() | nil, optional(:reasoning_effort) => ExOpenAI.Components.ReasoningEffort.t(), optional(:seed) => integer() | nil, optional(:temperature) => number() | nil, optional(:top_p) => number() | nil }`
     The sampling parameters for the model.

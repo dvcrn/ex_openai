@@ -4,6 +4,8 @@ defmodule ExOpenAI.Audio do
   """
   (
     @doc """
+    Create speech
+
     Generates audio from the input text.
 
     Returns the audio file content, or a stream of audio events.
@@ -16,10 +18,10 @@ defmodule ExOpenAI.Audio do
       Constraints: maxLength: 4096
 
     * `model` - **required** - `String.t() | :"tts-1" | :"tts-1-hd" | :"gpt-4o-mini-tts" | :"gpt-4o-mini-tts-2025-12-15" | String.t()`
-      One of the available [TTS models](https://platform.openai.com/docs/models#tts): `tts-1`, `tts-1-hd`, `gpt-4o-mini-tts`, or `gpt-4o-mini-tts-2025-12-15`.
+      One of the available [TTS models](https://developers.openai.com/api/docs/guides/text-to-speech): `tts-1`, `tts-1-hd`, `gpt-4o-mini-tts`, or `gpt-4o-mini-tts-2025-12-15`.
 
-    * `voice` - **required** - `ExOpenAI.Components.VoiceIdsOrCustomVoice.input()`
-      The voice to use when generating the audio. Supported built-in voices are `alloy`, `ash`, `ballad`, `coral`, `echo`, `fable`, `onyx`, `nova`, `sage`, `shimmer`, `verse`, `marin`, and `cedar`. You may also provide a custom voice object with an `id`, for example `{ "id": "voice_1234" }`. Previews of the voices are available in the [Text to speech guide](https://platform.openai.com/docs/guides/text-to-speech#voice-options).
+    * `voice` - **required** - `ExOpenAI.Components.VoiceIdsShared.input() | :fable | :onyx | :nova | String.t() | %{required(:id) => String.t()}`
+      The voice to use when generating the audio. Supported built-in voices are `alloy`, `ash`, `ballad`, `coral`, `echo`, `fable`, `onyx`, `nova`, `sage`, `shimmer`, `verse`, `marin`, and `cedar`. You may also provide a custom voice object with an `id`, for example `{ "id": "voice_1234" }`. Previews of the voices are available in the [Text to speech guide](https://developers.openai.com/api/docs/guides/text-to-speech#voice-options). Custom voices must be created from audio samples.
 
     ## Options
 
@@ -61,7 +63,11 @@ defmodule ExOpenAI.Audio do
                 | (((:"tts-1" | :"tts-1-hd") | :"gpt-4o-mini-tts")
                    | :"gpt-4o-mini-tts-2025-12-15")
                 | String.t(),
-              voice :: ExOpenAI.Components.VoiceIdsOrCustomVoice.input(),
+              voice ::
+                (ExOpenAI.Components.VoiceIdsShared.input()
+                 | ((:fable | :onyx) | :nova)
+                 | String.t())
+                | %{required(:id) => String.t()},
               opts :: [create_speech_opt()]
             ) :: {:ok, binary() | reference()} | {:error, any()}
     )
@@ -117,16 +123,20 @@ defmodule ExOpenAI.Audio do
 
   (
     @doc """
+    Create transcription
+
     Transcribes audio into the input language.
 
     Returns a transcription object in `json`, `diarized_json`, or `verbose_json`
-    format, or a stream of transcript events.
+    format, plain text in `text`, `srt`, or `vtt` format, or a stream of
+    transcript events. Supported formats depend on the model.
 
 
     ## Parameters
 
     * `file` - **required** - `binary() | {String.t(), binary()}`
       The audio file object (not file name) to transcribe, in one of these formats: flac, mp3, mp4, mpeg, mpga, m4a, ogg, wav, or webm.
+    The request must include enough format metadata for the file to be identified. We recommend an extension-bearing filename and an appropriate content type.
       Format: `binary`
 
     * `model` - **required** - `String.t() | :"whisper-1" | :"gpt-transcribe" | :"gpt-4o-transcribe" | :"gpt-4o-mini-transcribe" | :"gpt-4o-mini-transcribe-2025-12-15" | :"gpt-4o-transcribe-diarize" | String.t()`
@@ -163,7 +173,7 @@ defmodule ExOpenAI.Audio do
       Constraints: minItems: 1
 
     * `prompt` - **optional** - `String.t()`
-      An optional text to guide the model's style or continue a previous audio segment. The [prompt](https://platform.openai.com/docs/guides/speech-to-text#prompting) should match the audio language. This field is not supported when using `gpt-4o-transcribe-diarize`.
+      An optional text to guide the model's style or continue a previous audio segment. The [prompt](https://developers.openai.com/api/docs/guides/speech-to-text#prompting) should match the audio language. This field is not supported when using `gpt-4o-transcribe-diarize`.
 
     * `response_format` - **optional** - `ExOpenAI.Components.AudioResponseFormat.input()`
 
@@ -304,12 +314,14 @@ defmodule ExOpenAI.Audio do
 
   (
     @doc """
+    Create translation
+
     Translates audio into English.
 
     ## Parameters
 
     * `file` - **required** - `binary() | {String.t(), binary()}`
-      The audio file object (not file name) translate, in one of these formats: flac, mp3, mp4, mpeg, mpga, m4a, ogg, wav, or webm.
+      The audio file object (not file name) translate, in one of these formats: flac, mp3, mp4, mpeg, mpga, m4a, ogg, wav, or webm. The request must include enough format metadata for the file to be identified. We recommend an extension-bearing filename and an appropriate content type.
       Format: `binary`
 
     * `model` - **required** - `String.t() | :"whisper-1" | String.t()`
@@ -319,7 +331,7 @@ defmodule ExOpenAI.Audio do
     ## Options
 
     * `prompt` - **optional** - `String.t()`
-      An optional text to guide the model's style or continue a previous audio segment. The [prompt](https://platform.openai.com/docs/guides/speech-to-text#prompting) should be in English.
+      An optional text to guide the model's style or continue a previous audio segment. The [prompt](https://developers.openai.com/api/docs/guides/speech-to-text#prompting) should be in English.
 
     * `response_format` - **optional** - `:json | :text | :srt | :verbose_json | :vtt | String.t()`
       The format of the output, in one of these options: `json`, `text`, `srt`, `verbose_json`, or `vtt`.
@@ -394,12 +406,9 @@ defmodule ExOpenAI.Audio do
 
   (
     @doc """
+    List voice consents
+
     Returns a list of voice consent recordings.
-
-    List consent recordings available to your organization for creating custom voices.
-
-    See the [custom voices guide](https://platform.openai.com/docs/guides/text-to-speech#custom-voices). Custom voices are limited to eligible customers.
-
 
     ## Options
 
@@ -451,12 +460,9 @@ defmodule ExOpenAI.Audio do
 
   (
     @doc """
+    Create voice consent
+
     Upload a voice consent recording.
-
-    Upload a consent recording that authorizes creation of a custom voice.
-
-    See the [custom voices guide](https://platform.openai.com/docs/guides/text-to-speech#custom-voices) for requirements and best practices. Custom voices are limited to eligible customers.
-
 
     ## Parameters
 
@@ -515,12 +521,9 @@ defmodule ExOpenAI.Audio do
 
   (
     @doc """
+    Delete voice consent
+
     Deletes a voice consent recording.
-
-    Delete a consent recording that was uploaded for creating custom voices.
-
-    See the [custom voices guide](https://platform.openai.com/docs/guides/text-to-speech#custom-voices). Custom voices are limited to eligible customers.
-
 
     ## Parameters
 
@@ -568,12 +571,9 @@ defmodule ExOpenAI.Audio do
 
   (
     @doc """
+    Retrieve voice consent
+
     Retrieves a voice consent recording.
-
-    Retrieve consent recording metadata used for creating custom voices.
-
-    See the [custom voices guide](https://platform.openai.com/docs/guides/text-to-speech#custom-voices). Custom voices are limited to eligible customers.
-
 
     ## Parameters
 
@@ -619,12 +619,9 @@ defmodule ExOpenAI.Audio do
 
   (
     @doc """
+    Update voice consent
+
     Updates a voice consent recording (metadata only).
-
-    Update consent recording metadata used for creating custom voices. This endpoint updates metadata only and does not replace the underlying audio.
-
-    See the [custom voices guide](https://platform.openai.com/docs/guides/text-to-speech#custom-voices). Custom voices are limited to eligible customers.
-
 
     ## Parameters
 
@@ -676,11 +673,13 @@ defmodule ExOpenAI.Audio do
 
   (
     @doc """
-    Creates a custom voice.
+    Create voice
 
     Create a custom voice you can use for audio output (for example, in Text-to-Speech and the Realtime API). This requires an audio sample and a previously uploaded consent recording.
 
-    See the [custom voices guide](https://platform.openai.com/docs/guides/text-to-speech#custom-voices) for requirements and best practices. Custom voices are limited to eligible customers.
+    Send `name`, `audio_sample`, and the `consent` recording ID as multipart form data. The optional `type` defaults to `audio_sample`.
+
+    Returns the saved voice's metadata. See the [custom voices guide](https://developers.openai.com/api/docs/guides/text-to-speech#custom-voices) for requirements and best practices. Custom voices are limited to eligible customers.
 
 
     ## Parameters
@@ -697,9 +696,17 @@ defmodule ExOpenAI.Audio do
 
     * `name` - **required** - `String.t()`
       The name of the new voice.
+      Constraints: minLength: 1, maxLength: 256
+
+    ## Options
+
+    * `type` - **optional** - `:audio_sample | String.t()`
+      The voice creation method. Defaults to `audio_sample` when omitted.
+      Allowed values: `"audio_sample"`
+      Default: `"audio_sample"`
     """
     (
-      @type create_voice_opt() :: ExOpenAI.request_option()
+      @type create_voice_opt() :: {:type, :audio_sample | String.t()} | ExOpenAI.request_option()
       @spec create_voice(
               audio_sample :: binary() | {String.t(), binary()},
               consent :: String.t(),
@@ -713,9 +720,9 @@ defmodule ExOpenAI.Audio do
       query_params = Keyword.take(opts, [])
       url = ExOpenAI.Query.append(url, query_params)
       body_params = [audio_sample: audio_sample, consent: consent, name: name]
-      optional_body_params = Keyword.take(opts, [])
+      optional_body_params = Keyword.take(opts, [:type])
       body_params = body_params ++ optional_body_params
-      optional_params_to_drop = [] |> Enum.reject(&(&1 == :stream))
+      optional_params_to_drop = [:type] |> Enum.reject(&(&1 == :stream))
       opts = Keyword.drop(opts, optional_params_to_drop)
 
       convert_response = fn response ->

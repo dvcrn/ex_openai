@@ -3,14 +3,18 @@ defmodule ExOpenAI.Components.ResponsesClientEventResponseCreate do
 
   @moduledoc """
   Client event for creating a response over a persistent WebSocket connection.
-  This payload uses the same top-level fields as `POST /v1/responses`.
+  This payload uses the same top-level fields as `POST /v1/responses`, plus
+  WebSocket-only envelope metadata.
 
   Notes:
   - `stream` is implicit over WebSocket and should not be sent.
   - `background` is not supported over WebSocket.
+  - `stream_id` is WebSocket-only and is not part of `POST /v1/responses`.
 
 
   ## Fields
+
+  * `:access_programs` - **optional** - `ExOpenAI.Components.AccessProgramsParam.t()`
 
   * `:background` - **optional** - `boolean() | nil`
 
@@ -31,9 +35,9 @@ defmodule ExOpenAI.Components.ResponsesClientEventResponseCreate do
   * `:metadata` - **optional** - `ExOpenAI.Components.Metadata.t()`
 
   * `:model` - **optional** - `ExOpenAI.Components.ModelIdsResponses.t()`
-    Model ID used to generate the response, like `gpt-4o` or `o3`. OpenAI
+    Model ID used to generate the response, like `gpt-6-astra`. OpenAI
   offers a wide range of models with different capabilities, performance
-  characteristics, and price points. Refer to the [model guide](https://platform.openai.com/docs/models)
+  characteristics, and price points. Refer to the [model guide](https://developers.openai.com/api/docs/models)
   to browse and compare available models.
 
   * `:moderation` - **optional** - `ExOpenAI.Components.ModerationParam.t() | nil`
@@ -46,7 +50,7 @@ defmodule ExOpenAI.Components.ResponsesClientEventResponseCreate do
 
   * `:prompt_cache_key` - **optional** - `String.t() | nil`
 
-  * `:prompt_cache_options` - **optional** - `ExOpenAI.Components.PromptCacheOptionsParam.t()`
+  * `:prompt_cache_options` - **optional** - `ExOpenAI.Components.ResponsePromptCacheOptionsParam.t()`
 
   * `:prompt_cache_retention` - **optional** - `:in_memory | :"24h" | nil`
 
@@ -54,11 +58,21 @@ defmodule ExOpenAI.Components.ResponsesClientEventResponseCreate do
 
   * `:safety_identifier` - **optional** - `String.t() | nil`
 
-  * `:service_tier` - **optional** - `ExOpenAI.Components.ServiceTier.t()`
+  * `:service_tier` - **optional** - `ExOpenAI.Components.ServiceTierResponses.t()`
 
   * `:store` - **optional** - `boolean() | nil`
 
   * `:stream` - **optional** - `boolean() | nil`
+
+  * `:stream_id` - **optional** - `String.t()`
+    The WebSocket lane for this response. Requests with the same
+  `stream_id` are processed FIFO, and events for the response echo the
+  same `stream_id`.
+
+  `stream_id` controls routing; `previous_response_id` controls
+  conversation lineage, so a new lane can fork from a response created
+  on another lane.
+    Constraints: minLength: 1, maxLength: 256, pattern: "^[A-Za-z0-9_.-]+$"
 
   * `:stream_options` - **optional** - `ExOpenAI.Components.ResponseStreamOptions.t()`
 
@@ -85,13 +99,14 @@ defmodule ExOpenAI.Components.ResponsesClientEventResponseCreate do
     The type of the client event. Always `response.create`.
     Allowed values: `"response.create"`
 
-  * `:user` - **optional** - `String.t()`
+  * `:user` - **optional** - `String.t() | nil`
     This field is being replaced by `safety_identifier` and `prompt_cache_key`. Use `prompt_cache_key` instead to maintain caching optimizations.
   A stable identifier for your end-users.
-  Used to boost cache hit rates by better bucketing similar requests and  to help OpenAI detect and prevent abuse. [Learn more](https://platform.openai.com/docs/guides/safety-best-practices#safety-identifiers).
+  Used to boost cache hit rates by better bucketing similar requests and  to help OpenAI detect and prevent abuse. [Learn more](https://developers.openai.com/api/docs/guides/safety-best-practices#implement-safety-identifiers).
   """
   @type t() :: %{
           __struct__: __MODULE__,
+          access_programs: ExOpenAI.Components.AccessProgramsParam.t() | nil,
           background: (boolean() | nil) | nil,
           context_management: (list(ExOpenAI.Components.ContextManagementParam.t()) | nil) | nil,
           conversation: (ExOpenAI.Components.ConversationParam.t() | nil) | nil,
@@ -107,13 +122,14 @@ defmodule ExOpenAI.Components.ResponsesClientEventResponseCreate do
           previous_response_id: (String.t() | nil) | nil,
           prompt: ExOpenAI.Components.Prompt.t() | nil,
           prompt_cache_key: (String.t() | nil) | nil,
-          prompt_cache_options: ExOpenAI.Components.PromptCacheOptionsParam.t() | nil,
+          prompt_cache_options: ExOpenAI.Components.ResponsePromptCacheOptionsParam.t() | nil,
           prompt_cache_retention: ((:in_memory | :"24h") | nil) | nil,
           reasoning: (ExOpenAI.Components.Reasoning.t() | nil) | nil,
           safety_identifier: (String.t() | nil) | nil,
-          service_tier: ExOpenAI.Components.ServiceTier.t() | nil,
+          service_tier: ExOpenAI.Components.ServiceTierResponses.t() | nil,
           store: (boolean() | nil) | nil,
           stream: (boolean() | nil) | nil,
+          stream_id: String.t() | nil,
           stream_options: ExOpenAI.Components.ResponseStreamOptions.t() | nil,
           temperature: (number() | nil) | nil,
           text: ExOpenAI.Components.ResponseTextParam.t() | nil,
@@ -129,6 +145,7 @@ defmodule ExOpenAI.Components.ResponsesClientEventResponseCreate do
   @type input() ::
           t()
           | %{
+              optional(:access_programs) => ExOpenAI.Components.AccessProgramsParam.input(),
               optional(:background) => boolean() | nil,
               optional(:context_management) =>
                 list(ExOpenAI.Components.ContextManagementParam.input()) | nil,
@@ -146,13 +163,14 @@ defmodule ExOpenAI.Components.ResponsesClientEventResponseCreate do
               optional(:prompt) => ExOpenAI.Components.Prompt.input(),
               optional(:prompt_cache_key) => String.t() | nil,
               optional(:prompt_cache_options) =>
-                ExOpenAI.Components.PromptCacheOptionsParam.input(),
+                ExOpenAI.Components.ResponsePromptCacheOptionsParam.input(),
               optional(:prompt_cache_retention) => ((:in_memory | :"24h") | String.t()) | nil,
               optional(:reasoning) => ExOpenAI.Components.Reasoning.input() | nil,
               optional(:safety_identifier) => String.t() | nil,
-              optional(:service_tier) => ExOpenAI.Components.ServiceTier.input(),
+              optional(:service_tier) => ExOpenAI.Components.ServiceTierResponses.input(),
               optional(:store) => boolean() | nil,
               optional(:stream) => boolean() | nil,
+              optional(:stream_id) => String.t(),
               optional(:stream_options) => ExOpenAI.Components.ResponseStreamOptions.input(),
               optional(:temperature) => number() | nil,
               optional(:text) => ExOpenAI.Components.ResponseTextParam.input(),
@@ -162,9 +180,10 @@ defmodule ExOpenAI.Components.ResponsesClientEventResponseCreate do
               optional(:top_p) => number() | nil,
               optional(:truncation) => ((:auto | :disabled) | String.t()) | nil,
               required(:type) => :"response.create" | String.t(),
-              optional(:user) => String.t()
+              optional(:user) => String.t() | nil
             }
   defstruct [
+    :access_programs,
     :background,
     :context_management,
     :conversation,
@@ -187,6 +206,7 @@ defmodule ExOpenAI.Components.ResponsesClientEventResponseCreate do
     :service_tier,
     :store,
     :stream,
+    :stream_id,
     :stream_options,
     :temperature,
     :text,

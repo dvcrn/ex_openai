@@ -4,6 +4,8 @@ defmodule ExOpenAI.Chatkit do
   """
   (
     @doc """
+    Create a ChatKit session
+
     Create a ChatKit session.
 
     ## Options
@@ -81,6 +83,8 @@ defmodule ExOpenAI.Chatkit do
 
   (
     @doc """
+    Cancel a ChatKit session
+
     Cancel an active ChatKit session and return its most recent metadata.
 
     Cancelling prevents new requests from using the issued client secret.
@@ -131,6 +135,8 @@ defmodule ExOpenAI.Chatkit do
 
   (
     @doc """
+    List ChatKit threads
+
     List ChatKit threads with optional pagination and user filters.
 
     ## Options
@@ -198,6 +204,8 @@ defmodule ExOpenAI.Chatkit do
 
   (
     @doc """
+    Delete a ChatKit thread
+
     Delete a ChatKit thread along with its items and stored attachments.
 
     ## Parameters
@@ -244,6 +252,8 @@ defmodule ExOpenAI.Chatkit do
 
   (
     @doc """
+    Retrieve a ChatKit thread
+
     Retrieve a ChatKit thread by its identifier.
 
     ## Parameters
@@ -290,6 +300,8 @@ defmodule ExOpenAI.Chatkit do
 
   (
     @doc """
+    List ChatKit thread items
+
     List items that belong to a ChatKit thread.
 
     ## Parameters

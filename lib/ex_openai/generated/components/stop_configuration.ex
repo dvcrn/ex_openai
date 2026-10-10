@@ -8,8 +8,8 @@ defmodule ExOpenAI.Components.StopConfiguration do
 
   ## Type
 
-  `String.t() | nil | list(String.t()) | nil`
+  `String.t() | list(String.t()) | nil`
   """
-  @type t() :: ((String.t() | nil) | list(String.t())) | nil
-  @type input() :: ((String.t() | nil) | list(String.t())) | nil
+  @type t() :: (String.t() | list(String.t())) | nil
+  @type input() :: (String.t() | list(String.t())) | nil
 end

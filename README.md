@@ -90,6 +90,7 @@ The API is organized into resource modules, including:
 - **Audio** - Speech, transcription, and translation
 - **Chat** - Chat completions API
 - **Completions** - Text completion API
+- **Decisions** - Classification and scoring questions about one input
 - **Embeddings** - Vector embeddings
 - **Files** - File management
 - **Images** - Image generation and editing

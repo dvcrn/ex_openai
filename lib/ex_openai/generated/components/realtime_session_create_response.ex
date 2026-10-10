@@ -7,7 +7,7 @@ defmodule ExOpenAI.Components.RealtimeSessionCreateResponse do
 
   ## Fields
 
-  * `:audio` - **optional** - `%{ optional(:input) => %{ optional(:format) => ExOpenAI.Components.RealtimeAudioFormats.t(), optional(:noise_reduction) => %{optional(:type) => ExOpenAI.Components.NoiseReductionType.t()}, optional(:transcription) => ExOpenAI.Components.AudioTranscriptionResponse.t(), optional(:turn_detection) => %{ optional(:prefix_padding_ms) => integer(), optional(:silence_duration_ms) => integer(), optional(:threshold) => number(), optional(:type) => String.t() } }, optional(:output) => %{ optional(:format) => ExOpenAI.Components.RealtimeAudioFormats.t(), optional(:speed) => number(), optional(:voice) => ExOpenAI.Components.VoiceIdsShared.t() } }`
+  * `:audio` - **optional** - `%{ optional(:input) => %{ optional(:format) => ExOpenAI.Components.RealtimeAudioFormats.t(), optional(:noise_reduction) => %{optional(:type) => ExOpenAI.Components.NoiseReductionType.t()} | nil, optional(:transcription) => ExOpenAI.Components.AudioTranscriptionResponse.t(), optional(:turn_detection) => %{ optional(:prefix_padding_ms) => integer(), optional(:silence_duration_ms) => integer(), optional(:threshold) => number(), optional(:type) => String.t() } | nil }, optional(:output) => %{ optional(:format) => ExOpenAI.Components.RealtimeAudioFormats.t(), optional(:speed) => number(), optional(:voice) => ExOpenAI.Components.VoiceIdsShared.t() } }`
     Configuration for input and output audio for the session.
 
   * `:expires_at` - **optional** - `integer()`
@@ -65,7 +65,7 @@ defmodule ExOpenAI.Components.RealtimeSessionCreateResponse do
   `auto` will create a trace for the session with default values for the
   workflow name, group id, and metadata.
 
-  * `:turn_detection` - **optional** - `%{ optional(:prefix_padding_ms) => integer(), optional(:silence_duration_ms) => integer(), optional(:threshold) => number(), optional(:type) => String.t() }`
+  * `:turn_detection` - **optional** - `%{ optional(:prefix_padding_ms) => integer(), optional(:silence_duration_ms) => integer(), optional(:threshold) => number(), optional(:type) => String.t() } | nil`
     Configuration for turn detection. Can be set to `null` to turn off. Server
   VAD means that the model will detect the start and end of speech based on
   audio volume and respond at the end of user speech.
@@ -76,16 +76,17 @@ defmodule ExOpenAI.Components.RealtimeSessionCreateResponse do
             %{
               optional(:input) => %{
                 optional(:format) => ExOpenAI.Components.RealtimeAudioFormats.t(),
-                optional(:noise_reduction) => %{
-                  optional(:type) => ExOpenAI.Components.NoiseReductionType.t()
-                },
+                optional(:noise_reduction) =>
+                  %{optional(:type) => ExOpenAI.Components.NoiseReductionType.t()} | nil,
                 optional(:transcription) => ExOpenAI.Components.AudioTranscriptionResponse.t(),
-                optional(:turn_detection) => %{
-                  optional(:prefix_padding_ms) => integer(),
-                  optional(:silence_duration_ms) => integer(),
-                  optional(:threshold) => number(),
-                  optional(:type) => String.t()
-                }
+                optional(:turn_detection) =>
+                  %{
+                    optional(:prefix_padding_ms) => integer(),
+                    optional(:silence_duration_ms) => integer(),
+                    optional(:threshold) => number(),
+                    optional(:type) => String.t()
+                  }
+                  | nil
               },
               optional(:output) => %{
                 optional(:format) => ExOpenAI.Components.RealtimeAudioFormats.t(),
@@ -128,17 +129,18 @@ defmodule ExOpenAI.Components.RealtimeSessionCreateResponse do
               optional(:audio) => %{
                 optional(:input) => %{
                   optional(:format) => ExOpenAI.Components.RealtimeAudioFormats.input(),
-                  optional(:noise_reduction) => %{
-                    optional(:type) => ExOpenAI.Components.NoiseReductionType.input()
-                  },
+                  optional(:noise_reduction) =>
+                    %{optional(:type) => ExOpenAI.Components.NoiseReductionType.input()} | nil,
                   optional(:transcription) =>
                     ExOpenAI.Components.AudioTranscriptionResponse.input(),
-                  optional(:turn_detection) => %{
-                    optional(:prefix_padding_ms) => integer(),
-                    optional(:silence_duration_ms) => integer(),
-                    optional(:threshold) => number(),
-                    optional(:type) => String.t()
-                  }
+                  optional(:turn_detection) =>
+                    %{
+                      optional(:prefix_padding_ms) => integer(),
+                      optional(:silence_duration_ms) => integer(),
+                      optional(:threshold) => number(),
+                      optional(:type) => String.t()
+                    }
+                    | nil
                 },
                 optional(:output) => %{
                   optional(:format) => ExOpenAI.Components.RealtimeAudioFormats.input(),
@@ -163,12 +165,14 @@ defmodule ExOpenAI.Components.RealtimeSessionCreateResponse do
                     optional(:metadata) => map(),
                     optional(:workflow_name) => String.t()
                   },
-              optional(:turn_detection) => %{
-                optional(:prefix_padding_ms) => integer(),
-                optional(:silence_duration_ms) => integer(),
-                optional(:threshold) => number(),
-                optional(:type) => String.t()
-              }
+              optional(:turn_detection) =>
+                %{
+                  optional(:prefix_padding_ms) => integer(),
+                  optional(:silence_duration_ms) => integer(),
+                  optional(:threshold) => number(),
+                  optional(:type) => String.t()
+                }
+                | nil
             }
   defstruct [
     :audio,

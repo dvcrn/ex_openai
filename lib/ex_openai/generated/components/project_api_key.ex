@@ -10,6 +10,9 @@ defmodule ExOpenAI.Components.ProjectApiKey do
     The Unix timestamp (in seconds) of when the API key was created
     Format: `unixtime`
 
+  * `:expires_at` - **optional** - `integer() | nil`
+    The Unix timestamp (in seconds) when the API key expires, or null if it does not expire.
+
   * `:id` - **required** - `String.t()`
     The identifier, which can be referenced in API endpoints
 
@@ -35,6 +38,7 @@ defmodule ExOpenAI.Components.ProjectApiKey do
   @type t() :: %{
           __struct__: __MODULE__,
           created_at: integer(),
+          expires_at: (integer() | nil) | nil,
           id: String.t(),
           last_used_at: integer() | nil,
           name: String.t(),
@@ -53,6 +57,7 @@ defmodule ExOpenAI.Components.ProjectApiKey do
           t()
           | %{
               required(:created_at) => integer(),
+              optional(:expires_at) => integer() | nil,
               required(:id) => String.t(),
               required(:last_used_at) => integer() | nil,
               required(:name) => String.t(),
@@ -68,6 +73,7 @@ defmodule ExOpenAI.Components.ProjectApiKey do
             }
   defstruct [
     :created_at,
+    :expires_at,
     :id,
     :last_used_at,
     :name,

@@ -2,7 +2,7 @@ defmodule ExOpenAI.Components.ChatCompletionRequestMessageContentPartAudio do
   use ExOpenAI.Jason
 
   @moduledoc """
-  Learn about [audio inputs](https://platform.openai.com/docs/guides/audio).
+  Learn about [audio inputs](https://developers.openai.com/api/docs/guides/audio).
 
 
   ## Fields

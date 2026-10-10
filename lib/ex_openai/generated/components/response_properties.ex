@@ -11,9 +11,9 @@ defmodule ExOpenAI.Components.ResponseProperties do
   * `:max_tool_calls` - **optional** - `integer() | nil`
 
   * `:model` - **optional** - `ExOpenAI.Components.ModelIdsResponses.t()`
-    Model ID used to generate the response, like `gpt-4o` or `o3`. OpenAI
+    Model ID used to generate the response, like `gpt-6-astra`. OpenAI
   offers a wide range of models with different capabilities, performance
-  characteristics, and price points. Refer to the [model guide](https://platform.openai.com/docs/models)
+  characteristics, and price points. Refer to the [model guide](https://developers.openai.com/api/docs/models)
   to browse and compare available models.
 
   * `:previous_response_id` - **optional** - `String.t() | nil`

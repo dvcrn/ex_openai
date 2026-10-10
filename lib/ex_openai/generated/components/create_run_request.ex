@@ -13,10 +13,10 @@ defmodule ExOpenAI.Components.CreateRunRequest do
     Adds additional messages to the thread before creating the run.
 
   * `:assistant_id` - **required** - `String.t()`
-    The ID of the [assistant](https://platform.openai.com/docs/api-reference/assistants) to use to execute this run.
+    The ID of the [assistant](https://developers.openai.com/api/docs/assistants/migration) to use to execute this run.
 
   * `:instructions` - **optional** - `String.t() | nil`
-    Overrides the [instructions](https://platform.openai.com/docs/api-reference/assistants/createAssistant) of the assistant. This is useful for modifying the behavior on a per-run basis.
+    Overrides the [instructions](https://developers.openai.com/api/docs/assistants/migration) of the assistant. This is useful for modifying the behavior on a per-run basis.
 
   * `:max_completion_tokens` - **optional** - `integer() | nil`
     The maximum number of completion tokens that may be used over the course of the run. The run will make a best effort to use only the number of completion tokens specified, across multiple turns of the run. If the run exceeds the number of completion tokens specified, the run will end with status `incomplete`. See `incomplete_details` for more info.
@@ -29,7 +29,7 @@ defmodule ExOpenAI.Components.CreateRunRequest do
   * `:metadata` - **optional** - `ExOpenAI.Components.Metadata.t()`
 
   * `:model` - **optional** - `String.t() | ExOpenAI.Components.AssistantSupportedModels.t() | nil`
-    The ID of the [Model](https://platform.openai.com/docs/api-reference/models) to be used to execute this run. If a value is provided here, it will override the model associated with the assistant. If not, the model associated with the assistant will be used.
+    The ID of the [Model](https://developers.openai.com/api/reference/resources/models) to be used to execute this run. If a value is provided here, it will override the model associated with the assistant. If not, the model associated with the assistant will be used.
 
   * `:parallel_tool_calls` - **optional** - `ExOpenAI.Components.ParallelToolCalls.t()`
 
@@ -69,7 +69,7 @@ defmodule ExOpenAI.Components.CreateRunRequest do
           max_completion_tokens: integer() | nil,
           max_prompt_tokens: integer() | nil,
           metadata: ExOpenAI.Components.Metadata.t() | nil,
-          model: (String.t() | ExOpenAI.Components.AssistantSupportedModels.t()) | nil,
+          model: ((String.t() | ExOpenAI.Components.AssistantSupportedModels.t()) | nil) | nil,
           parallel_tool_calls: ExOpenAI.Components.ParallelToolCalls.t() | nil,
           reasoning_effort: ExOpenAI.Components.ReasoningEffort.t() | nil,
           response_format: ExOpenAI.Components.AssistantsApiResponseFormatOption.t() | nil,

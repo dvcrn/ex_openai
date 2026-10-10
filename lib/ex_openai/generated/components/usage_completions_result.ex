@@ -8,13 +8,19 @@ defmodule ExOpenAI.Components.UsageCompletionsResult do
 
   * `:api_key_id` - **optional** - `String.t() | nil`
 
+  * `:api_source` - **optional** - `:agents_api | :unlabeled | nil`
+    When grouped by `api_source`, `agents_api` identifies attributed Agents API activity and `unlabeled` includes all records without published source attribution, including historical and unknown origins. Unlabeled does not imply direct API usage. Without source grouping, this field is null.
+
   * `:batch` - **optional** - `boolean() | nil`
 
   * `:input_audio_tokens` - **optional** - `integer()`
     The aggregated number of uncached audio input tokens used.
 
+  * `:input_cache_write_12h_tokens` - **optional** - `integer()`
+    The aggregated number of input tokens written to the cache with a 12-hour retention period.
+
   * `:input_cache_write_tokens` - **optional** - `integer()`
-    The aggregated number of input tokens written to the cache.
+    The aggregated number of input tokens written to the cache with a 30-minute retention period.
 
   * `:input_cached_audio_tokens` - **optional** - `integer()`
     The aggregated number of cached audio input tokens used.
@@ -69,8 +75,10 @@ defmodule ExOpenAI.Components.UsageCompletionsResult do
   @type t() :: %{
           __struct__: __MODULE__,
           api_key_id: (String.t() | nil) | nil,
+          api_source: ((:agents_api | :unlabeled) | nil) | nil,
           batch: (boolean() | nil) | nil,
           input_audio_tokens: integer() | nil,
+          input_cache_write_12h_tokens: integer() | nil,
           input_cache_write_tokens: integer() | nil,
           input_cached_audio_tokens: integer() | nil,
           input_cached_image_tokens: integer() | nil,
@@ -96,8 +104,10 @@ defmodule ExOpenAI.Components.UsageCompletionsResult do
           t()
           | %{
               optional(:api_key_id) => String.t() | nil,
+              optional(:api_source) => ((:agents_api | :unlabeled) | String.t()) | nil,
               optional(:batch) => boolean() | nil,
               optional(:input_audio_tokens) => integer(),
+              optional(:input_cache_write_12h_tokens) => integer(),
               optional(:input_cache_write_tokens) => integer(),
               optional(:input_cached_audio_tokens) => integer(),
               optional(:input_cached_image_tokens) => integer(),
@@ -120,8 +130,10 @@ defmodule ExOpenAI.Components.UsageCompletionsResult do
             }
   defstruct [
     :api_key_id,
+    :api_source,
     :batch,
     :input_audio_tokens,
+    :input_cache_write_12h_tokens,
     :input_cache_write_tokens,
     :input_cached_audio_tokens,
     :input_cached_image_tokens,

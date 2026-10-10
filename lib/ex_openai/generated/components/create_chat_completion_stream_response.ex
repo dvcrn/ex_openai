@@ -4,12 +4,12 @@ defmodule ExOpenAI.Components.CreateChatCompletionStreamResponse do
   @moduledoc """
   Represents a streamed chunk of a chat completion response returned
   by the model, based on the provided input.
-  [Learn more](https://platform.openai.com/docs/guides/streaming-responses).
+  [Learn more](https://developers.openai.com/api/docs/guides/streaming-responses).
 
 
   ## Fields
 
-  * `:choices` - **required** - `list(%{ required(:delta) => ExOpenAI.Components.ChatCompletionStreamResponseDelta.t(), required(:finish_reason) => :stop | :length | :tool_calls | :content_filter | :function_call | nil, required(:index) => integer(), optional(:logprobs) => %{ required(:content) => list(ExOpenAI.Components.ChatCompletionTokenLogprob.t()) | nil, required(:refusal) => list(ExOpenAI.Components.ChatCompletionTokenLogprob.t()) | nil } | nil })`
+  * `:choices` - **required** - `list(%{ required(:delta) => ExOpenAI.Components.ChatCompletionStreamResponseDelta.t(), optional(:finish_reason) => :stop | :length | :tool_calls | :content_filter | :function_call | nil, required(:index) => integer(), optional(:logprobs) => %{ required(:content) => list(ExOpenAI.Components.ChatCompletionTokenLogprob.t()) | nil, required(:refusal) => list(ExOpenAI.Components.ChatCompletionTokenLogprob.t()) | nil } | nil })`
     A list of chat completion choices. Can contain more than one elements if `n` is greater than 1. Can also be empty for the
   last chunk if you set `stream_options: {"include_usage": true}`.
 
@@ -24,6 +24,11 @@ defmodule ExOpenAI.Components.CreateChatCompletionStreamResponse do
     The model to generate the completion.
 
   * `:moderation` - **optional** - `ExOpenAI.Components.ChatCompletionModeration.t() | nil`
+
+  * `:obfuscation` - **optional** - `String.t()`
+    An obfuscation string added to normalize the size of streamed chunks as a
+  mitigation to certain side-channel attacks. The field is included by
+  default and omitted when `stream_options.include_obfuscation` is `false`.
 
   * `:object` - **required** - `:"chat.completion.chunk"`
     The object type, which is always `chat.completion.chunk`.
@@ -50,7 +55,7 @@ defmodule ExOpenAI.Components.CreateChatCompletionStreamResponse do
           choices:
             list(%{
               required(:delta) => ExOpenAI.Components.ChatCompletionStreamResponseDelta.t(),
-              required(:finish_reason) =>
+              optional(:finish_reason) =>
                 ((((:stop | :length) | :tool_calls) | :content_filter) | :function_call) | nil,
               required(:index) => integer(),
               optional(:logprobs) =>
@@ -66,10 +71,11 @@ defmodule ExOpenAI.Components.CreateChatCompletionStreamResponse do
           id: String.t(),
           model: String.t(),
           moderation: (ExOpenAI.Components.ChatCompletionModeration.t() | nil) | nil,
+          obfuscation: String.t() | nil,
           object: :"chat.completion.chunk",
           service_tier: ExOpenAI.Components.ServiceTier.t() | nil,
           system_fingerprint: String.t() | nil,
-          usage: ExOpenAI.Components.CompletionUsage.t() | nil
+          usage: (ExOpenAI.Components.CompletionUsage.t() | nil) | nil
         }
   @typedoc "Accepted struct or atom-keyed input map."
   @type input() ::
@@ -79,7 +85,7 @@ defmodule ExOpenAI.Components.CreateChatCompletionStreamResponse do
                 list(%{
                   required(:delta) =>
                     ExOpenAI.Components.ChatCompletionStreamResponseDelta.input(),
-                  required(:finish_reason) =>
+                  optional(:finish_reason) =>
                     ((((((:stop | :length) | :tool_calls) | :content_filter) | :function_call)
                       | nil)
                      | String.t())
@@ -98,6 +104,7 @@ defmodule ExOpenAI.Components.CreateChatCompletionStreamResponse do
               required(:id) => String.t(),
               required(:model) => String.t(),
               optional(:moderation) => ExOpenAI.Components.ChatCompletionModeration.input() | nil,
+              optional(:obfuscation) => String.t(),
               required(:object) => :"chat.completion.chunk" | String.t(),
               optional(:service_tier) => ExOpenAI.Components.ServiceTier.input(),
               optional(:system_fingerprint) => String.t(),
@@ -109,6 +116,7 @@ defmodule ExOpenAI.Components.CreateChatCompletionStreamResponse do
     :id,
     :model,
     :moderation,
+    :obfuscation,
     :object,
     :service_tier,
     :system_fingerprint,

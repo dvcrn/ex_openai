@@ -11,6 +11,7 @@ defmodule ExOpenAI.Components.ProjectUpdateRequest do
 
   * `:geography` - **optional** - `String.t() | nil`
     Geography for the project.
+  Deprecated: use `residency` when creating a project to configure data residency. This field is retained for backward compatibility.
 
   * `:name` - **optional** - `String.t() | nil`
     The updated name of the project, this name appears in reports.

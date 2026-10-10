@@ -8,6 +8,9 @@ defmodule ExOpenAI.Components.FunctionToolParam do
 
   * `:allowed_callers` - **optional** - `list(ExOpenAI.Components.CallableToolAllowedCaller.t()) | nil`
 
+  * `:async` - **optional** - `boolean()`
+    Whether the tool response can be returned asynchronously versus immediately returned on next response creation.
+
   * `:defer_loading` - **optional** - `boolean()`
     Whether this function should be deferred and discovered via tool search.
 
@@ -29,6 +32,7 @@ defmodule ExOpenAI.Components.FunctionToolParam do
   @type t() :: %{
           __struct__: __MODULE__,
           allowed_callers: (list(ExOpenAI.Components.CallableToolAllowedCaller.t()) | nil) | nil,
+          async: boolean() | nil,
           defer_loading: boolean() | nil,
           description: (String.t() | nil) | nil,
           name: String.t(),
@@ -43,6 +47,7 @@ defmodule ExOpenAI.Components.FunctionToolParam do
           | %{
               optional(:allowed_callers) =>
                 list(ExOpenAI.Components.CallableToolAllowedCaller.input()) | nil,
+              optional(:async) => boolean(),
               optional(:defer_loading) => boolean(),
               optional(:description) => String.t() | nil,
               required(:name) => String.t(),
@@ -53,6 +58,7 @@ defmodule ExOpenAI.Components.FunctionToolParam do
             }
   defstruct [
     :allowed_callers,
+    :async,
     :defer_loading,
     :description,
     :name,

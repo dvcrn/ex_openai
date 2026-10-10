@@ -32,7 +32,7 @@ defmodule ExOpenAI.Components.VectorStoreFileObject do
     The total vector store usage in bytes. Note that this may be different from the original file size.
 
   * `:vector_store_id` - **required** - `String.t()`
-    The ID of the [vector store](https://platform.openai.com/docs/api-reference/vector-stores/object) that the [File](https://platform.openai.com/docs/api-reference/files) is attached to.
+    The ID of the [vector store](https://developers.openai.com/api/reference/resources/vector_stores) that the [File](https://developers.openai.com/api/reference/resources/files) is attached to.
   """
   @type t() :: %{
           __struct__: __MODULE__,

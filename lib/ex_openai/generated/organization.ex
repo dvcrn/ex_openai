@@ -4,9 +4,9 @@ defmodule ExOpenAI.Organization do
   """
   (
     @doc """
-    List organization API keys
+    List all organization and project API keys.
 
-    Retrieve a paginated list of organization admin API keys.
+    List organization API keys
 
     ## Options
 
@@ -60,9 +60,9 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
-    Create an organization admin API key
+    Create admin API key
 
-    Create a new admin-level API key for the organization.
+    Create an organization admin API key
 
     ## Parameters
 
@@ -117,9 +117,9 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
-    Delete an organization admin API key
+    Delete admin API key
 
-    Delete the specified admin API key.
+    Delete an organization admin API key
 
     ## Parameters
 
@@ -181,9 +181,9 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
-    Retrieve a single organization API key
+    Retrieve admin API key
 
-    Get details for a specific organization API key by its ID.
+    Retrieve a single organization API key
 
     ## Parameters
 
@@ -228,6 +228,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    List audit logs
+
     List user actions and configuration changes within this organization.
 
     ## Options
@@ -239,7 +241,7 @@ defmodule ExOpenAI.Organization do
       Return only events for these projects.
 
     * `:event_types[]` - **optional** - `list(ExOpenAI.Components.AuditLogEventType.input())`
-      Return only events with a `type` in one of these values. For example, `project.created`. For all options, see the documentation for the [audit log object](https://platform.openai.com/docs/api-reference/audit-logs/object).
+      Return only events with a `type` in one of these values. For example, `project.created`. For all options, see the documentation for the [audit log object](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/audit_logs).
 
     * `:actor_ids[]` - **optional** - `list(String.t())`
       Return only events performed by these actors. Can be a user ID, a service account ID, or an api key tracking ID.
@@ -348,6 +350,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    List organization certificates
+
     List uploaded certificates for this organization.
 
     ## Options
@@ -407,6 +411,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Upload certificate
+
     Upload a certificate to the organization. This does **not** automatically activate the certificate.
 
     Organizations can upload up to 50 certificates.
@@ -460,6 +466,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Activate certificates for organization
+
     Activate certificates at the organization level.
 
     You can atomically and idempotently activate up to 10 certificates at a time.
@@ -514,6 +522,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Deactivate certificates for organization
+
     Deactivate certificates at the organization level.
 
     You can atomically and idempotently deactivate up to 10 certificates at a time.
@@ -568,6 +578,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Delete certificate
+
     Delete a certificate from the organization.
 
     The certificate must be inactive for the organization and all projects.
@@ -619,6 +631,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Get certificate
+
     Get a certificate that has been uploaded to the organization.
 
     You can get a certificate regardless of whether it is active or not.
@@ -674,6 +688,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Modify certificate
+
     Modify a certificate. Note that only the name can be modified.
 
 
@@ -726,6 +742,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Costs
+
     Get costs details for the organization.
 
     ## Options
@@ -747,8 +765,11 @@ defmodule ExOpenAI.Organization do
     * `:api_key_ids` - **optional** - `list(String.t())`
       Return only costs for these API keys.
 
-    * `:group_by` - **optional** - `list(:project_id | :line_item | :api_key_id | String.t())`
-      Group the costs by the specified fields. Support fields include `project_id`, `line_item`, `api_key_id` and any combination of them.
+    * `:line_items` - **optional** - `list(String.t())`
+      Return only costs for these exact line item names. Each value must match the complete `line_item` value, for example `gpt-6-astra, input_tokens`.
+
+    * `:group_by` - **optional** - `list(:project_id | :user_id | :line_item | :api_key_id | :api_source | String.t())`
+      Group the costs by the specified fields. Supported fields include `project_id`, `user_id`, `line_item`, `api_key_id`, and `api_source`. Support for combining `user_id` with `project_id` grouping or the `project_ids` filter depends on the organization and requested time range. Unsupported combinations return HTTP 400. When grouped by `api_source`, results use `agents_api` for attributed Agents API activity and `unlabeled` for all other activity. Without source grouping, `api_source` is null.
 
     * `:limit` - **optional** - `integer()`
       A limit on the number of buckets to be returned. Limit can range between 1 and 180, and the default is 7.
@@ -759,11 +780,16 @@ defmodule ExOpenAI.Organization do
     """
     (
       @type usage_costs_opt() ::
-              ((((((({:start_time, integer()} | {:end_time, integer()})
-                    | {:bucket_width, :"1d" | String.t()})
-                   | {:project_ids, list(String.t())})
-                  | {:api_key_ids, list(String.t())})
-                 | {:group_by, list(((:project_id | :line_item) | :api_key_id) | String.t())})
+              (((((((({:start_time, integer()} | {:end_time, integer()})
+                     | {:bucket_width, :"1d" | String.t()})
+                    | {:project_ids, list(String.t())})
+                   | {:api_key_ids, list(String.t())})
+                  | {:line_items, list(String.t())})
+                 | {:group_by,
+                    list(
+                      ((((:project_id | :user_id) | :line_item) | :api_key_id) | :api_source)
+                      | String.t()
+                    )})
                 | {:limit, integer()})
                | {:page, String.t()})
               | ExOpenAI.request_option()
@@ -781,6 +807,7 @@ defmodule ExOpenAI.Organization do
           :bucket_width,
           :project_ids,
           :api_key_ids,
+          :line_items,
           :group_by,
           :limit,
           :page
@@ -798,6 +825,7 @@ defmodule ExOpenAI.Organization do
           :end_time,
           :group_by,
           :limit,
+          :line_items,
           :page,
           :project_ids,
           :start_time
@@ -828,6 +856,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Retrieve organization data retention
+
     Retrieves organization data retention controls.
     """
     (
@@ -871,6 +901,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Update organization data retention
+
     Updates organization data retention controls.
 
     ## Parameters
@@ -925,6 +957,276 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    List external storage configurations
+
+    List the organization's customer-managed external storage configurations.
+
+    ## Options
+
+    * `:project_id` - **optional** - `String.t() | nil`
+
+    * `:after` - **optional** - `String.t() | nil`
+      Return external storage configurations after this ID.
+
+    * `:order` - **optional** - `ExOpenAI.Components.ExternalStorageOrder.input()`
+
+    * `:limit` - **optional** - `integer()`
+      Constraints: minimum: 1, maximum: 100
+    """
+    (
+      @type listexternalstorageconfigurations_opt() ::
+              ((({:project_id, String.t() | nil} | {:after, String.t() | nil})
+                | {:order, ExOpenAI.Components.ExternalStorageOrder.input()})
+               | {:limit, integer()})
+              | ExOpenAI.request_option()
+      @spec listexternalstorageconfigurations(opts :: [listexternalstorageconfigurations_opt()]) ::
+              {:ok, ExOpenAI.Components.ExternalStorageListResource.t()} | {:error, any()}
+    )
+
+    def listexternalstorageconfigurations(opts \\ []) do
+      url = "/organization/external_storage"
+      query_params = Keyword.take(opts, [:project_id, :after, :order, :limit])
+      url = ExOpenAI.Query.append(url, query_params)
+      body_params = []
+      optional_body_params = Keyword.take(opts, [])
+      body_params = body_params ++ optional_body_params
+
+      optional_params_to_drop =
+        [:after, :limit, :order, :project_id] |> Enum.reject(&(&1 == :stream))
+
+      opts = Keyword.drop(opts, optional_params_to_drop)
+
+      convert_response = fn response ->
+        ExOpenAI.Codegen.ResponseConverter.convert_response(
+          response,
+          %ExOpenAI.Codegen.DocsParser.Schema{
+            ref: "#/components/schemas/ExternalStorageListResource"
+          }
+        )
+      end
+
+      nil
+
+      ExOpenAI.Config.http_client().api_call(
+        :get,
+        url,
+        body_params,
+        :"application/json",
+        opts,
+        convert_response
+      )
+    end
+  )
+
+  (
+    @doc """
+    Create an external storage configuration
+
+    Register one customer-managed external storage configuration.
+
+    ## Parameters
+
+    * `project_id` - **required** - `String.t()`
+      Example: `"proj_123"`
+
+    * `provider` - **required** - `ExOpenAI.Components.AwsExternalStorageProviderParams.input() | ExOpenAI.Components.AzureExternalStorageProviderParams.input() | ExOpenAI.Components.GcpExternalStorageProviderParams.input() | ExOpenAI.Components.OciExternalStorageProviderParams.input()`
+    """
+    (
+      @type createanexternalstorageconfiguration_opt() :: ExOpenAI.request_option()
+      @spec createanexternalstorageconfiguration(
+              project_id :: String.t(),
+              provider ::
+                ((ExOpenAI.Components.AwsExternalStorageProviderParams.input()
+                  | ExOpenAI.Components.AzureExternalStorageProviderParams.input())
+                 | ExOpenAI.Components.GcpExternalStorageProviderParams.input())
+                | ExOpenAI.Components.OciExternalStorageProviderParams.input(),
+              opts :: [createanexternalstorageconfiguration_opt()]
+            ) :: {:ok, ExOpenAI.Components.ExternalStorageResponse.t()} | {:error, any()}
+    )
+
+    def createanexternalstorageconfiguration(project_id, provider, opts \\ []) do
+      url = "/organization/external_storage"
+      query_params = Keyword.take(opts, [])
+      url = ExOpenAI.Query.append(url, query_params)
+      body_params = [project_id: project_id, provider: provider]
+      optional_body_params = Keyword.take(opts, [])
+      body_params = body_params ++ optional_body_params
+      optional_params_to_drop = [] |> Enum.reject(&(&1 == :stream))
+      opts = Keyword.drop(opts, optional_params_to_drop)
+
+      convert_response = fn response ->
+        ExOpenAI.Codegen.ResponseConverter.convert_response(
+          response,
+          %ExOpenAI.Codegen.DocsParser.Schema{ref: "#/components/schemas/ExternalStorageResponse"}
+        )
+      end
+
+      nil
+
+      ExOpenAI.Config.http_client().api_call(
+        :post,
+        url,
+        body_params,
+        :"application/json",
+        opts,
+        convert_response
+      )
+    end
+  )
+
+  (
+    @doc """
+    Delete an external storage configuration
+
+    Disconnect a customer-managed external storage configuration. Removing the project's last configuration restores organization-default retention if customer-managed retention was active. Repeating a deletion also completes any interrupted retention update. Cloud storage is unchanged.
+
+    ## Parameters
+
+    * `:external_storage_id` - **required** - `String.t()`
+    """
+    (
+      @type deleteanexternalstorageconfiguration_opt() :: ExOpenAI.request_option()
+      @spec deleteanexternalstorageconfiguration(
+              external_storage_id :: String.t(),
+              opts :: [deleteanexternalstorageconfiguration_opt()]
+            ) :: {:ok, ExOpenAI.Components.ExternalStorageDeletedResource.t()} | {:error, any()}
+    )
+
+    def deleteanexternalstorageconfiguration(external_storage_id, opts \\ []) do
+      url = "/organization/external_storage/{external_storage_id}"
+      url = String.replace(url, "{external_storage_id}", to_string(external_storage_id))
+      query_params = Keyword.take(opts, [])
+      url = ExOpenAI.Query.append(url, query_params)
+      body_params = []
+      optional_body_params = Keyword.take(opts, [])
+      body_params = body_params ++ optional_body_params
+      optional_params_to_drop = [] |> Enum.reject(&(&1 == :stream))
+      opts = Keyword.drop(opts, optional_params_to_drop)
+
+      convert_response = fn response ->
+        ExOpenAI.Codegen.ResponseConverter.convert_response(
+          response,
+          %ExOpenAI.Codegen.DocsParser.Schema{
+            ref: "#/components/schemas/ExternalStorageDeletedResource"
+          }
+        )
+      end
+
+      nil
+
+      ExOpenAI.Config.http_client().api_call(
+        :delete,
+        url,
+        body_params,
+        :"application/json",
+        opts,
+        convert_response
+      )
+    end
+  )
+
+  (
+    @doc """
+    Get an external storage configuration
+
+    Get one customer-managed external storage configuration.
+
+    ## Parameters
+
+    * `:external_storage_id` - **required** - `String.t()`
+    """
+    (
+      @type getanexternalstorageconfiguration_opt() :: ExOpenAI.request_option()
+      @spec getanexternalstorageconfiguration(
+              external_storage_id :: String.t(),
+              opts :: [getanexternalstorageconfiguration_opt()]
+            ) :: {:ok, ExOpenAI.Components.ExternalStorageResponse.t()} | {:error, any()}
+    )
+
+    def getanexternalstorageconfiguration(external_storage_id, opts \\ []) do
+      url = "/organization/external_storage/{external_storage_id}"
+      url = String.replace(url, "{external_storage_id}", to_string(external_storage_id))
+      query_params = Keyword.take(opts, [])
+      url = ExOpenAI.Query.append(url, query_params)
+      body_params = []
+      optional_body_params = Keyword.take(opts, [])
+      body_params = body_params ++ optional_body_params
+      optional_params_to_drop = [] |> Enum.reject(&(&1 == :stream))
+      opts = Keyword.drop(opts, optional_params_to_drop)
+
+      convert_response = fn response ->
+        ExOpenAI.Codegen.ResponseConverter.convert_response(
+          response,
+          %ExOpenAI.Codegen.DocsParser.Schema{ref: "#/components/schemas/ExternalStorageResponse"}
+        )
+      end
+
+      nil
+
+      ExOpenAI.Config.http_client().api_call(
+        :get,
+        url,
+        body_params,
+        :"application/json",
+        opts,
+        convert_response
+      )
+    end
+  )
+
+  (
+    @doc """
+    Validate an external storage configuration
+
+    Validate one customer-managed external storage configuration.
+
+    ## Parameters
+
+    * `:external_storage_id` - **required** - `String.t()`
+    """
+    (
+      @type validateanexternalstorageconfiguration_opt() :: ExOpenAI.request_option()
+      @spec validateanexternalstorageconfiguration(
+              external_storage_id :: String.t(),
+              opts :: [validateanexternalstorageconfiguration_opt()]
+            ) :: {:ok, ExOpenAI.Components.ExternalStorageResponse.t()} | {:error, any()}
+    )
+
+    def validateanexternalstorageconfiguration(external_storage_id, opts \\ []) do
+      url = "/organization/external_storage/{external_storage_id}/validate"
+      url = String.replace(url, "{external_storage_id}", to_string(external_storage_id))
+      query_params = Keyword.take(opts, [])
+      url = ExOpenAI.Query.append(url, query_params)
+      body_params = []
+      optional_body_params = Keyword.take(opts, [])
+      body_params = body_params ++ optional_body_params
+      optional_params_to_drop = [] |> Enum.reject(&(&1 == :stream))
+      opts = Keyword.drop(opts, optional_params_to_drop)
+
+      convert_response = fn response ->
+        ExOpenAI.Codegen.ResponseConverter.convert_response(
+          response,
+          %ExOpenAI.Codegen.DocsParser.Schema{ref: "#/components/schemas/ExternalStorageResponse"}
+        )
+      end
+
+      nil
+
+      ExOpenAI.Config.http_client().api_call(
+        :post,
+        url,
+        body_params,
+        :"application/json",
+        opts,
+        convert_response
+      )
+    end
+  )
+
+  (
+    @doc """
+    List groups
+
     Lists all groups in the organization.
 
     ## Options
@@ -983,6 +1285,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Create group
+
     Creates a new group in the organization.
 
     ## Parameters
@@ -1029,6 +1333,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Delete group
+
     Deletes a group from the organization.
 
     ## Parameters
@@ -1075,6 +1381,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Retrieve group
+
     Retrieves a group.
 
     ## Parameters
@@ -1121,6 +1429,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Update group
+
     Updates a group's information.
 
     ## Parameters
@@ -1173,6 +1483,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    List group organization role assignments
+
     Lists the organization roles assigned to a group within the organization.
 
     ## Parameters
@@ -1237,6 +1549,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Assign organization role to group
+
     Assigns an organization role to a group within the organization.
 
     ## Parameters
@@ -1289,6 +1603,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Unassign organization role from group
+
     Unassigns an organization role from a group within the organization.
 
     ## Parameters
@@ -1344,6 +1660,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Retrieve group organization role
+
     Retrieves an organization role assigned to a group.
 
     ## Parameters
@@ -1397,6 +1715,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    List group users
+
     Lists the users assigned to a group.
 
     ## Parameters
@@ -1461,6 +1781,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Add group user
+
     Adds a user to a group.
 
     ## Parameters
@@ -1513,6 +1835,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Remove group user
+
     Removes a user from a group.
 
     ## Parameters
@@ -1568,6 +1892,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Retrieve group user
+
     Retrieves a user in a group.
 
     ## Parameters
@@ -1621,6 +1947,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    List invites
+
     Returns a list of invites in the organization.
 
     ## Options
@@ -1671,6 +1999,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Create invite
+
     Create an invite for a user to the organization. The invite must be accepted by the user before they have access to the organization.
 
     ## Parameters
@@ -1734,6 +2064,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Delete invite
+
     Delete an invite. If the invite has already been accepted, it cannot be deleted.
 
     ## Parameters
@@ -1780,6 +2112,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Retrieve invite
+
     Retrieves an invite.
 
     ## Parameters
@@ -1826,6 +2160,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    List projects
+
     Returns a list of projects.
 
     ## Options
@@ -1884,6 +2220,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Create project
+
     Create a new project in the organization. Projects can be created and archived, but cannot be deleted.
 
     ## Parameters
@@ -1897,11 +2235,16 @@ defmodule ExOpenAI.Organization do
       External key ID to associate with the project.
 
     * `geography` - **optional** - `String.t() | nil`
-      Create the project with the specified data residency region. Your organization must have access to Data residency functionality in order to use. See [data residency controls](https://platform.openai.com/docs/guides/your-data#data-residency-controls) to review the functionality and limitations of setting this field.
+      Create the project with the specified data residency region. Your organization must have access to Data residency functionality in order to use. See [data residency controls](https://developers.openai.com/api/docs/guides/your-data#data-residency-controls) to review the functionality and limitations of setting this field.
+    Deprecated: use `residency` instead. Do not provide both `geography` and `residency`.
+
+    * `residency` - **optional** - `ExOpenAI.Components.PublicProjectResidency.input() | nil`
+      Create the project with the specified residency configuration. Your organization must have access to the requested residency configuration in order to use it. See [data residency controls](https://developers.openai.com/api/docs/guides/your-data#data-residency-controls) to review the functionality and limitations of setting this field.
     """
     (
       @type create_project_opt() ::
-              ({:external_key_id, String.t() | nil} | {:geography, String.t() | nil})
+              (({:external_key_id, String.t() | nil} | {:geography, String.t() | nil})
+               | {:residency, ExOpenAI.Components.PublicProjectResidency.input() | nil})
               | ExOpenAI.request_option()
       @spec create_project(name :: String.t(), opts :: [create_project_opt()]) ::
               {:ok, ExOpenAI.Components.Project.t()} | {:error, any()}
@@ -1912,9 +2255,12 @@ defmodule ExOpenAI.Organization do
       query_params = Keyword.take(opts, [])
       url = ExOpenAI.Query.append(url, query_params)
       body_params = [name: name]
-      optional_body_params = Keyword.take(opts, [:external_key_id, :geography])
+      optional_body_params = Keyword.take(opts, [:external_key_id, :geography, :residency])
       body_params = body_params ++ optional_body_params
-      optional_params_to_drop = [:external_key_id, :geography] |> Enum.reject(&(&1 == :stream))
+
+      optional_params_to_drop =
+        [:external_key_id, :geography, :residency] |> Enum.reject(&(&1 == :stream))
+
       opts = Keyword.drop(opts, optional_params_to_drop)
 
       convert_response = fn response ->
@@ -1939,6 +2285,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Retrieve project
+
     Retrieves a project.
 
     ## Parameters
@@ -1985,6 +2333,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Modify project
+
     Modifies a project in the organization.
 
     ## Parameters
@@ -1999,6 +2349,7 @@ defmodule ExOpenAI.Organization do
 
     * `geography` - **optional** - `String.t() | nil`
       Geography for the project.
+    Deprecated: use `residency` when creating a project to configure data residency. This field is retained for backward compatibility.
 
     * `name` - **optional** - `String.t() | nil`
       The updated name of the project, this name appears in reports.
@@ -2048,6 +2399,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    List project API keys
+
     Returns a list of API keys in the project.
 
     ## Parameters
@@ -2115,6 +2468,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Delete project API key
+
     Deletes an API key from the project.
 
     Returns confirmation of the key deletion, or an error if the key belonged to
@@ -2174,6 +2529,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Retrieve project API key
+
     Retrieves an API key in the project.
 
     ## Parameters
@@ -2227,6 +2584,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Archive project
+
     Archives a project in the organization. Archived projects cannot be used or updated.
 
     ## Parameters
@@ -2273,6 +2632,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    List project certificates
+
     List certificates for this project.
 
     ## Parameters
@@ -2340,6 +2701,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Activate certificates for project
+
     Activate certificates at the project level.
 
     You can atomically and idempotently activate up to 10 certificates at a time.
@@ -2399,6 +2762,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Deactivate certificates for project
+
     Deactivate certificates at the project level. You can atomically and
     idempotently deactivate up to 10 certificates at a time.
 
@@ -2457,6 +2822,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Retrieve project data retention
+
     Retrieves project data retention controls.
 
     ## Parameters
@@ -2505,6 +2872,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Update project data retention
+
     Updates project data retention controls.
 
     ## Parameters
@@ -2563,6 +2932,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    List project groups
+
     Lists the groups that have access to a project.
 
     ## Parameters
@@ -2629,6 +3000,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Add project group
+
     Grants a group access to a project.
 
     ## Parameters
@@ -2685,6 +3058,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Remove project group
+
     Revokes a group's access to a project.
 
     ## Parameters
@@ -2740,6 +3115,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Retrieve project group
+
     Retrieves a project's group.
 
     ## Parameters
@@ -2801,6 +3178,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Retrieve project hosted tool permissions
+
     Returns hosted tool permissions for a project.
 
     ## Parameters
@@ -2851,6 +3230,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Modify project hosted tool permissions
+
     Updates hosted tool permissions for a project.
 
     ## Parameters
@@ -2933,6 +3314,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Delete project model permissions
+
     Deletes model permissions for a project.
 
     ## Parameters
@@ -2985,6 +3368,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Retrieve project model permissions
+
     Returns model permissions for a project.
 
     ## Parameters
@@ -3033,6 +3418,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Modify project model permissions
+
     Updates model permissions for a project.
 
     ## Parameters
@@ -3090,6 +3477,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    List project rate limits
+
     Returns the rate limits per model for a project.
 
     ## Parameters
@@ -3154,6 +3543,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Modify project rate limit
+
     Updates a project rate limit.
 
     ## Parameters
@@ -3255,6 +3646,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    List project service accounts
+
     Returns a list of service accounts in the project.
 
     ## Parameters
@@ -3316,6 +3709,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Create project service account
+
     Creates a new service account in the project. By default, this also returns an unredacted API key for the service account.
 
     ## Parameters
@@ -3329,10 +3724,15 @@ defmodule ExOpenAI.Organization do
     ## Options
 
     * `create_service_account_only` - **optional** - `boolean() | nil`
+
+    * `expires_in_seconds` - **optional** - `integer() | nil`
+      Number of seconds until the initial API key expires. If omitted or null, the key does not expire unless the effective organization or project policy requires an expiration. When a policy sets a maximum lifetime, this value must be provided and must not exceed that limit. A non-null value cannot be used when `create_service_account_only` is true.
     """
     (
       @type create_project_service_account_opt() ::
-              {:create_service_account_only, boolean() | nil} | ExOpenAI.request_option()
+              ({:create_service_account_only, boolean() | nil}
+               | {:expires_in_seconds, integer() | nil})
+              | ExOpenAI.request_option()
       @spec create_project_service_account(
               name :: String.t(),
               project_id :: String.t(),
@@ -3347,9 +3747,15 @@ defmodule ExOpenAI.Organization do
       query_params = Keyword.take(opts, [])
       url = ExOpenAI.Query.append(url, query_params)
       body_params = [name: name]
-      optional_body_params = Keyword.take(opts, [:create_service_account_only])
+
+      optional_body_params =
+        Keyword.take(opts, [:create_service_account_only, :expires_in_seconds])
+
       body_params = body_params ++ optional_body_params
-      optional_params_to_drop = [:create_service_account_only] |> Enum.reject(&(&1 == :stream))
+
+      optional_params_to_drop =
+        [:create_service_account_only, :expires_in_seconds] |> Enum.reject(&(&1 == :stream))
+
       opts = Keyword.drop(opts, optional_params_to_drop)
 
       convert_response = fn response ->
@@ -3376,6 +3782,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Delete project service account
+
     Deletes a service account from the project.
 
     Returns confirmation of service account deletion, or an error if the project
@@ -3436,6 +3844,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Retrieve project service account
+
     Retrieves a service account in the project.
 
     ## Parameters
@@ -3489,6 +3899,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Update project service account
+
     Updates a service account in the project.
 
     ## Parameters
@@ -3553,6 +3965,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Create an API key for a service account
+
     Creates an API key for a service account in the project.
 
     ## Parameters
@@ -3565,6 +3979,8 @@ defmodule ExOpenAI.Organization do
 
     ## Options
 
+    * `expires_in_seconds` - **optional** - `integer() | nil`
+
     * `name` - **optional** - `String.t()`
       API key name.
 
@@ -3573,7 +3989,9 @@ defmodule ExOpenAI.Organization do
     """
     (
       @type createan_ap_ikeyforaserviceaccount_opt() ::
-              ({:name, String.t()} | {:scopes, list(String.t())}) | ExOpenAI.request_option()
+              (({:expires_in_seconds, integer() | nil} | {:name, String.t()})
+               | {:scopes, list(String.t())})
+              | ExOpenAI.request_option()
       @spec createan_ap_ikeyforaserviceaccount(
               project_id :: String.t(),
               service_account_id :: String.t(),
@@ -3588,9 +4006,12 @@ defmodule ExOpenAI.Organization do
       query_params = Keyword.take(opts, [])
       url = ExOpenAI.Query.append(url, query_params)
       body_params = []
-      optional_body_params = Keyword.take(opts, [:name, :scopes])
+      optional_body_params = Keyword.take(opts, [:expires_in_seconds, :name, :scopes])
       body_params = body_params ++ optional_body_params
-      optional_params_to_drop = [:name, :scopes] |> Enum.reject(&(&1 == :stream))
+
+      optional_params_to_drop =
+        [:expires_in_seconds, :name, :scopes] |> Enum.reject(&(&1 == :stream))
+
       opts = Keyword.drop(opts, optional_params_to_drop)
 
       convert_response = fn response ->
@@ -3617,6 +4038,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    List project spend alerts
+
     Lists project spend alerts.
 
     ## Parameters
@@ -3688,6 +4111,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Create project spend alert
+
     Creates a project spend alert.
 
     ## Parameters
@@ -3768,6 +4193,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Delete project spend alert
+
     Deletes a project spend alert.
 
     ## Parameters
@@ -3823,6 +4250,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Retrieve project spend alert
+
     Retrieves a project spend alert.
 
     ## Parameters
@@ -3876,6 +4305,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Update project spend alert
+
     Updates a project spend alert.
 
     ## Parameters
@@ -3962,6 +4393,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Delete project spend limit
+
     Delete a project's hard spend limit.
 
     ## Parameters
@@ -4012,6 +4445,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Get project spend limit
+
     Get a project's hard spend limit.
 
     ## Parameters
@@ -4060,6 +4495,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Update project spend limit
+
     Create or replace a project's hard spend limit.
 
     ## Parameters
@@ -4125,6 +4562,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    List project users
+
     Returns a list of users in the project.
 
     ## Parameters
@@ -4181,6 +4620,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Create project user
+
     Adds a user to the project. Users must already be members of the organization to be added to a project.
 
     ## Parameters
@@ -4243,6 +4684,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Delete project user
+
     Deletes a user from the project.
 
     Returns confirmation of project user deletion, or an error if the project is
@@ -4302,6 +4745,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Retrieve project user
+
     Retrieves a user in the project.
 
     ## Parameters
@@ -4355,6 +4800,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Modify project user
+
     Modifies a user's role in the project.
 
     ## Parameters
@@ -4413,6 +4860,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    List organization roles
+
     Lists the roles configured for the organization.
 
     ## Options
@@ -4471,6 +4920,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Create organization role
+
     Creates a custom role for the organization.
 
     ## Parameters
@@ -4527,6 +4978,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Delete organization role
+
     Deletes a custom role from the organization.
 
     ## Parameters
@@ -4573,6 +5026,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Retrieve organization role
+
     Retrieves an organization role.
 
     ## Parameters
@@ -4619,6 +5074,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Update organization role
+
     Updates an existing organization role.
 
     ## Parameters
@@ -4682,6 +5139,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    List organization spend alerts
+
     Lists organization spend alerts.
 
     ## Options
@@ -4745,6 +5204,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Create organization spend alert
+
     Creates an organization spend alert.
 
     ## Parameters
@@ -4819,6 +5280,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Delete organization spend alert
+
     Deletes an organization spend alert.
 
     ## Parameters
@@ -4871,6 +5334,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Retrieve organization spend alert
+
     Retrieves an organization spend alert.
 
     ## Parameters
@@ -4919,6 +5384,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Update organization spend alert
+
     Updates an organization spend alert.
 
     ## Parameters
@@ -4999,6 +5466,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Delete organization spend limit
+
     Delete the organization's hard spend limit.
     """
     (
@@ -5042,6 +5511,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Get organization spend limit
+
     Get the organization's hard spend limit.
     """
     (
@@ -5084,6 +5555,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Update organization spend limit
+
     Create or replace the organization's hard spend limit.
 
     ## Parameters
@@ -5144,6 +5617,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Audio speeches
+
     Get audio speeches usage details for the organization.
 
     ## Options
@@ -5261,6 +5736,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Audio transcriptions
+
     Get audio transcriptions usage details for the organization.
 
     ## Options
@@ -5378,6 +5855,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Code interpreter sessions
+
     Get code interpreter sessions usage details for the organization.
 
     ## Options
@@ -5468,6 +5947,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Completions
+
     Get completions usage details for the organization.
 
     ## Options
@@ -5498,8 +5979,8 @@ defmodule ExOpenAI.Organization do
     * `:batch` - **optional** - `boolean()`
       If `true`, return batch jobs only. If `false`, return non-batch jobs only. By default, return both.
 
-    * `:group_by` - **optional** - `list(:project_id | :user_id | :api_key_id | :model | :batch | :service_tier | String.t())`
-      Group the usage data by the specified fields. Support fields include `project_id`, `user_id`, `api_key_id`, `model`, `batch`, `service_tier` or any combination of them.
+    * `:group_by` - **optional** - `list( :project_id | :user_id | :api_key_id | :model | :batch | :service_tier | :api_source | String.t() )`
+      Group the usage data by the specified fields. Support fields include `project_id`, `user_id`, `api_key_id`, `model`, `batch`, `service_tier`, `api_source` or any combination of them. When grouped by `api_source`, results use `agents_api` for attributed Agents API activity and `unlabeled` for all other activity. Without source grouping, `api_source` is null.
 
     * `:limit` - **optional** - `integer()`
       Specifies the number of buckets to return.
@@ -5521,8 +6002,9 @@ defmodule ExOpenAI.Organization do
                   | {:batch, boolean()})
                  | {:group_by,
                     list(
-                      (((((:project_id | :user_id) | :api_key_id) | :model) | :batch)
-                       | :service_tier)
+                      ((((((:project_id | :user_id) | :api_key_id) | :model) | :batch)
+                        | :service_tier)
+                       | :api_source)
                       | String.t()
                     )})
                 | {:limit, integer()})
@@ -5595,6 +6077,134 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Decisions
+
+    Get Decisions API usage details for the organization.
+
+    ## Options
+
+    * `:start_time` - **optional** - `integer()`
+      Start time (Unix seconds) of the query time range, inclusive.
+
+    * `:end_time` - **optional** - `integer() | nil`
+      End time (Unix seconds) of the query time range, exclusive.
+
+    * `:bucket_width` - **optional** - `ExOpenAI.Components.DecisionsUsageBucketWidth.input() | nil`
+      Width of each time bucket in response. Currently `1m`, `1h` and `1d` are supported, default to `1d`.
+
+    * `:limit` - **optional** - `integer() | nil`
+      Specifies the number of buckets to return.
+    - `bucket_width=1d`: default: 7, max: 31
+    - `bucket_width=1h`: default: 24, max: 168
+    - `bucket_width=1m`: default: 60, max: 1440
+
+    * `:page` - **optional** - `String.t() | nil`
+      A cursor for use in pagination. Corresponding to the `next_page` field from the previous response.
+
+    * `:project_ids` - **optional** - `list(String.t()) | nil`
+      Return only usage for these projects.
+
+    * `:group_by` - **optional** - `list(ExOpenAI.Components.DecisionsUsageGroupBy.input()) | nil`
+      Group the usage data by the specified fields. Support fields include `project_id`, `user_id`, `api_key_id`, `model`, `batch`, `service_tier`, `api_source` or any combination of them. When grouped by `api_source`, results use `agents_api` for attributed Agents API activity and `unlabeled` for all other activity. Without source grouping, `api_source` is null.
+
+    * `:user_ids` - **optional** - `list(String.t()) | nil`
+      Return only usage for these users.
+
+    * `:api_key_ids` - **optional** - `list(String.t()) | nil`
+      Return only usage for these API keys.
+
+    * `:models` - **optional** - `list(String.t()) | nil`
+      Return only usage for these models.
+
+    * `:batch` - **optional** - `boolean() | nil`
+      If `true`, return batch jobs only. If `false`, return non-batch jobs only. By default, return both.
+    """
+    (
+      @type organization_decisionsusage_opt() ::
+              (((((((((({:start_time, integer()} | {:end_time, integer() | nil})
+                       | {:bucket_width,
+                          ExOpenAI.Components.DecisionsUsageBucketWidth.input() | nil})
+                      | {:limit, integer() | nil})
+                     | {:page, String.t() | nil})
+                    | {:project_ids, list(String.t()) | nil})
+                   | {:group_by, list(ExOpenAI.Components.DecisionsUsageGroupBy.input()) | nil})
+                  | {:user_ids, list(String.t()) | nil})
+                 | {:api_key_ids, list(String.t()) | nil})
+                | {:models, list(String.t()) | nil})
+               | {:batch, boolean() | nil})
+              | ExOpenAI.request_option()
+      @spec organization_decisionsusage(opts :: [organization_decisionsusage_opt()]) ::
+              {:ok, ExOpenAI.Components.PublicDecisionsUsageResponseResource.t()}
+              | {:error, any()}
+    )
+
+    def organization_decisionsusage(opts \\ []) do
+      url = "/organization/usage/decisions"
+
+      query_params =
+        Keyword.take(opts, [
+          :start_time,
+          :end_time,
+          :bucket_width,
+          :limit,
+          :page,
+          :project_ids,
+          :group_by,
+          :user_ids,
+          :api_key_ids,
+          :models,
+          :batch
+        ])
+
+      url = ExOpenAI.Query.append(url, query_params)
+      body_params = []
+      optional_body_params = Keyword.take(opts, [])
+      body_params = body_params ++ optional_body_params
+
+      optional_params_to_drop =
+        [
+          :api_key_ids,
+          :batch,
+          :bucket_width,
+          :end_time,
+          :group_by,
+          :limit,
+          :models,
+          :page,
+          :project_ids,
+          :start_time,
+          :user_ids
+        ]
+        |> Enum.reject(&(&1 == :stream))
+
+      opts = Keyword.drop(opts, optional_params_to_drop)
+
+      convert_response = fn response ->
+        ExOpenAI.Codegen.ResponseConverter.convert_response(
+          response,
+          %ExOpenAI.Codegen.DocsParser.Schema{
+            ref: "#/components/schemas/PublicDecisionsUsageResponseResource"
+          }
+        )
+      end
+
+      nil
+
+      ExOpenAI.Config.http_client().api_call(
+        :get,
+        url,
+        body_params,
+        :"application/json",
+        opts,
+        convert_response
+      )
+    end
+  )
+
+  (
+    @doc """
+    Embeddings
+
     Get embeddings usage details for the organization.
 
     ## Options
@@ -5712,6 +6322,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    File search calls
+
     Get file search calls usage details for the organization.
 
     ## Options
@@ -5832,6 +6444,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Images
+
     Get images usage details for the organization.
 
     ## Options
@@ -5973,6 +6587,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Moderations
+
     Get moderations usage details for the organization.
 
     ## Options
@@ -6090,6 +6706,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Vector stores
+
     Get vector stores usage details for the organization.
 
     ## Options
@@ -6180,6 +6798,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Web search calls
+
     Get web search calls usage details for the organization.
 
     ## Options
@@ -6210,8 +6830,8 @@ defmodule ExOpenAI.Organization do
     * `:context_levels` - **optional** - `list(:low | :medium | :high | String.t())`
       Return only web search usage for these context levels.
 
-    * `:group_by` - **optional** - `list(:project_id | :user_id | :api_key_id | :model | :context_level | String.t())`
-      Group the usage data by the specified fields. Support fields include `project_id`, `user_id`, `api_key_id`, `model`, `context_level` or any combination of them.
+    * `:group_by` - **optional** - `list(:project_id | :user_id | :api_key_id | :model | :context_level | :api_source | String.t())`
+      Group the usage data by the specified fields. Support fields include `project_id`, `user_id`, `api_key_id`, `model`, `context_level`, `api_source` or any combination of them. When grouped by `api_source`, results use `agents_api` for attributed Agents API activity and `unlabeled` for all other activity. Without source grouping, `api_source` is null.
 
     * `:limit` - **optional** - `integer()`
       Specifies the number of buckets to return.
@@ -6233,7 +6853,8 @@ defmodule ExOpenAI.Organization do
                   | {:context_levels, list(((:low | :medium) | :high) | String.t())})
                  | {:group_by,
                     list(
-                      ((((:project_id | :user_id) | :api_key_id) | :model) | :context_level)
+                      (((((:project_id | :user_id) | :api_key_id) | :model) | :context_level)
+                       | :api_source)
                       | String.t()
                     )})
                 | {:limit, integer()})
@@ -6306,6 +6927,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    List users
+
     Lists all of the users in the organization.
 
     ## Options
@@ -6360,6 +6983,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Delete user
+
     Deletes a user from the organization.
 
     ## Parameters
@@ -6406,6 +7031,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Retrieve user
+
     Retrieves a user by their identifier.
 
     ## Parameters
@@ -6452,6 +7079,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Modify user
+
     Modifies a user's role in the organization.
 
     ## Parameters
@@ -6522,6 +7151,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    List user organization role assignments
+
     Lists the organization roles assigned to a user within the organization.
 
     ## Parameters
@@ -6586,6 +7217,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Assign organization role to user
+
     Assigns an organization role to a user within the organization.
 
     ## Parameters
@@ -6638,6 +7271,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Unassign organization role from user
+
     Unassigns an organization role from a user within the organization.
 
     ## Parameters
@@ -6693,6 +7328,8 @@ defmodule ExOpenAI.Organization do
 
   (
     @doc """
+    Retrieve user organization role
+
     Retrieves an organization role assigned to a user.
 
     ## Parameters

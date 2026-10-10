@@ -4,6 +4,8 @@ defmodule ExOpenAI.Models do
   """
   (
     @doc """
+    List models
+
     Lists the currently available models, and provides basic information about each one such as the owner and availability.
     """
     (
@@ -44,6 +46,8 @@ defmodule ExOpenAI.Models do
 
   (
     @doc """
+    Delete a fine-tuned model
+
     Delete a fine-tuned model. You must have the Owner role in your organization to delete a model.
 
     ## Parameters
@@ -90,6 +94,8 @@ defmodule ExOpenAI.Models do
 
   (
     @doc """
+    Retrieve model
+
     Retrieves a model instance, providing basic information about the model such as the owner and permissioning.
 
     ## Parameters

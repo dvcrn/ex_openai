@@ -22,13 +22,12 @@ defmodule ExOpenAI.Components.ImageGenCompletedEvent do
     The output format for the generated image.
     Allowed values: `"png"`, `"webp"`, `"jpeg"`
 
-  * `:quality` - **required** - `:low | :medium | :high | :auto`
+  * `:quality` - **required** - `:low | :medium | :high | :xhigh | :max | :auto`
     The quality setting for the generated image.
-    Allowed values: `"low"`, `"medium"`, `"high"`, `"auto"`
+    Allowed values: `"low"`, `"medium"`, `"high"`, `"xhigh"`, `"max"`, `"auto"`
 
-  * `:size` - **required** - `:"1024x1024" | :"1024x1536" | :"1536x1024" | :auto`
-    The size of the generated image.
-    Allowed values: `"1024x1024"`, `"1024x1536"`, `"1536x1024"`, `"auto"`
+  * `:size` - **required** - `String.t() | :"1024x1024" | :"1024x1536" | :"1536x1024" | :auto`
+    The image dimensions as a `WIDTHxHEIGHT` string, for example `1536x864`.
 
   * `:type` - **required** - `:"image_generation.completed"`
     The type of the event. Always `image_generation.completed`.
@@ -42,8 +41,8 @@ defmodule ExOpenAI.Components.ImageGenCompletedEvent do
           background: (:transparent | :opaque) | :auto,
           created_at: integer(),
           output_format: (:png | :webp) | :jpeg,
-          quality: ((:low | :medium) | :high) | :auto,
-          size: ((:"1024x1024" | :"1024x1536") | :"1536x1024") | :auto,
+          quality: ((((:low | :medium) | :high) | :xhigh) | :max) | :auto,
+          size: String.t() | ((:"1024x1024" | :"1024x1536") | :"1536x1024") | :auto,
           type: :"image_generation.completed",
           usage: ExOpenAI.Components.ImagesUsage.t()
         }
@@ -55,9 +54,10 @@ defmodule ExOpenAI.Components.ImageGenCompletedEvent do
               required(:background) => ((:transparent | :opaque) | :auto) | String.t(),
               required(:created_at) => integer(),
               required(:output_format) => ((:png | :webp) | :jpeg) | String.t(),
-              required(:quality) => (((:low | :medium) | :high) | :auto) | String.t(),
+              required(:quality) =>
+                (((((:low | :medium) | :high) | :xhigh) | :max) | :auto) | String.t(),
               required(:size) =>
-                (((:"1024x1024" | :"1024x1536") | :"1536x1024") | :auto) | String.t(),
+                String.t() | (((:"1024x1024" | :"1024x1536") | :"1536x1024") | :auto) | String.t(),
               required(:type) => :"image_generation.completed" | String.t(),
               required(:usage) => ExOpenAI.Components.ImagesUsage.input()
             }

@@ -10,7 +10,7 @@ defmodule ExOpenAI.Components.OpenAIFile do
   """
   @type t() :: %{
           __struct__: __MODULE__,
-          bytes: integer(),
+          bytes: integer() | nil,
           created_at: integer(),
           expires_at: integer() | nil,
           filename: String.t(),
@@ -28,7 +28,7 @@ defmodule ExOpenAI.Components.OpenAIFile do
   @type input() ::
           t()
           | %{
-              required(:bytes) => integer(),
+              required(:bytes) => integer() | nil,
               required(:created_at) => integer(),
               optional(:expires_at) => integer(),
               required(:filename) => String.t(),

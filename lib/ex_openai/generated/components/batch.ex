@@ -6,15 +6,15 @@ defmodule ExOpenAI.Components.Batch do
 
   ## Fields
 
-  * `:cancelled_at` - **optional** - `integer()`
+  * `:cancelled_at` - **optional** - `integer() | nil`
     The Unix timestamp (in seconds) for when the batch was cancelled.
     Format: `unixtime`
 
-  * `:cancelling_at` - **optional** - `integer()`
+  * `:cancelling_at` - **optional** - `integer() | nil`
     The Unix timestamp (in seconds) for when the batch started cancelling.
     Format: `unixtime`
 
-  * `:completed_at` - **optional** - `integer()`
+  * `:completed_at` - **optional** - `integer() | nil`
     The Unix timestamp (in seconds) for when the batch was completed.
     Format: `unixtime`
 
@@ -28,30 +28,30 @@ defmodule ExOpenAI.Components.Batch do
   * `:endpoint` - **required** - `String.t()`
     The OpenAI API endpoint used by the batch.
 
-  * `:error_file_id` - **optional** - `String.t()`
+  * `:error_file_id` - **optional** - `String.t() | nil`
     The ID of the file containing the outputs of requests with errors.
 
-  * `:errors` - **optional** - `%{optional(:data) => list(ExOpenAI.Components.BatchError.t()), optional(:object) => String.t()}`
+  * `:errors` - **optional** - `%{optional(:data) => list(ExOpenAI.Components.BatchError.t()), optional(:object) => String.t()} | nil`
 
-  * `:expired_at` - **optional** - `integer()`
+  * `:expired_at` - **optional** - `integer() | nil`
     The Unix timestamp (in seconds) for when the batch expired.
     Format: `unixtime`
 
-  * `:expires_at` - **optional** - `integer()`
+  * `:expires_at` - **optional** - `integer() | nil`
     The Unix timestamp (in seconds) for when the batch will expire.
     Format: `unixtime`
 
-  * `:failed_at` - **optional** - `integer()`
+  * `:failed_at` - **optional** - `integer() | nil`
     The Unix timestamp (in seconds) for when the batch failed.
     Format: `unixtime`
 
-  * `:finalizing_at` - **optional** - `integer()`
+  * `:finalizing_at` - **optional** - `integer() | nil`
     The Unix timestamp (in seconds) for when the batch started finalizing.
     Format: `unixtime`
 
   * `:id` - **required** - `String.t()`
 
-  * `:in_progress_at` - **optional** - `integer()`
+  * `:in_progress_at` - **optional** - `integer() | nil`
     The Unix timestamp (in seconds) for when the batch started processing.
     Format: `unixtime`
 
@@ -61,16 +61,16 @@ defmodule ExOpenAI.Components.Batch do
   * `:metadata` - **optional** - `ExOpenAI.Components.Metadata.t()`
 
   * `:model` - **optional** - `String.t()`
-    Model ID used to process the batch, like `gpt-5-2025-08-07`. OpenAI
+    Model ID used to process the batch, like `gpt-6-astra`. OpenAI
   offers a wide range of models with different capabilities, performance
   characteristics, and price points. Refer to the [model
-  guide](https://platform.openai.com/docs/models) to browse and compare available models.
+  guide](https://developers.openai.com/api/docs/models) to browse and compare available models.
 
   * `:object` - **required** - `:batch`
     The object type, which is always `batch`.
     Allowed values: `"batch"`
 
-  * `:output_file_id` - **optional** - `String.t()`
+  * `:output_file_id` - **optional** - `String.t() | nil`
     The ID of the file containing the outputs of successfully executed requests.
 
   * `:request_counts` - **optional** - `ExOpenAI.Components.BatchRequestCounts.t()`
@@ -129,28 +129,30 @@ defmodule ExOpenAI.Components.Batch do
   @type input() ::
           t()
           | %{
-              optional(:cancelled_at) => integer(),
-              optional(:cancelling_at) => integer(),
-              optional(:completed_at) => integer(),
+              optional(:cancelled_at) => integer() | nil,
+              optional(:cancelling_at) => integer() | nil,
+              optional(:completed_at) => integer() | nil,
               required(:completion_window) => String.t(),
               required(:created_at) => integer(),
               required(:endpoint) => String.t(),
-              optional(:error_file_id) => String.t(),
-              optional(:errors) => %{
-                optional(:data) => list(ExOpenAI.Components.BatchError.input()),
-                optional(:object) => String.t()
-              },
-              optional(:expired_at) => integer(),
-              optional(:expires_at) => integer(),
-              optional(:failed_at) => integer(),
-              optional(:finalizing_at) => integer(),
+              optional(:error_file_id) => String.t() | nil,
+              optional(:errors) =>
+                %{
+                  optional(:data) => list(ExOpenAI.Components.BatchError.input()),
+                  optional(:object) => String.t()
+                }
+                | nil,
+              optional(:expired_at) => integer() | nil,
+              optional(:expires_at) => integer() | nil,
+              optional(:failed_at) => integer() | nil,
+              optional(:finalizing_at) => integer() | nil,
               required(:id) => String.t(),
-              optional(:in_progress_at) => integer(),
+              optional(:in_progress_at) => integer() | nil,
               required(:input_file_id) => String.t(),
               optional(:metadata) => ExOpenAI.Components.Metadata.input(),
               optional(:model) => String.t(),
               required(:object) => :batch | String.t(),
-              optional(:output_file_id) => String.t(),
+              optional(:output_file_id) => String.t() | nil,
               optional(:request_counts) => ExOpenAI.Components.BatchRequestCounts.input(),
               required(:status) =>
                 (((((((:validating | :failed) | :in_progress) | :finalizing) | :completed)

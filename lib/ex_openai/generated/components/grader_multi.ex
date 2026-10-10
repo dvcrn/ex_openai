@@ -9,7 +9,7 @@ defmodule ExOpenAI.Components.GraderMulti do
   * `:calculate_output` - **required** - `String.t()`
     A formula to calculate the output based on grader results.
 
-  * `:graders` - **required** - `ExOpenAI.Components.GraderStringCheck.t() | ExOpenAI.Components.GraderTextSimilarity.t() | ExOpenAI.Components.GraderPython.t() | ExOpenAI.Components.GraderScoreModel.t() | ExOpenAI.Components.GraderLabelModel.t()`
+  * `:graders` - **required** - `map()`
 
   * `:name` - **required** - `String.t()`
     The name of the grader.
@@ -22,12 +22,7 @@ defmodule ExOpenAI.Components.GraderMulti do
   @type t() :: %{
           __struct__: __MODULE__,
           calculate_output: String.t(),
-          graders:
-            (((ExOpenAI.Components.GraderStringCheck.t()
-               | ExOpenAI.Components.GraderTextSimilarity.t())
-              | ExOpenAI.Components.GraderPython.t())
-             | ExOpenAI.Components.GraderScoreModel.t())
-            | ExOpenAI.Components.GraderLabelModel.t(),
+          graders: map(),
           name: String.t(),
           type: :multi
         }
@@ -36,12 +31,7 @@ defmodule ExOpenAI.Components.GraderMulti do
           t()
           | %{
               required(:calculate_output) => String.t(),
-              required(:graders) =>
-                (((ExOpenAI.Components.GraderStringCheck.input()
-                   | ExOpenAI.Components.GraderTextSimilarity.input())
-                  | ExOpenAI.Components.GraderPython.input())
-                 | ExOpenAI.Components.GraderScoreModel.input())
-                | ExOpenAI.Components.GraderLabelModel.input(),
+              required(:graders) => map(),
               required(:name) => String.t(),
               required(:type) => :multi | String.t()
             }

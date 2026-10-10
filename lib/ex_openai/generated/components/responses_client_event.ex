@@ -5,8 +5,12 @@ defmodule ExOpenAI.Components.ResponsesClientEvent do
 
   ## Type
 
-  `ExOpenAI.Components.ResponsesClientEventResponseCreate.t()`
+  `ExOpenAI.Components.ResponsesClientEventResponseCreate.t() | ExOpenAI.Components.ResponseSteerEvent.t()`
   """
-  @type t() :: ExOpenAI.Components.ResponsesClientEventResponseCreate.t()
-  @type input() :: ExOpenAI.Components.ResponsesClientEventResponseCreate.input()
+  @type t() ::
+          ExOpenAI.Components.ResponsesClientEventResponseCreate.t()
+          | ExOpenAI.Components.ResponseSteerEvent.t()
+  @type input() ::
+          ExOpenAI.Components.ResponsesClientEventResponseCreate.input()
+          | ExOpenAI.Components.ResponseSteerEvent.input()
 end

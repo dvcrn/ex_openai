@@ -9,6 +9,9 @@ defmodule ExOpenAI.Components.ProjectServiceAccountApiKey do
   * `:created_at` - **required** - `integer()`
     Format: `unixtime`
 
+  * `:expires_at` - **optional** - `integer() | nil`
+    The Unix timestamp (in seconds) when the API key expires, or null if it does not expire.
+
   * `:id` - **required** - `String.t()`
 
   * `:name` - **required** - `String.t()`
@@ -22,6 +25,7 @@ defmodule ExOpenAI.Components.ProjectServiceAccountApiKey do
   @type t() :: %{
           __struct__: __MODULE__,
           created_at: integer(),
+          expires_at: (integer() | nil) | nil,
           id: String.t(),
           name: String.t(),
           object: :"organization.project.service_account.api_key",
@@ -32,10 +36,11 @@ defmodule ExOpenAI.Components.ProjectServiceAccountApiKey do
           t()
           | %{
               required(:created_at) => integer(),
+              optional(:expires_at) => integer() | nil,
               required(:id) => String.t(),
               required(:name) => String.t(),
               required(:object) => :"organization.project.service_account.api_key" | String.t(),
               required(:value) => String.t()
             }
-  defstruct [:created_at, :id, :name, :object, :value]
+  defstruct [:created_at, :expires_at, :id, :name, :object, :value]
 end

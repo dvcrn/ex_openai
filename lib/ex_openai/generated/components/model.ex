@@ -13,7 +13,8 @@ defmodule ExOpenAI.Components.Model do
           created: integer(),
           id: String.t(),
           object: :model,
-          owned_by: String.t()
+          owned_by: String.t(),
+          shutdown_date: (String.t() | nil) | nil
         }
   @typedoc "Accepted struct or atom-keyed input map."
   @type input() ::
@@ -22,7 +23,8 @@ defmodule ExOpenAI.Components.Model do
               required(:created) => integer(),
               required(:id) => String.t(),
               required(:object) => :model | String.t(),
-              required(:owned_by) => String.t()
+              required(:owned_by) => String.t(),
+              optional(:shutdown_date) => String.t() | nil
             }
-  defstruct [:created, :id, :object, :owned_by]
+  defstruct [:created, :id, :object, :owned_by, :shutdown_date]
 end

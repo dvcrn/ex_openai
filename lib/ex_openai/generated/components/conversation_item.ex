@@ -1,23 +1,24 @@
 defmodule ExOpenAI.Components.ConversationItem do
   @moduledoc """
-  A single item within a conversation. The set of possible types are the same as the `output` type of a [Response object](https://platform.openai.com/docs/api-reference/responses/object#responses/object-output).
+  A single item within a conversation. The set of possible types are the same as the `output` type of a [Response object](https://developers.openai.com/api/reference/resources/responses#%28resource%29%20responses%20%3E%20%28model%29%20response%20%3E%20%28schema%29%20%3E%20%28property%29%20output).
 
   ## Type
 
-  `ExOpenAI.Components.Message.t() | ExOpenAI.Components.FunctionToolCallResource.t() | ExOpenAI.Components.FunctionToolCallOutputResource.t() | ExOpenAI.Components.FileSearchToolCall.t() | ExOpenAI.Components.WebSearchToolCall.t() | ExOpenAI.Components.ImageGenToolCall.t() | ExOpenAI.Components.ComputerToolCall.t() | ExOpenAI.Components.ComputerToolCallOutputResource.t() | ExOpenAI.Components.ToolSearchCall.t() | ExOpenAI.Components.ToolSearchOutput.t() | ExOpenAI.Components.AdditionalTools.t() | ExOpenAI.Components.ReasoningItem.t() | ExOpenAI.Components.Program.t() | ExOpenAI.Components.ProgramOutput.t() | ExOpenAI.Components.CompactionBody.t() | ExOpenAI.Components.CodeInterpreterToolCall.t() | ExOpenAI.Components.LocalShellToolCall.t() | ExOpenAI.Components.LocalShellToolCallOutput.t() | ExOpenAI.Components.FunctionShellCall.t() | ExOpenAI.Components.FunctionShellCallOutput.t() | ExOpenAI.Components.ApplyPatchToolCall.t() | ExOpenAI.Components.ApplyPatchToolCallOutput.t() | ExOpenAI.Components.MCPListTools.t() | ExOpenAI.Components.MCPApprovalRequest.t() | ExOpenAI.Components.MCPApprovalResponseResource.t() | ExOpenAI.Components.MCPToolCall.t() | ExOpenAI.Components.CustomToolCall.t() | ExOpenAI.Components.CustomToolCallOutput.t()`
+  `ExOpenAI.Components.Message.t() | ExOpenAI.Components.FunctionToolCallResource.t() | ExOpenAI.Components.FunctionToolCallOutputResource.t() | ExOpenAI.Components.FileSearchToolCall.t() | ExOpenAI.Components.WebSearchToolCall.t() | ExOpenAI.Components.ImageGenToolCall.t() | ExOpenAI.Components.ComputerToolCall.t() | ExOpenAI.Components.ComputerToolCallOutputResource.t() | ExOpenAI.Components.ToolSearchCall.t() | ExOpenAI.Components.ToolSearchOutput.t() | ExOpenAI.Components.AdditionalTools.t() | ExOpenAI.Components.ResponseConfigurationUpdate.t() | ExOpenAI.Components.ReasoningItem.t() | ExOpenAI.Components.Program.t() | ExOpenAI.Components.ProgramOutput.t() | ExOpenAI.Components.CompactionBody.t() | ExOpenAI.Components.CodeInterpreterToolCall.t() | ExOpenAI.Components.LocalShellToolCall.t() | ExOpenAI.Components.LocalShellToolCallOutput.t() | ExOpenAI.Components.FunctionShellCall.t() | ExOpenAI.Components.FunctionShellCallOutput.t() | ExOpenAI.Components.ApplyPatchToolCall.t() | ExOpenAI.Components.ApplyPatchToolCallOutput.t() | ExOpenAI.Components.MCPListTools.t() | ExOpenAI.Components.MCPApprovalRequest.t() | ExOpenAI.Components.MCPApprovalResponseResource.t() | ExOpenAI.Components.MCPToolCall.t() | ExOpenAI.Components.CustomToolCall.t() | ExOpenAI.Components.CustomToolCallOutput.t()`
   """
   @type t() ::
-          ((((((((((((((((((((((((((ExOpenAI.Components.Message.t()
-                                    | ExOpenAI.Components.FunctionToolCallResource.t())
-                                   | ExOpenAI.Components.FunctionToolCallOutputResource.t())
-                                  | ExOpenAI.Components.FileSearchToolCall.t())
-                                 | ExOpenAI.Components.WebSearchToolCall.t())
-                                | ExOpenAI.Components.ImageGenToolCall.t())
-                               | ExOpenAI.Components.ComputerToolCall.t())
-                              | ExOpenAI.Components.ComputerToolCallOutputResource.t())
-                             | ExOpenAI.Components.ToolSearchCall.t())
-                            | ExOpenAI.Components.ToolSearchOutput.t())
-                           | ExOpenAI.Components.AdditionalTools.t())
+          (((((((((((((((((((((((((((ExOpenAI.Components.Message.t()
+                                     | ExOpenAI.Components.FunctionToolCallResource.t())
+                                    | ExOpenAI.Components.FunctionToolCallOutputResource.t())
+                                   | ExOpenAI.Components.FileSearchToolCall.t())
+                                  | ExOpenAI.Components.WebSearchToolCall.t())
+                                 | ExOpenAI.Components.ImageGenToolCall.t())
+                                | ExOpenAI.Components.ComputerToolCall.t())
+                               | ExOpenAI.Components.ComputerToolCallOutputResource.t())
+                              | ExOpenAI.Components.ToolSearchCall.t())
+                             | ExOpenAI.Components.ToolSearchOutput.t())
+                            | ExOpenAI.Components.AdditionalTools.t())
+                           | ExOpenAI.Components.ResponseConfigurationUpdate.t())
                           | ExOpenAI.Components.ReasoningItem.t())
                          | ExOpenAI.Components.Program.t())
                         | ExOpenAI.Components.ProgramOutput.t())
@@ -36,17 +37,18 @@ defmodule ExOpenAI.Components.ConversationItem do
            | ExOpenAI.Components.CustomToolCall.t())
           | ExOpenAI.Components.CustomToolCallOutput.t()
   @type input() ::
-          ((((((((((((((((((((((((((ExOpenAI.Components.Message.input()
-                                    | ExOpenAI.Components.FunctionToolCallResource.input())
-                                   | ExOpenAI.Components.FunctionToolCallOutputResource.input())
-                                  | ExOpenAI.Components.FileSearchToolCall.input())
-                                 | ExOpenAI.Components.WebSearchToolCall.input())
-                                | ExOpenAI.Components.ImageGenToolCall.input())
-                               | ExOpenAI.Components.ComputerToolCall.input())
-                              | ExOpenAI.Components.ComputerToolCallOutputResource.input())
-                             | ExOpenAI.Components.ToolSearchCall.input())
-                            | ExOpenAI.Components.ToolSearchOutput.input())
-                           | ExOpenAI.Components.AdditionalTools.input())
+          (((((((((((((((((((((((((((ExOpenAI.Components.Message.input()
+                                     | ExOpenAI.Components.FunctionToolCallResource.input())
+                                    | ExOpenAI.Components.FunctionToolCallOutputResource.input())
+                                   | ExOpenAI.Components.FileSearchToolCall.input())
+                                  | ExOpenAI.Components.WebSearchToolCall.input())
+                                 | ExOpenAI.Components.ImageGenToolCall.input())
+                                | ExOpenAI.Components.ComputerToolCall.input())
+                               | ExOpenAI.Components.ComputerToolCallOutputResource.input())
+                              | ExOpenAI.Components.ToolSearchCall.input())
+                             | ExOpenAI.Components.ToolSearchOutput.input())
+                            | ExOpenAI.Components.AdditionalTools.input())
+                           | ExOpenAI.Components.ResponseConfigurationUpdate.input())
                           | ExOpenAI.Components.ReasoningItem.input())
                          | ExOpenAI.Components.Program.input())
                         | ExOpenAI.Components.ProgramOutput.input())

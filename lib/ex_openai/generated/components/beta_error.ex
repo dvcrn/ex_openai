@@ -10,6 +10,8 @@ defmodule ExOpenAI.Components.BetaError do
 
   * `:message` - **required** - `String.t()`
 
+  * `:misalignment` - **optional** - `ExOpenAI.Components.BetaMisalignmentErrorDetailsResource.t()`
+
   * `:param` - **required** - `String.t() | nil`
 
   * `:type` - **required** - `String.t()`
@@ -18,6 +20,7 @@ defmodule ExOpenAI.Components.BetaError do
           __struct__: __MODULE__,
           code: String.t() | nil,
           message: String.t(),
+          misalignment: ExOpenAI.Components.BetaMisalignmentErrorDetailsResource.t() | nil,
           param: String.t() | nil,
           type: String.t()
         }
@@ -27,8 +30,10 @@ defmodule ExOpenAI.Components.BetaError do
           | %{
               required(:code) => String.t() | nil,
               required(:message) => String.t(),
+              optional(:misalignment) =>
+                ExOpenAI.Components.BetaMisalignmentErrorDetailsResource.input(),
               required(:param) => String.t() | nil,
               required(:type) => String.t()
             }
-  defstruct [:code, :message, :param, :type]
+  defstruct [:code, :message, :misalignment, :param, :type]
 end

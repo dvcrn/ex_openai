@@ -15,7 +15,8 @@ defmodule ExOpenAI.Components.BetaMCPToolCall do
   * `:arguments` - **required** - `String.t()`
     A JSON string of the arguments passed to the tool.
 
-  * `:error` - **optional** - `String.t() | nil`
+  * `:error` - **optional** - `ExOpenAI.Components.BetaMCPToolCallError.t() | nil`
+    The error from the tool call, if any.
 
   * `:id` - **required** - `String.t()`
     The unique ID of the tool call.
@@ -40,7 +41,7 @@ defmodule ExOpenAI.Components.BetaMCPToolCall do
           agent: (ExOpenAI.Components.BetaAgentTag.t() | nil) | nil,
           approval_request_id: (String.t() | nil) | nil,
           arguments: String.t(),
-          error: (String.t() | nil) | nil,
+          error: (ExOpenAI.Components.BetaMCPToolCallError.t() | nil) | nil,
           id: String.t(),
           name: String.t(),
           output: (String.t() | nil) | nil,
@@ -55,7 +56,7 @@ defmodule ExOpenAI.Components.BetaMCPToolCall do
               optional(:agent) => ExOpenAI.Components.BetaAgentTag.input() | nil,
               optional(:approval_request_id) => String.t() | nil,
               required(:arguments) => String.t(),
-              optional(:error) => String.t() | nil,
+              optional(:error) => ExOpenAI.Components.BetaMCPToolCallError.input() | nil,
               required(:id) => String.t(),
               required(:name) => String.t(),
               optional(:output) => String.t() | nil,

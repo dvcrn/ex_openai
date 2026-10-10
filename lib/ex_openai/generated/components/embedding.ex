@@ -7,8 +7,8 @@ defmodule ExOpenAI.Components.Embedding do
 
   ## Fields
 
-  * `:embedding` - **required** - `list(number())`
-    The embedding vector, which is a list of floats. The length of vector depends on the model as listed in the [embedding guide](https://platform.openai.com/docs/guides/embeddings).
+  * `:embedding` - **required** - `list(number()) | String.t()`
+    The embedding vector, returned as a list of floats when `encoding_format` is `float` (the default), or as a base64-encoded string when `encoding_format` is `base64`. The length of the vector depends on the model as listed in the [embedding guide](https://developers.openai.com/api/docs/guides/embeddings).
 
   * `:index` - **required** - `integer()`
     The index of the embedding in the list of embeddings.
@@ -19,7 +19,7 @@ defmodule ExOpenAI.Components.Embedding do
   """
   @type t() :: %{
           __struct__: __MODULE__,
-          embedding: list(number()),
+          embedding: list(number()) | String.t(),
           index: integer(),
           object: :embedding
         }
@@ -27,7 +27,7 @@ defmodule ExOpenAI.Components.Embedding do
   @type input() ::
           t()
           | %{
-              required(:embedding) => list(number()),
+              required(:embedding) => list(number()) | String.t(),
               required(:index) => integer(),
               required(:object) => :embedding | String.t()
             }

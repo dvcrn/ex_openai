@@ -4,18 +4,22 @@ defmodule ExOpenAI.Components.BetaResponseError do
 
   ## Type
 
-  `%{ required(:code) => ExOpenAI.Components.BetaResponseErrorCode.t(), required(:message) => String.t() } | nil`
+  `%{ required(:code) => ExOpenAI.Components.BetaResponseErrorCode.t(), required(:message) => String.t(), optional(:misalignment) => ExOpenAI.Components.BetaMisalignmentErrorDetailsResource.t() } | nil`
   """
   @type t() ::
           %{
             required(:code) => ExOpenAI.Components.BetaResponseErrorCode.t(),
-            required(:message) => String.t()
+            required(:message) => String.t(),
+            optional(:misalignment) =>
+              ExOpenAI.Components.BetaMisalignmentErrorDetailsResource.t()
           }
           | nil
   @type input() ::
           %{
             required(:code) => ExOpenAI.Components.BetaResponseErrorCode.input(),
-            required(:message) => String.t()
+            required(:message) => String.t(),
+            optional(:misalignment) =>
+              ExOpenAI.Components.BetaMisalignmentErrorDetailsResource.input()
           }
           | nil
 end

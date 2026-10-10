@@ -73,6 +73,13 @@ defmodule ExOpenAI.DocumentationExamplesTest do
       end
     end
 
+    defp response(_, "/decisions", _) do
+      "lib/ex_openai/docs/docs.yaml"
+      |> YamlElixir.read_from_file!()
+      |> get_in(["paths", "/decisions", "post", "x-oaiMeta", "examples", "response"])
+      |> Jason.decode!()
+    end
+
     defp response(_, "/assistants", _), do: fixture("math_assistant", 0)
     defp response(_, "/threads", _), do: fixture("math_assistant", 1)
 

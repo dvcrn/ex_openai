@@ -19,13 +19,18 @@ defmodule ExOpenAI.Components.VoiceResource do
   * `:object` - **required** - `:"audio.voice"`
     The object type, which is always `audio.voice`.
     Allowed values: `"audio.voice"`
+
+  * `:type` - **required** - `:audio_sample`
+    How the voice was created.
+    Allowed values: `"audio_sample"`
   """
   @type t() :: %{
           __struct__: __MODULE__,
           created_at: integer(),
           id: String.t(),
           name: String.t(),
-          object: :"audio.voice"
+          object: :"audio.voice",
+          type: :audio_sample
         }
   @typedoc "Accepted struct or atom-keyed input map."
   @type input() ::
@@ -34,7 +39,8 @@ defmodule ExOpenAI.Components.VoiceResource do
               required(:created_at) => integer(),
               required(:id) => String.t(),
               required(:name) => String.t(),
-              required(:object) => :"audio.voice" | String.t()
+              required(:object) => :"audio.voice" | String.t(),
+              required(:type) => :audio_sample | String.t()
             }
-  defstruct [:created_at, :id, :name, :object]
+  defstruct [:created_at, :id, :name, :object, :type]
 end

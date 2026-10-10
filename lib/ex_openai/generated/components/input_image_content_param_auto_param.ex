@@ -2,7 +2,7 @@ defmodule ExOpenAI.Components.InputImageContentParamAutoParam do
   use ExOpenAI.Jason
 
   @moduledoc """
-  An image input to the model. Learn about [image inputs](https://platform.openai.com/docs/guides/vision)
+  An image input to the model. Learn about [image inputs](https://developers.openai.com/api/docs/guides/images-vision)
 
   ## Fields
 

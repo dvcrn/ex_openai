@@ -4,6 +4,8 @@ defmodule ExOpenAI.Skills do
   """
   (
     @doc """
+    List Skills
+
     List all skills for the current project.
 
     ## Options
@@ -59,6 +61,8 @@ defmodule ExOpenAI.Skills do
 
   (
     @doc """
+    Create Skill
+
     Create a new skill.
 
     ## Options
@@ -106,6 +110,8 @@ defmodule ExOpenAI.Skills do
 
   (
     @doc """
+    Delete Skill
+
     Delete a skill by its ID.
 
     ## Parameters
@@ -152,6 +158,8 @@ defmodule ExOpenAI.Skills do
 
   (
     @doc """
+    Get Skill
+
     Get a skill by its ID.
 
     ## Parameters
@@ -198,6 +206,8 @@ defmodule ExOpenAI.Skills do
 
   (
     @doc """
+    Update Skill Default Version
+
     Update the default version pointer for a skill.
 
     ## Parameters
@@ -252,6 +262,8 @@ defmodule ExOpenAI.Skills do
 
   (
     @doc """
+    Get Skill Content
+
     Download a skill zip bundle by its ID.
 
     ## Parameters
@@ -304,6 +316,8 @@ defmodule ExOpenAI.Skills do
 
   (
     @doc """
+    List Skill Versions
+
     List skill versions for a skill.
 
     ## Parameters
@@ -367,6 +381,8 @@ defmodule ExOpenAI.Skills do
 
   (
     @doc """
+    Create Skill Version
+
     Create a new immutable skill version.
 
     ## Parameters
@@ -424,6 +440,8 @@ defmodule ExOpenAI.Skills do
 
   (
     @doc """
+    Delete Skill Version
+
     Delete a skill version.
 
     ## Parameters
@@ -479,6 +497,8 @@ defmodule ExOpenAI.Skills do
 
   (
     @doc """
+    Get Skill Version
+
     Get a specific skill version.
 
     ## Parameters
@@ -532,6 +552,8 @@ defmodule ExOpenAI.Skills do
 
   (
     @doc """
+    Get Skill Version Content
+
     Download a skill version zip bundle.
 
     ## Parameters

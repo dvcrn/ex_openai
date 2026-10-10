@@ -7,16 +7,16 @@ defmodule ExOpenAI.Components.ChatCompletionMessageList do
 
   ## Fields
 
-  * `:data` - **required** - `list(%{ optional(:annotations) => list(%{ required(:type) => :url_citation, required(:url_citation) => %{ required(:end_index) => integer(), required(:start_index) => integer(), required(:title) => String.t(), required(:url) => String.t() } }), optional(:audio) => %{ required(:data) => String.t(), required(:expires_at) => integer(), required(:id) => String.t(), required(:transcript) => String.t() } | nil, required(:content) => String.t() | nil, optional(:content_parts) => list( ExOpenAI.Components.ChatCompletionRequestMessageContentPartText.t() | ExOpenAI.Components.ChatCompletionRequestMessageContentPartImage.t() ) | nil, optional(:function_call) => %{required(:arguments) => String.t(), required(:name) => String.t()}, required(:id) => String.t(), required(:refusal) => String.t() | nil, required(:role) => :assistant, optional(:tool_calls) => ExOpenAI.Components.ChatCompletionMessageToolCalls.t() })`
+  * `:data` - **required** - `list(%{ required(:content) => String.t() | nil, required(:content_parts) => list(%{ optional(:file) => %{ optional(:file_data) => String.t() | nil, optional(:file_id) => String.t() | nil, optional(:filename) => String.t() | nil } | nil, optional(:image_url) => %{optional(:detail) => String.t() | nil, required(:url) => String.t()} | nil, optional(:input_audio) => %{required(:data) => String.t(), required(:format) => String.t()} | nil, optional(:text) => String.t() | nil, required(:type) => :text | :image_url | :input_audio | :file }) | nil, required(:id) => String.t(), optional(:name) => String.t() | nil, required(:role) => :user | :assistant | :tool | :system | :function | :developer })`
     An array of chat completion message objects.
 
-  * `:first_id` - **required** - `String.t()`
+  * `:first_id` - **required** - `String.t() | nil`
     The identifier of the first chat message in the data array.
 
   * `:has_more` - **required** - `boolean()`
     Indicates whether there are more chat messages available.
 
-  * `:last_id` - **required** - `String.t()`
+  * `:last_id` - **required** - `String.t() | nil`
     The identifier of the last chat message in the data array.
 
   * `:object` - **required** - `:list`
@@ -28,43 +28,32 @@ defmodule ExOpenAI.Components.ChatCompletionMessageList do
           __struct__: __MODULE__,
           data:
             list(%{
-              optional(:annotations) =>
-                list(%{
-                  required(:type) => :url_citation,
-                  required(:url_citation) => %{
-                    required(:end_index) => integer(),
-                    required(:start_index) => integer(),
-                    required(:title) => String.t(),
-                    required(:url) => String.t()
-                  }
-                }),
-              optional(:audio) =>
-                %{
-                  required(:data) => String.t(),
-                  required(:expires_at) => integer(),
-                  required(:id) => String.t(),
-                  required(:transcript) => String.t()
-                }
-                | nil,
               required(:content) => String.t() | nil,
-              optional(:content_parts) =>
-                list(
-                  ExOpenAI.Components.ChatCompletionRequestMessageContentPartText.t()
-                  | ExOpenAI.Components.ChatCompletionRequestMessageContentPartImage.t()
-                )
+              required(:content_parts) =>
+                list(%{
+                  optional(:file) =>
+                    %{
+                      optional(:file_data) => String.t() | nil,
+                      optional(:file_id) => String.t() | nil,
+                      optional(:filename) => String.t() | nil
+                    }
+                    | nil,
+                  optional(:image_url) =>
+                    %{optional(:detail) => String.t() | nil, required(:url) => String.t()} | nil,
+                  optional(:input_audio) =>
+                    %{required(:data) => String.t(), required(:format) => String.t()} | nil,
+                  optional(:text) => String.t() | nil,
+                  required(:type) => ((:text | :image_url) | :input_audio) | :file
+                })
                 | nil,
-              optional(:function_call) => %{
-                required(:arguments) => String.t(),
-                required(:name) => String.t()
-              },
               required(:id) => String.t(),
-              required(:refusal) => String.t() | nil,
-              required(:role) => :assistant,
-              optional(:tool_calls) => ExOpenAI.Components.ChatCompletionMessageToolCalls.t()
+              optional(:name) => String.t() | nil,
+              required(:role) =>
+                ((((:user | :assistant) | :tool) | :system) | :function) | :developer
             }),
-          first_id: String.t(),
+          first_id: String.t() | nil,
           has_more: boolean(),
-          last_id: String.t(),
+          last_id: String.t() | nil,
           object: :list
         }
   @typedoc "Accepted struct or atom-keyed input map."
@@ -73,44 +62,35 @@ defmodule ExOpenAI.Components.ChatCompletionMessageList do
           | %{
               required(:data) =>
                 list(%{
-                  optional(:annotations) =>
-                    list(%{
-                      required(:type) => :url_citation | String.t(),
-                      required(:url_citation) => %{
-                        required(:end_index) => integer(),
-                        required(:start_index) => integer(),
-                        required(:title) => String.t(),
-                        required(:url) => String.t()
-                      }
-                    }),
-                  optional(:audio) =>
-                    %{
-                      required(:data) => String.t(),
-                      required(:expires_at) => integer(),
-                      required(:id) => String.t(),
-                      required(:transcript) => String.t()
-                    }
-                    | nil,
                   required(:content) => String.t() | nil,
-                  optional(:content_parts) =>
-                    list(
-                      ExOpenAI.Components.ChatCompletionRequestMessageContentPartText.input()
-                      | ExOpenAI.Components.ChatCompletionRequestMessageContentPartImage.input()
-                    )
+                  required(:content_parts) =>
+                    list(%{
+                      optional(:file) =>
+                        %{
+                          optional(:file_data) => String.t() | nil,
+                          optional(:file_id) => String.t() | nil,
+                          optional(:filename) => String.t() | nil
+                        }
+                        | nil,
+                      optional(:image_url) =>
+                        %{optional(:detail) => String.t() | nil, required(:url) => String.t()}
+                        | nil,
+                      optional(:input_audio) =>
+                        %{required(:data) => String.t(), required(:format) => String.t()} | nil,
+                      optional(:text) => String.t() | nil,
+                      required(:type) =>
+                        (((:text | :image_url) | :input_audio) | :file) | String.t()
+                    })
                     | nil,
-                  optional(:function_call) => %{
-                    required(:arguments) => String.t(),
-                    required(:name) => String.t()
-                  },
                   required(:id) => String.t(),
-                  required(:refusal) => String.t() | nil,
-                  required(:role) => :assistant | String.t(),
-                  optional(:tool_calls) =>
-                    ExOpenAI.Components.ChatCompletionMessageToolCalls.input()
+                  optional(:name) => String.t() | nil,
+                  required(:role) =>
+                    (((((:user | :assistant) | :tool) | :system) | :function) | :developer)
+                    | String.t()
                 }),
-              required(:first_id) => String.t(),
+              required(:first_id) => String.t() | nil,
               required(:has_more) => boolean(),
-              required(:last_id) => String.t(),
+              required(:last_id) => String.t() | nil,
               required(:object) => :list | String.t()
             }
   defstruct [:data, :first_id, :has_more, :last_id, :object]

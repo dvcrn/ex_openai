@@ -10,7 +10,7 @@ defmodule ExOpenAI.Components.RunToolCallObject do
     The function definition.
 
   * `:id` - **required** - `String.t()`
-    The ID of the tool call. This ID must be referenced when you submit the tool outputs in using the [Submit tool outputs to run](https://platform.openai.com/docs/api-reference/runs/submitToolOutputs) endpoint.
+    The ID of the tool call. This ID must be referenced when you submit the tool outputs in using the [Submit tool outputs to run](https://developers.openai.com/api/docs/assistants/migration) endpoint.
 
   * `:type` - **required** - `:function`
     The type of tool call the output is required for. For now, this is always `function`.

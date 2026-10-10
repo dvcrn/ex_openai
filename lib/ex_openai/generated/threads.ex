@@ -4,12 +4,14 @@ defmodule ExOpenAI.Threads do
   """
   (
     @doc """
+    Create thread
+
     Create a thread.
 
     ## Options
 
     * `messages` - **optional** - `list(ExOpenAI.Components.CreateMessageRequest.input())`
-      A list of [messages](https://platform.openai.com/docs/api-reference/messages) to start the thread with.
+      A list of [messages](https://developers.openai.com/api/docs/assistants/migration) to start the thread with.
 
     * `metadata` - **optional** - `ExOpenAI.Components.Metadata.input()`
 
@@ -81,12 +83,14 @@ defmodule ExOpenAI.Threads do
 
   (
     @doc """
+    Create thread and run
+
     Create a thread and run it in one request.
 
     ## Parameters
 
     * `assistant_id` - **required** - `String.t()`
-      The ID of the [assistant](https://platform.openai.com/docs/api-reference/assistants) to use to execute this run.
+      The ID of the [assistant](https://developers.openai.com/api/docs/assistants/migration) to use to execute this run.
 
     ## Options
 
@@ -104,8 +108,8 @@ defmodule ExOpenAI.Threads do
     * `metadata` - **optional** - `ExOpenAI.Components.Metadata.input()`
 
     * `model` - **optional** - `String.t() | :"gpt-5" | :"gpt-5-mini" | :"gpt-5-nano" | :"gpt-5-2025-08-07" | :"gpt-5-mini-2025-08-07" | :"gpt-5-nano-2025-08-07" | :"gpt-4.1" | :"gpt-4.1-mini" | :"gpt-4.1-nano" | :"gpt-4.1-2025-04-14" | :"gpt-4.1-mini-2025-04-14" | :"gpt-4.1-nano-2025-04-14" | :"gpt-4o" | :"gpt-4o-2024-11-20" | :"gpt-4o-2024-08-06" | :"gpt-4o-2024-05-13" | :"gpt-4o-mini" | :"gpt-4o-mini-2024-07-18" | :"gpt-4.5-preview" | :"gpt-4.5-preview-2025-02-27" | :"gpt-4-turbo" | :"gpt-4-turbo-2024-04-09" | :"gpt-4-0125-preview" | :"gpt-4-turbo-preview" | :"gpt-4-1106-preview" | :"gpt-4-vision-preview" | :"gpt-4" | :"gpt-4-0314" | :"gpt-4-0613" | :"gpt-4-32k" | :"gpt-4-32k-0314" | :"gpt-4-32k-0613" | :"gpt-3.5-turbo" | :"gpt-3.5-turbo-16k" | :"gpt-3.5-turbo-0613" | :"gpt-3.5-turbo-1106" | :"gpt-3.5-turbo-0125" | :"gpt-3.5-turbo-16k-0613" | String.t() | nil`
-      The ID of the [Model](https://platform.openai.com/docs/api-reference/models) to be used to execute this run. If a value is provided here, it will override the model associated with the assistant. If not, the model associated with the assistant will be used.
-      Example: `"gpt-4o"`
+      The ID of the [Model](https://developers.openai.com/api/reference/resources/models) to be used to execute this run. If a value is provided here, it will override the model associated with the assistant. If not, the model associated with the assistant will be used.
+      Example: `"gpt-4.1"`
 
     * `parallel_tool_calls` - **optional** - `ExOpenAI.Components.ParallelToolCalls.input()`
 
@@ -307,6 +311,8 @@ defmodule ExOpenAI.Threads do
 
   (
     @doc """
+    Delete thread
+
     Delete a thread.
 
     ## Parameters
@@ -353,6 +359,8 @@ defmodule ExOpenAI.Threads do
 
   (
     @doc """
+    Retrieve thread
+
     Retrieves a thread.
 
     ## Parameters
@@ -399,6 +407,8 @@ defmodule ExOpenAI.Threads do
 
   (
     @doc """
+    Modify thread
+
     Modifies a thread.
 
     ## Parameters
@@ -459,12 +469,14 @@ defmodule ExOpenAI.Threads do
 
   (
     @doc """
+    List messages
+
     Returns a list of messages for a given thread.
 
     ## Parameters
 
     * `:thread_id` - **required** - `String.t()`
-      The ID of the [thread](https://platform.openai.com/docs/api-reference/threads) the messages belong to.
+      The ID of the [thread](https://developers.openai.com/api/docs/assistants/migration) the messages belong to.
 
     ## Options
 
@@ -533,12 +545,14 @@ defmodule ExOpenAI.Threads do
 
   (
     @doc """
+    Create message
+
     Create a message.
 
     ## Parameters
 
     * `:thread_id` - **required** - `String.t()`
-      The ID of the [thread](https://platform.openai.com/docs/api-reference/threads) to create a message for.
+      The ID of the [thread](https://developers.openai.com/api/docs/assistants/migration) to create a message for.
 
     * `content` - **required** - `String.t() | list( ExOpenAI.Components.MessageContentImageFileObject.input() | ExOpenAI.Components.MessageContentImageUrlObject.input() | ExOpenAI.Components.MessageRequestContentTextObject.input() )`
 
@@ -615,6 +629,8 @@ defmodule ExOpenAI.Threads do
 
   (
     @doc """
+    Delete message
+
     Deletes a message.
 
     ## Parameters
@@ -668,12 +684,14 @@ defmodule ExOpenAI.Threads do
 
   (
     @doc """
+    Retrieve message
+
     Retrieve a message.
 
     ## Parameters
 
     * `:thread_id` - **required** - `String.t()`
-      The ID of the [thread](https://platform.openai.com/docs/api-reference/threads) to which this message belongs.
+      The ID of the [thread](https://developers.openai.com/api/docs/assistants/migration) to which this message belongs.
 
     * `:message_id` - **required** - `String.t()`
       The ID of the message to retrieve.
@@ -721,6 +739,8 @@ defmodule ExOpenAI.Threads do
 
   (
     @doc """
+    Modify message
+
     Modifies a message.
 
     ## Parameters
@@ -779,6 +799,8 @@ defmodule ExOpenAI.Threads do
 
   (
     @doc """
+    List runs
+
     Returns a list of runs belonging to a thread.
 
     ## Parameters
@@ -846,6 +868,8 @@ defmodule ExOpenAI.Threads do
 
   (
     @doc """
+    Create run
+
     Create a run.
 
     ## Parameters
@@ -854,14 +878,14 @@ defmodule ExOpenAI.Threads do
       The ID of the thread to run.
 
     * `assistant_id` - **required** - `String.t()`
-      The ID of the [assistant](https://platform.openai.com/docs/api-reference/assistants) to use to execute this run.
+      The ID of the [assistant](https://developers.openai.com/api/docs/assistants/migration) to use to execute this run.
 
     ## Options
 
     * `:include[]` - **optional** - `list(:"step_details.tool_calls[*].file_search.results[*].content" | String.t())`
       A list of additional fields to include in the response. Currently the only supported value is `step_details.tool_calls[*].file_search.results[*].content` to fetch the file search result content.
 
-    See the [file search tool documentation](https://platform.openai.com/docs/assistants/tools/file-search#customizing-file-search-settings) for more information.
+    See the [file search tool documentation](https://developers.openai.com/api/docs/guides/tools-file-search#retrieval-customization) for more information.
 
     * `additional_instructions` - **optional** - `String.t() | nil`
       Appends additional instructions at the end of the instructions for the run. This is useful for modifying the behavior on a per-run basis without overriding other instructions.
@@ -870,7 +894,7 @@ defmodule ExOpenAI.Threads do
       Adds additional messages to the thread before creating the run.
 
     * `instructions` - **optional** - `String.t() | nil`
-      Overrides the [instructions](https://platform.openai.com/docs/api-reference/assistants/createAssistant) of the assistant. This is useful for modifying the behavior on a per-run basis.
+      Overrides the [instructions](https://developers.openai.com/api/docs/assistants/migration) of the assistant. This is useful for modifying the behavior on a per-run basis.
 
     * `max_completion_tokens` - **optional** - `integer() | nil`
       The maximum number of completion tokens that may be used over the course of the run. The run will make a best effort to use only the number of completion tokens specified, across multiple turns of the run. If the run exceeds the number of completion tokens specified, the run will end with status `incomplete`. See `incomplete_details` for more info.
@@ -883,8 +907,8 @@ defmodule ExOpenAI.Threads do
     * `metadata` - **optional** - `ExOpenAI.Components.Metadata.input()`
 
     * `model` - **optional** - `String.t() | ExOpenAI.Components.AssistantSupportedModels.input() | nil`
-      The ID of the [Model](https://platform.openai.com/docs/api-reference/models) to be used to execute this run. If a value is provided here, it will override the model associated with the assistant. If not, the model associated with the assistant will be used.
-      Example: `"gpt-4o"`
+      The ID of the [Model](https://developers.openai.com/api/reference/resources/models) to be used to execute this run. If a value is provided here, it will override the model associated with the assistant. If not, the model associated with the assistant will be used.
+      Example: `"gpt-4.1"`
 
     * `parallel_tool_calls` - **optional** - `ExOpenAI.Components.ParallelToolCalls.input()`
 
@@ -1050,12 +1074,14 @@ defmodule ExOpenAI.Threads do
 
   (
     @doc """
+    Retrieve run
+
     Retrieves a run.
 
     ## Parameters
 
     * `:thread_id` - **required** - `String.t()`
-      The ID of the [thread](https://platform.openai.com/docs/api-reference/threads) that was run.
+      The ID of the [thread](https://developers.openai.com/api/docs/assistants/migration) that was run.
 
     * `:run_id` - **required** - `String.t()`
       The ID of the run to retrieve.
@@ -1100,12 +1126,14 @@ defmodule ExOpenAI.Threads do
 
   (
     @doc """
+    Modify run
+
     Modifies a run.
 
     ## Parameters
 
     * `:thread_id` - **required** - `String.t()`
-      The ID of the [thread](https://platform.openai.com/docs/api-reference/threads) that was run.
+      The ID of the [thread](https://developers.openai.com/api/docs/assistants/migration) that was run.
 
     * `:run_id` - **required** - `String.t()`
       The ID of the run to modify.
@@ -1155,6 +1183,8 @@ defmodule ExOpenAI.Threads do
 
   (
     @doc """
+    Cancel a run
+
     Cancels a run that is `in_progress`.
 
     ## Parameters
@@ -1205,6 +1235,8 @@ defmodule ExOpenAI.Threads do
 
   (
     @doc """
+    List run steps
+
     Returns a list of run steps belonging to a run.
 
     ## Parameters
@@ -1235,7 +1267,7 @@ defmodule ExOpenAI.Threads do
     * `:include[]` - **optional** - `list(:"step_details.tool_calls[*].file_search.results[*].content" | String.t())`
       A list of additional fields to include in the response. Currently the only supported value is `step_details.tool_calls[*].file_search.results[*].content` to fetch the file search result content.
 
-    See the [file search tool documentation](https://platform.openai.com/docs/assistants/tools/file-search#customizing-file-search-settings) for more information.
+    See the [file search tool documentation](https://developers.openai.com/api/docs/guides/tools-file-search#retrieval-customization) for more information.
     """
     (
       @type list_run_steps_opt() ::
@@ -1289,6 +1321,8 @@ defmodule ExOpenAI.Threads do
 
   (
     @doc """
+    Retrieve run step
+
     Retrieves a run step.
 
     ## Parameters
@@ -1307,7 +1341,7 @@ defmodule ExOpenAI.Threads do
     * `:include[]` - **optional** - `list(:"step_details.tool_calls[*].file_search.results[*].content" | String.t())`
       A list of additional fields to include in the response. Currently the only supported value is `step_details.tool_calls[*].file_search.results[*].content` to fetch the file search result content.
 
-    See the [file search tool documentation](https://platform.openai.com/docs/assistants/tools/file-search#customizing-file-search-settings) for more information.
+    See the [file search tool documentation](https://developers.openai.com/api/docs/guides/tools-file-search#retrieval-customization) for more information.
     """
     (
       @type get_run_step_opt() ::
@@ -1357,13 +1391,15 @@ defmodule ExOpenAI.Threads do
 
   (
     @doc """
+    Submit tool outputs to run
+
     When a run has the `status: "requires_action"` and `required_action.type` is `submit_tool_outputs`, this endpoint can be used to submit the outputs from the tool calls once they're all completed. All outputs must be submitted in a single request.
 
 
     ## Parameters
 
     * `:thread_id` - **required** - `String.t()`
-      The ID of the [thread](https://platform.openai.com/docs/api-reference/threads) to which this run belongs.
+      The ID of the [thread](https://developers.openai.com/api/docs/assistants/migration) to which this run belongs.
 
     * `:run_id` - **required** - `String.t()`
       The ID of the run that requires the tool output submission.

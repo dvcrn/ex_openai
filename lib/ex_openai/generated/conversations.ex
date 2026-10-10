@@ -4,6 +4,8 @@ defmodule ExOpenAI.Conversations do
   """
   (
     @doc """
+    Create a conversation
+
     Create a conversation.
 
     ## Options
@@ -53,6 +55,8 @@ defmodule ExOpenAI.Conversations do
 
   (
     @doc """
+    Delete a conversation
+
     Delete a conversation. Items in the conversation will not be deleted.
 
     ## Parameters
@@ -103,6 +107,8 @@ defmodule ExOpenAI.Conversations do
 
   (
     @doc """
+    Retrieve a conversation
+
     Get a conversation
 
     ## Parameters
@@ -204,6 +210,8 @@ defmodule ExOpenAI.Conversations do
 
   (
     @doc """
+    List items
+
     List all items for a conversation with the given ID.
 
     ## Parameters
@@ -285,6 +293,8 @@ defmodule ExOpenAI.Conversations do
 
   (
     @doc """
+    Create items
+
     Create items in a conversation with the given ID.
 
     ## Parameters
@@ -300,7 +310,7 @@ defmodule ExOpenAI.Conversations do
 
     * `:include` - **optional** - `list(ExOpenAI.Components.IncludeEnum.input())`
       Additional fields to include in the response. See the `include`
-    parameter for [listing Conversation items above](https://platform.openai.com/docs/api-reference/conversations/list-items#conversations_list_items-include) for more information.
+    parameter for [listing Conversation items above](https://developers.openai.com/api/reference/resources/conversations/subresources/items/methods/list#%28resource%29%20conversations.items%20%3E%20%28method%29%20list%20%3E%20%28params%29%20default%20%3E%20%28param%29%20include%20%3E%20%28schema%29) for more information.
     """
     (
       @type create_conversation_items_opt() ::
@@ -346,6 +356,8 @@ defmodule ExOpenAI.Conversations do
 
   (
     @doc """
+    Delete an item
+
     Delete an item from a conversation with the given IDs.
 
     ## Parameters
@@ -399,6 +411,8 @@ defmodule ExOpenAI.Conversations do
 
   (
     @doc """
+    Retrieve an item
+
     Get a single item from a conversation with the given IDs.
 
     ## Parameters
@@ -413,7 +427,7 @@ defmodule ExOpenAI.Conversations do
 
     * `:include` - **optional** - `list(ExOpenAI.Components.IncludeEnum.input())`
       Additional fields to include in the response. See the `include`
-    parameter for [listing Conversation items above](https://platform.openai.com/docs/api-reference/conversations/list-items#conversations_list_items-include) for more information.
+    parameter for [listing Conversation items above](https://developers.openai.com/api/reference/resources/conversations/subresources/items/methods/list#%28resource%29%20conversations.items%20%3E%20%28method%29%20list%20%3E%20%28params%29%20default%20%3E%20%28param%29%20include%20%3E%20%28schema%29) for more information.
     """
     (
       @type get_conversation_item_opt() ::

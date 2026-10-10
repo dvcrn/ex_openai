@@ -4,6 +4,8 @@ defmodule ExOpenAI.Evals do
   """
   (
     @doc """
+    List evals
+
     List evaluations for a project.
 
 
@@ -72,9 +74,11 @@ defmodule ExOpenAI.Evals do
 
   (
     @doc """
+    Create eval
+
     Create the structure of an evaluation that can be used to test a model's performance.
     An evaluation is a set of testing criteria and the config for a data source, which dictates the schema of the data used in the evaluation. After creating an evaluation, you can run it on different models and model parameters. We support several types of graders and datasources.
-    For more information, see the [Evals guide](https://platform.openai.com/docs/guides/evals).
+    For more information, see the [Evals guide](https://developers.openai.com/api/docs/guides/evals).
 
 
     ## Parameters
@@ -145,6 +149,8 @@ defmodule ExOpenAI.Evals do
 
   (
     @doc """
+    Delete an eval
+
     Delete an evaluation.
 
 
@@ -206,6 +212,8 @@ defmodule ExOpenAI.Evals do
 
   (
     @doc """
+    Get an eval
+
     Get an evaluation by ID.
 
 
@@ -253,6 +261,8 @@ defmodule ExOpenAI.Evals do
 
   (
     @doc """
+    Update an eval
+
     Update certain properties of an evaluation.
 
 
@@ -309,6 +319,8 @@ defmodule ExOpenAI.Evals do
 
   (
     @doc """
+    Get eval runs
+
     Get a list of runs for an evaluation.
 
 
@@ -379,6 +391,8 @@ defmodule ExOpenAI.Evals do
 
   (
     @doc """
+    Create eval run
+
     Kicks off a new run for a given evaluation, specifying the data source, and what model configuration to use to test. The datasource will be validated against the schema specified in the config of the evaluation.
 
 
@@ -444,6 +458,8 @@ defmodule ExOpenAI.Evals do
 
   (
     @doc """
+    Delete eval run
+
     Delete an eval run.
 
 
@@ -512,6 +528,8 @@ defmodule ExOpenAI.Evals do
 
   (
     @doc """
+    Get an eval run
+
     Get an evaluation run by ID.
 
 
@@ -566,6 +584,8 @@ defmodule ExOpenAI.Evals do
 
   (
     @doc """
+    Cancel eval run
+
     Cancel an ongoing evaluation run.
 
 
@@ -587,7 +607,7 @@ defmodule ExOpenAI.Evals do
     )
 
     def cancel_eval_run(eval_id, run_id, opts \\ []) do
-      url = "/evals/{eval_id}/runs/{run_id}"
+      url = "/evals/{eval_id}/runs/{run_id}/cancel"
       url = String.replace(url, "{eval_id}", to_string(eval_id))
       url = String.replace(url, "{run_id}", to_string(run_id))
       query_params = Keyword.take(opts, [])
@@ -620,6 +640,8 @@ defmodule ExOpenAI.Evals do
 
   (
     @doc """
+    Get eval run output items
+
     Get a list of output items for an evaluation run.
 
 
@@ -697,6 +719,8 @@ defmodule ExOpenAI.Evals do
 
   (
     @doc """
+    Get an output item of an eval run
+
     Get an evaluation run output item by ID.
 
 

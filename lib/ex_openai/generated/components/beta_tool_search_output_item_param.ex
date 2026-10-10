@@ -17,7 +17,7 @@ defmodule ExOpenAI.Components.BetaToolSearchOutputItemParam do
 
   * `:status` - **optional** - `ExOpenAI.Components.BetaFunctionCallItemStatus.t() | nil`
 
-  * `:tools` - **required** - `list(ExOpenAI.Components.BetaTool.t())`
+  * `:tools` - **required** - `list(ExOpenAI.Components.BetaToolSearchOutputTool.t())`
     The loaded tool definitions returned by the tool search output.
 
   * `:type` - **required** - `:tool_search_output`
@@ -32,7 +32,7 @@ defmodule ExOpenAI.Components.BetaToolSearchOutputItemParam do
           execution: ExOpenAI.Components.BetaToolSearchExecutionType.t() | nil,
           id: (String.t() | nil) | nil,
           status: (ExOpenAI.Components.BetaFunctionCallItemStatus.t() | nil) | nil,
-          tools: list(ExOpenAI.Components.BetaTool.t()),
+          tools: list(ExOpenAI.Components.BetaToolSearchOutputTool.t()),
           type: :tool_search_output
         }
   @typedoc "Accepted struct or atom-keyed input map."
@@ -44,7 +44,7 @@ defmodule ExOpenAI.Components.BetaToolSearchOutputItemParam do
               optional(:execution) => ExOpenAI.Components.BetaToolSearchExecutionType.input(),
               optional(:id) => String.t() | nil,
               optional(:status) => ExOpenAI.Components.BetaFunctionCallItemStatus.input() | nil,
-              required(:tools) => list(ExOpenAI.Components.BetaTool.input()),
+              required(:tools) => list(ExOpenAI.Components.BetaToolSearchOutputTool.input()),
               required(:type) => :tool_search_output | String.t()
             }
   defstruct [:agent, :call_id, :execution, :id, :status, :tools, :type]

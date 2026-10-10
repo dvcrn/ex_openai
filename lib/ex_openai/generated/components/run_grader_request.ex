@@ -11,11 +11,11 @@ defmodule ExOpenAI.Components.RunGraderRequest do
 
   * `:item` - **optional** - `map()`
     The dataset item provided to the grader. This will be used to populate
-  the `item` namespace. See [the guide](https://platform.openai.com/docs/guides/graders) for more details.
+  the `item` namespace. See [the guide](https://developers.openai.com/api/docs/guides/graders) for more details.
 
   * `:model_sample` - **required** - `String.t()`
     The model sample to be evaluated. This value will be used to populate
-  the `sample` namespace. See [the guide](https://platform.openai.com/docs/guides/graders) for more details.
+  the `sample` namespace. See [the guide](https://developers.openai.com/api/docs/guides/graders) for more details.
   The `output_json` variable will be populated if the model sample is a
   valid JSON string.
   """

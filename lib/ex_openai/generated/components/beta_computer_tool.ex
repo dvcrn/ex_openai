@@ -2,7 +2,7 @@ defmodule ExOpenAI.Components.BetaComputerTool do
   use ExOpenAI.Jason
 
   @moduledoc """
-  A tool that controls a virtual computer. Learn more about the [computer tool](https://platform.openai.com/docs/guides/tools-computer-use).
+  A tool that controls a virtual computer. Learn more about the [computer tool](https://developers.openai.com/api/docs/guides/tools-computer-use).
 
   ## Fields
 

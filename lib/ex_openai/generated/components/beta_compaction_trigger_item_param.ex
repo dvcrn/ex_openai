@@ -8,6 +8,8 @@ defmodule ExOpenAI.Components.BetaCompactionTriggerItemParam do
 
   * `:agent` - **optional** - `ExOpenAI.Components.Beta_AgentTagParam.t() | nil`
 
+  * `:id` - **optional** - `String.t() | nil`
+
   * `:type` - **required** - `:compaction_trigger`
     The type of the item. Always `compaction_trigger`.
     Allowed values: `"compaction_trigger"`
@@ -16,6 +18,7 @@ defmodule ExOpenAI.Components.BetaCompactionTriggerItemParam do
   @type t() :: %{
           __struct__: __MODULE__,
           agent: (ExOpenAI.Components.Beta_AgentTagParam.t() | nil) | nil,
+          id: (String.t() | nil) | nil,
           type: :compaction_trigger
         }
   @typedoc "Accepted struct or atom-keyed input map."
@@ -23,7 +26,8 @@ defmodule ExOpenAI.Components.BetaCompactionTriggerItemParam do
           t()
           | %{
               optional(:agent) => ExOpenAI.Components.Beta_AgentTagParam.input() | nil,
+              optional(:id) => String.t() | nil,
               required(:type) => :compaction_trigger | String.t()
             }
-  defstruct [:agent, :type]
+  defstruct [:agent, :id, :type]
 end

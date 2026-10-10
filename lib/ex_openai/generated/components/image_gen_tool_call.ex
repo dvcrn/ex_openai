@@ -4,13 +4,24 @@ defmodule ExOpenAI.Components.ImageGenToolCall do
   @moduledoc """
   An image generation request made by the model.
 
-
   ## Fields
+
+  * `:action` - **optional** - `ExOpenAI.Components.ImageGenActionEnum.t() | nil`
+
+  * `:background` - **optional** - `ExOpenAI.Components.ImageBackground.t() | nil`
 
   * `:id` - **required** - `String.t()`
     The unique ID of the image generation call.
 
+  * `:output_format` - **optional** - `ExOpenAI.Components.ImageOutputFormat.t() | nil`
+
+  * `:quality` - **optional** - `:low | :medium | :high | :xhigh | :max | :auto | nil`
+
   * `:result` - **required** - `String.t() | nil`
+
+  * `:revised_prompt` - **optional** - `String.t() | nil`
+
+  * `:size` - **optional** - `String.t() | :"1024x1024" | :"1024x1536" | :"1536x1024" | nil`
 
   * `:status` - **required** - `:in_progress | :completed | :generating | :failed`
     The status of the image generation call.
@@ -22,8 +33,14 @@ defmodule ExOpenAI.Components.ImageGenToolCall do
   """
   @type t() :: %{
           __struct__: __MODULE__,
+          action: (ExOpenAI.Components.ImageGenActionEnum.t() | nil) | nil,
+          background: (ExOpenAI.Components.ImageBackground.t() | nil) | nil,
           id: String.t(),
+          output_format: (ExOpenAI.Components.ImageOutputFormat.t() | nil) | nil,
+          quality: ((((((:low | :medium) | :high) | :xhigh) | :max) | :auto) | nil) | nil,
           result: String.t() | nil,
+          revised_prompt: (String.t() | nil) | nil,
+          size: ((String.t() | (:"1024x1024" | :"1024x1536") | :"1536x1024") | nil) | nil,
           status: ((:in_progress | :completed) | :generating) | :failed,
           type: :image_generation_call
         }
@@ -31,11 +48,30 @@ defmodule ExOpenAI.Components.ImageGenToolCall do
   @type input() ::
           t()
           | %{
+              optional(:action) => ExOpenAI.Components.ImageGenActionEnum.input() | nil,
+              optional(:background) => ExOpenAI.Components.ImageBackground.input() | nil,
               required(:id) => String.t(),
+              optional(:output_format) => ExOpenAI.Components.ImageOutputFormat.input() | nil,
+              optional(:quality) =>
+                ((((((:low | :medium) | :high) | :xhigh) | :max) | :auto) | String.t()) | nil,
               required(:result) => String.t() | nil,
+              optional(:revised_prompt) => String.t() | nil,
+              optional(:size) =>
+                (String.t() | ((:"1024x1024" | :"1024x1536") | :"1536x1024") | String.t()) | nil,
               required(:status) =>
                 (((:in_progress | :completed) | :generating) | :failed) | String.t(),
               required(:type) => :image_generation_call | String.t()
             }
-  defstruct [:id, :result, :status, :type]
+  defstruct [
+    :action,
+    :background,
+    :id,
+    :output_format,
+    :quality,
+    :result,
+    :revised_prompt,
+    :size,
+    :status,
+    :type
+  ]
 end

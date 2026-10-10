@@ -4,9 +4,9 @@ defmodule ExOpenAI.Containers do
   """
   (
     @doc """
-    List Containers
+    List containers
 
-    Lists containers.
+    List Containers
 
     ## Options
 
@@ -67,9 +67,9 @@ defmodule ExOpenAI.Containers do
 
   (
     @doc """
-    Create Container
+    Create container
 
-    Creates a container.
+    Create Container
 
     ## Options
 
@@ -161,9 +161,9 @@ defmodule ExOpenAI.Containers do
 
   (
     @doc """
-    Delete Container
+    Delete a container
 
-    Delete a container.
+    Delete Container
 
     ## Parameters
 
@@ -173,7 +173,13 @@ defmodule ExOpenAI.Containers do
     (
       @type delete_container_opt() :: ExOpenAI.request_option()
       @spec delete_container(container_id :: String.t(), opts :: [delete_container_opt()]) ::
-              {:ok, term()} | {:error, any()}
+              {:ok,
+               %{
+                 required(:deleted) => boolean(),
+                 required(:id) => String.t(),
+                 required(:object) => :"container.deleted"
+               }}
+              | {:error, any()}
     )
 
     def delete_container(container_id, opts \\ []) do
@@ -188,7 +194,21 @@ defmodule ExOpenAI.Containers do
       opts = Keyword.drop(opts, optional_params_to_drop)
 
       convert_response = fn response ->
-        ExOpenAI.Codegen.ResponseConverter.convert_response(response, nil)
+        ExOpenAI.Codegen.ResponseConverter.convert_response(
+          response,
+          %ExOpenAI.Codegen.DocsParser.Schema{
+            type: "object",
+            properties: %{
+              "deleted" => %ExOpenAI.Codegen.DocsParser.Schema{type: "boolean"},
+              "id" => %ExOpenAI.Codegen.DocsParser.Schema{type: "string"},
+              "object" => %ExOpenAI.Codegen.DocsParser.Schema{
+                type: "string",
+                enum: ["container.deleted"]
+              }
+            },
+            required: ["object", "deleted", "id"]
+          }
+        )
       end
 
       nil
@@ -206,9 +226,9 @@ defmodule ExOpenAI.Containers do
 
   (
     @doc """
-    Retrieve Container
+    Retrieve container
 
-    Retrieves a container.
+    Retrieve Container
 
     ## Parameters
 
@@ -253,9 +273,9 @@ defmodule ExOpenAI.Containers do
 
   (
     @doc """
-    List Container files
+    List container files
 
-    Lists container files.
+    List Container files
 
     ## Parameters
 
@@ -319,12 +339,11 @@ defmodule ExOpenAI.Containers do
 
   (
     @doc """
+    Create container file
+
     Create a Container File
 
     You can send either a multipart/form-data request with the raw file content, or a JSON request with a file ID.
-
-
-    Creates a container file.
 
 
     ## Parameters
@@ -383,9 +402,9 @@ defmodule ExOpenAI.Containers do
 
   (
     @doc """
-    Delete Container File
+    Delete a container file
 
-    Delete a container file.
+    Delete Container File
 
     ## Parameters
 
@@ -399,7 +418,14 @@ defmodule ExOpenAI.Containers do
               container_id :: String.t(),
               file_id :: String.t(),
               opts :: [delete_container_file_opt()]
-            ) :: {:ok, term()} | {:error, any()}
+            ) ::
+              {:ok,
+               %{
+                 required(:deleted) => boolean(),
+                 required(:id) => String.t(),
+                 required(:object) => :"container.file.deleted"
+               }}
+              | {:error, any()}
     )
 
     def delete_container_file(container_id, file_id, opts \\ []) do
@@ -415,7 +441,21 @@ defmodule ExOpenAI.Containers do
       opts = Keyword.drop(opts, optional_params_to_drop)
 
       convert_response = fn response ->
-        ExOpenAI.Codegen.ResponseConverter.convert_response(response, nil)
+        ExOpenAI.Codegen.ResponseConverter.convert_response(
+          response,
+          %ExOpenAI.Codegen.DocsParser.Schema{
+            type: "object",
+            properties: %{
+              "deleted" => %ExOpenAI.Codegen.DocsParser.Schema{type: "boolean"},
+              "id" => %ExOpenAI.Codegen.DocsParser.Schema{type: "string"},
+              "object" => %ExOpenAI.Codegen.DocsParser.Schema{
+                type: "string",
+                enum: ["container.file.deleted"]
+              }
+            },
+            required: ["object", "deleted", "id"]
+          }
+        )
       end
 
       nil
@@ -433,9 +473,9 @@ defmodule ExOpenAI.Containers do
 
   (
     @doc """
-    Retrieve Container File
+    Retrieve container file
 
-    Retrieves a container file.
+    Retrieve Container File
 
     ## Parameters
 
@@ -486,9 +526,9 @@ defmodule ExOpenAI.Containers do
 
   (
     @doc """
-    Retrieve Container File Content
+    Retrieve container file content
 
-    Retrieves a container file content.
+    Retrieve Container File Content
 
     ## Parameters
 
@@ -502,7 +542,7 @@ defmodule ExOpenAI.Containers do
               container_id :: String.t(),
               file_id :: String.t(),
               opts :: [retrieve_container_file_content_opt()]
-            ) :: {:ok, term()} | {:error, any()}
+            ) :: {:ok, binary()} | {:error, any()}
     )
 
     def retrieve_container_file_content(container_id, file_id, opts \\ []) do
@@ -514,11 +554,15 @@ defmodule ExOpenAI.Containers do
       body_params = []
       optional_body_params = Keyword.take(opts, [])
       body_params = body_params ++ optional_body_params
+      opts = Keyword.put(opts, :response_mode, :raw)
       optional_params_to_drop = [] |> Enum.reject(&(&1 == :stream))
       opts = Keyword.drop(opts, optional_params_to_drop)
 
       convert_response = fn response ->
-        ExOpenAI.Codegen.ResponseConverter.convert_response(response, nil)
+        ExOpenAI.Codegen.ResponseConverter.convert_response(
+          response,
+          %ExOpenAI.Codegen.DocsParser.Schema{type: "string", format: "binary"}
+        )
       end
 
       nil

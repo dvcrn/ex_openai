@@ -2,7 +2,7 @@ defmodule ExOpenAI.Components.ThreadObject do
   use ExOpenAI.Jason
 
   @moduledoc """
-  Represents a thread that contains [messages](https://platform.openai.com/docs/api-reference/messages).
+  Represents a thread that contains [messages](https://developers.openai.com/api/docs/assistants/migration).
 
   ## Fields
 

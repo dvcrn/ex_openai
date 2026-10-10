@@ -2,7 +2,7 @@ defmodule ExOpenAI.Components.CreateImageVariationRequest do
   use ExOpenAI.Jason
 
   @moduledoc """
-  Module for representing the OpenAI schema CreateImageVariationRequest.
+  Legacy request for the retired image variations endpoint.
 
   ## Fields
 
@@ -11,7 +11,7 @@ defmodule ExOpenAI.Components.CreateImageVariationRequest do
     Format: `binary`
 
   * `:model` - **optional** - `String.t() | :"dall-e-2" | nil`
-    The model to use for image generation. Only `dall-e-2` is supported at this time.
+    The legacy model used by the retired image variations endpoint. This endpoint no longer accepts requests.
     Default: `"dall-e-2"`
 
   * `:n` - **optional** - `integer() | nil`
@@ -30,12 +30,12 @@ defmodule ExOpenAI.Components.CreateImageVariationRequest do
     Default: `"1024x1024"`
 
   * `:user` - **optional** - `String.t()`
-    A unique identifier representing your end-user, which can help OpenAI to monitor and detect abuse. [Learn more](https://platform.openai.com/docs/guides/safety-best-practices#end-user-ids).
+    A unique identifier representing your end-user, which can help OpenAI to monitor and detect abuse. [Learn more](https://developers.openai.com/api/docs/guides/safety-best-practices#implement-safety-identifiers).
   """
   @type t() :: %{
           __struct__: __MODULE__,
           image: binary(),
-          model: (String.t() | :"dall-e-2") | nil,
+          model: ((String.t() | :"dall-e-2") | nil) | nil,
           n: integer() | nil,
           response_format: (:url | :b64_json) | nil,
           size: ((:"256x256" | :"512x512") | :"1024x1024") | nil,

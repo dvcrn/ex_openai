@@ -6,7 +6,7 @@ defmodule ExOpenAI.Components.RealtimeSessionCreateRequestGA do
 
   ## Fields
 
-  * `:audio` - **optional** - `%{ optional(:input) => %{ optional(:format) => ExOpenAI.Components.RealtimeAudioFormats.t(), optional(:noise_reduction) => %{optional(:type) => ExOpenAI.Components.NoiseReductionType.t()}, optional(:transcription) => ExOpenAI.Components.AudioTranscription.t(), optional(:turn_detection) => ExOpenAI.Components.RealtimeTurnDetection.t() }, optional(:output) => %{ optional(:format) => ExOpenAI.Components.RealtimeAudioFormats.t(), optional(:speed) => number(), optional(:voice) => ExOpenAI.Components.VoiceIdsOrCustomVoice.t() } }`
+  * `:audio` - **optional** - `%{ optional(:input) => %{ optional(:format) => ExOpenAI.Components.RealtimeAudioFormats.t(), optional(:noise_reduction) => any(), optional(:transcription) => ExOpenAI.Components.AudioTranscription.t(), optional(:turn_detection) => ExOpenAI.Components.RealtimeTurnDetection.t() }, optional(:output) => %{ optional(:format) => ExOpenAI.Components.RealtimeAudioFormats.t(), optional(:speed) => number(), optional(:voice) => ExOpenAI.Components.VoiceIdsOrCustomVoice.t() } }`
     Configuration for input and output audio.
 
   * `:include` - **optional** - `list(:"item.input_audio_transcription.logprobs")`
@@ -70,9 +70,7 @@ defmodule ExOpenAI.Components.RealtimeSessionCreateRequestGA do
             %{
               optional(:input) => %{
                 optional(:format) => ExOpenAI.Components.RealtimeAudioFormats.t(),
-                optional(:noise_reduction) => %{
-                  optional(:type) => ExOpenAI.Components.NoiseReductionType.t()
-                },
+                optional(:noise_reduction) => any(),
                 optional(:transcription) => ExOpenAI.Components.AudioTranscription.t(),
                 optional(:turn_detection) => ExOpenAI.Components.RealtimeTurnDetection.t()
               },
@@ -119,12 +117,13 @@ defmodule ExOpenAI.Components.RealtimeSessionCreateRequestGA do
             list(ExOpenAI.Components.RealtimeFunctionTool.t() | ExOpenAI.Components.MCPTool.t())
             | nil,
           tracing:
-            (:auto
-             | %{
-                 optional(:group_id) => String.t(),
-                 optional(:metadata) => map(),
-                 optional(:workflow_name) => String.t()
-               })
+            ((:auto
+              | %{
+                  optional(:group_id) => String.t(),
+                  optional(:metadata) => map(),
+                  optional(:workflow_name) => String.t()
+                })
+             | nil)
             | nil,
           truncation: ExOpenAI.Components.RealtimeTruncation.t() | nil,
           type: :realtime

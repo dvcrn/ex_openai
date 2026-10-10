@@ -15,7 +15,7 @@ defmodule ExOpenAI.Components.CreateVectorStoreRequest do
   * `:expires_after` - **optional** - `ExOpenAI.Components.VectorStoreExpirationAfter.t()`
 
   * `:file_ids` - **optional** - `list(String.t())`
-    A list of [File](https://platform.openai.com/docs/api-reference/files) IDs that the vector store should use. Useful for tools like `file_search` that can access files.
+    A list of [File](https://developers.openai.com/api/reference/resources/files) IDs that the vector store should use. Useful for tools like `file_search` that can access files.
     Constraints: maxItems: 500
 
   * `:metadata` - **optional** - `ExOpenAI.Components.Metadata.t()`

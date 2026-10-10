@@ -4,6 +4,8 @@ defmodule ExOpenAI.FineTuning do
   """
   (
     @doc """
+    Run grader
+
     Run a grader.
 
 
@@ -14,7 +16,7 @@ defmodule ExOpenAI.FineTuning do
 
     * `model_sample` - **required** - `String.t()`
       The model sample to be evaluated. This value will be used to populate
-    the `sample` namespace. See [the guide](https://platform.openai.com/docs/guides/graders) for more details.
+    the `sample` namespace. See [the guide](https://developers.openai.com/api/docs/guides/graders) for more details.
     The `output_json` variable will be populated if the model sample is a
     valid JSON string.
 
@@ -22,7 +24,7 @@ defmodule ExOpenAI.FineTuning do
 
     * `item` - **optional** - `map()`
       The dataset item provided to the grader. This will be used to populate
-    the `item` namespace. See [the guide](https://platform.openai.com/docs/guides/graders) for more details.
+    the `item` namespace. See [the guide](https://developers.openai.com/api/docs/guides/graders) for more details.
     """
     (
       @type run_grader_opt() :: {:item, map()} | ExOpenAI.request_option()
@@ -70,6 +72,8 @@ defmodule ExOpenAI.FineTuning do
 
   (
     @doc """
+    Validate grader
+
     Validate a grader.
 
 
@@ -123,7 +127,9 @@ defmodule ExOpenAI.FineTuning do
 
   (
     @doc """
-    **NOTE:** This endpoint requires an [admin API key](https://platform.openai.com/docs/api-reference/admin-api-keys).
+    List checkpoint permissions
+
+    **NOTE:** This endpoint requires an [admin API key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).
 
     Organization owners can use this endpoint to view all permissions for a fine-tuned model checkpoint.
 
@@ -208,7 +214,9 @@ defmodule ExOpenAI.FineTuning do
 
   (
     @doc """
-    **NOTE:** Calling this endpoint requires an [admin API key](https://platform.openai.com/docs/api-reference/admin-api-keys).
+    Create checkpoint permissions
+
+    **NOTE:** Calling this endpoint requires an [admin API key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).
 
     This enables organization owners to share fine-tuned models with other projects in their organization.
 
@@ -278,7 +286,9 @@ defmodule ExOpenAI.FineTuning do
 
   (
     @doc """
-    **NOTE:** This endpoint requires an [admin API key](https://platform.openai.com/docs/api-reference/admin-api-keys).
+    Delete checkpoint permission
+
+    **NOTE:** This endpoint requires an [admin API key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).
 
     Organization owners can use this endpoint to delete a permission for a fine-tuned model checkpoint.
 
@@ -349,6 +359,8 @@ defmodule ExOpenAI.FineTuning do
 
   (
     @doc """
+    List fine-tuning jobs
+
     List your organization's fine-tuning jobs
 
 
@@ -362,7 +374,8 @@ defmodule ExOpenAI.FineTuning do
       Default: `20`
 
     * `:metadata` - **optional** - `map() | nil`
-      Optional metadata filter. To filter, use the syntax `metadata[k]=v`. Alternatively, set `metadata=null` to indicate no metadata.
+      Optional metadata filter. To filter, use the syntax `metadata[k]=v`. Omitting the parameter or passing an empty object applies no metadata filter. An empty value, such as `metadata[k]=`, filters for that key with an empty string value.
+    To select jobs with null metadata, send the literal query string `metadata=null`. Nullable caller types do not specify how a client serializes null for a deep-object parameter. Use a raw query parameter if the client omits null. Do not combine the two query forms.
     """
     (
       @type list_paginated_fine_tuning_jobs_opt() ::
@@ -406,30 +419,32 @@ defmodule ExOpenAI.FineTuning do
 
   (
     @doc """
+    Create fine-tuning job
+
     Creates a fine-tuning job which begins the process of creating a new model from a given dataset.
 
     Response includes details of the enqueued job including job status and the name of the fine-tuned models once complete.
 
-    [Learn more about fine-tuning](https://platform.openai.com/docs/guides/model-optimization)
+    [Learn more about fine-tuning](https://developers.openai.com/api/docs/guides/model-optimization)
 
 
     ## Parameters
 
     * `model` - **required** - `String.t() | :"babbage-002" | :"davinci-002" | :"gpt-3.5-turbo" | :"gpt-4o-mini" | String.t()`
       The name of the model to fine-tune. You can select one of the
-    [supported models](https://platform.openai.com/docs/guides/fine-tuning#which-models-can-be-fine-tuned).
+    [supported models](https://developers.openai.com/api/docs/guides/model-optimization#fine-tuning-methods).
       Example: `"gpt-4o-mini"`
 
     * `training_file` - **required** - `String.t()`
       The ID of an uploaded file that contains training data.
 
-    See [upload file](https://platform.openai.com/docs/api-reference/files/create) for how to upload a file.
+    See [upload file](https://developers.openai.com/api/reference/resources/files/methods/create) for how to upload a file.
 
     Your dataset must be formatted as a JSONL file. Additionally, you must upload your file with the purpose `fine-tune`.
 
-    The contents of the file should differ depending on if the model uses the [chat](https://platform.openai.com/docs/api-reference/fine-tuning/chat-input), [completions](https://platform.openai.com/docs/api-reference/fine-tuning/completions-input) format, or if the fine-tuning method uses the [preference](https://platform.openai.com/docs/api-reference/fine-tuning/preference-input) format.
+    The contents of the file should differ depending on if the model uses the [chat](https://developers.openai.com/api/docs/guides/supervised-fine-tuning#formatting-your-data), [completions](https://developers.openai.com/api/docs/guides/supervised-fine-tuning#formatting-your-data) format, or if the fine-tuning method uses the [preference](https://developers.openai.com/api/docs/guides/direct-preference-optimization) format.
 
-    See the [fine-tuning guide](https://platform.openai.com/docs/guides/model-optimization) for more details.
+    See the [fine-tuning guide](https://developers.openai.com/api/docs/guides/model-optimization) for more details.
       Example: `"file-abc123"`
 
     ## Options
@@ -467,7 +482,7 @@ defmodule ExOpenAI.FineTuning do
 
     Your dataset must be formatted as a JSONL file. You must upload your file with the purpose `fine-tune`.
 
-    See the [fine-tuning guide](https://platform.openai.com/docs/guides/model-optimization) for more details.
+    See the [fine-tuning guide](https://developers.openai.com/api/docs/guides/model-optimization) for more details.
       Example: `"file-abc123"`
     """
     (
@@ -552,9 +567,11 @@ defmodule ExOpenAI.FineTuning do
 
   (
     @doc """
+    Retrieve fine-tuning job
+
     Get info about a fine-tuning job.
 
-    [Learn more about fine-tuning](https://platform.openai.com/docs/guides/model-optimization)
+    [Learn more about fine-tuning](https://developers.openai.com/api/docs/guides/model-optimization)
 
 
     ## Parameters
@@ -603,6 +620,8 @@ defmodule ExOpenAI.FineTuning do
 
   (
     @doc """
+    Cancel fine-tuning
+
     Immediately cancel a fine-tune job.
 
 
@@ -652,6 +671,8 @@ defmodule ExOpenAI.FineTuning do
 
   (
     @doc """
+    List fine-tuning checkpoints
+
     List checkpoints for a fine-tuning job.
 
 
@@ -715,6 +736,8 @@ defmodule ExOpenAI.FineTuning do
 
   (
     @doc """
+    List fine-tuning events
+
     Get status updates for a fine-tuning job.
 
 
@@ -776,6 +799,8 @@ defmodule ExOpenAI.FineTuning do
 
   (
     @doc """
+    Pause fine-tuning
+
     Pause a fine-tune job.
 
 
@@ -825,6 +850,8 @@ defmodule ExOpenAI.FineTuning do
 
   (
     @doc """
+    Resume fine-tuning
+
     Resume a fine-tune job.
 
 

@@ -4,6 +4,8 @@ defmodule ExOpenAI.VectorStores do
   """
   (
     @doc """
+    List vector stores
+
     Returns a list of vector stores.
 
     ## Options
@@ -67,6 +69,8 @@ defmodule ExOpenAI.VectorStores do
 
   (
     @doc """
+    Create vector store
+
     Create a vector store.
 
     ## Options
@@ -80,7 +84,7 @@ defmodule ExOpenAI.VectorStores do
     * `expires_after` - **optional** - `ExOpenAI.Components.VectorStoreExpirationAfter.input()`
 
     * `file_ids` - **optional** - `list(String.t())`
-      A list of [File](https://platform.openai.com/docs/api-reference/files) IDs that the vector store should use. Useful for tools like `file_search` that can access files.
+      A list of [File](https://developers.openai.com/api/reference/resources/files) IDs that the vector store should use. Useful for tools like `file_search` that can access files.
       Constraints: maxItems: 500
 
     * `metadata` - **optional** - `ExOpenAI.Components.Metadata.input()`
@@ -149,6 +153,8 @@ defmodule ExOpenAI.VectorStores do
 
   (
     @doc """
+    Delete vector store
+
     Delete a vector store.
 
     ## Parameters
@@ -199,6 +205,8 @@ defmodule ExOpenAI.VectorStores do
 
   (
     @doc """
+    Retrieve vector store
+
     Retrieves a vector store.
 
     ## Parameters
@@ -245,6 +253,8 @@ defmodule ExOpenAI.VectorStores do
 
   (
     @doc """
+    Modify vector store
+
     Modifies a vector store.
 
     ## Parameters
@@ -313,12 +323,9 @@ defmodule ExOpenAI.VectorStores do
 
   (
     @doc """
+    Create vector store file batch
+
     Create a vector store file batch.
-
-    The maximum number of files in a single batch request is 2000.
-    Vector store file attach requests are rate limited per vector store (300 requests per minute across both this endpoint and `/vector_stores/{vector_store_id}/files`).
-    For ingesting multiple files into the same vector store, this batch endpoint is recommended.
-
 
     ## Parameters
 
@@ -332,7 +339,7 @@ defmodule ExOpenAI.VectorStores do
     * `chunking_strategy` - **optional** - `ExOpenAI.Components.ChunkingStrategyRequestParam.input()`
 
     * `file_ids` - **optional** - `list(String.t())`
-      A list of [File](https://platform.openai.com/docs/api-reference/files) IDs that the vector store should use. Useful for tools like `file_search` that can access files.  If `attributes` or `chunking_strategy` are provided, they will be  applied to all files in the batch. The maximum batch size is 2000 files. This endpoint is recommended for multi-file ingestion and helps reduce per-vector-store write request pressure. Mutually exclusive with `files`.
+      A list of [File](https://developers.openai.com/api/reference/resources/files) IDs that the vector store should use. Useful for tools like `file_search` that can access files. If `attributes` or `chunking_strategy` are provided, they will be applied to all files in the batch. The maximum batch size is 2000 files. This endpoint is recommended for multi-file ingestion and helps reduce per-vector-store write request pressure. Mutually exclusive with `files`.
       Constraints: minItems: 1, maxItems: 2000
 
     * `files` - **optional** - `list(ExOpenAI.Components.CreateVectorStoreFileRequest.input())`
@@ -393,6 +400,8 @@ defmodule ExOpenAI.VectorStores do
 
   (
     @doc """
+    Retrieve vector store file batch
+
     Retrieves a vector store file batch.
 
     ## Parameters
@@ -448,6 +457,8 @@ defmodule ExOpenAI.VectorStores do
 
   (
     @doc """
+    Cancel vector store file batch
+
     Cancel a vector store file batch. This attempts to cancel the processing of files in this batch as soon as possible.
 
     ## Parameters
@@ -503,6 +514,8 @@ defmodule ExOpenAI.VectorStores do
 
   (
     @doc """
+    List vector store files in a batch
+
     Returns a list of vector store files in a batch.
 
     ## Parameters
@@ -587,6 +600,8 @@ defmodule ExOpenAI.VectorStores do
 
   (
     @doc """
+    List vector store files
+
     Returns a list of vector store files.
 
     ## Parameters
@@ -666,10 +681,9 @@ defmodule ExOpenAI.VectorStores do
 
   (
     @doc """
-    Create a vector store file by attaching a [File](https://platform.openai.com/docs/api-reference/files) to a [vector store](https://platform.openai.com/docs/api-reference/vector-stores/object).
+    Create vector store file
 
-    This endpoint is subject to a per-vector-store write rate limit of 300 requests per minute, shared with `/vector_stores/{vector_store_id}/file_batches`.
-    For uploading multiple files to the same vector store, use the file batches endpoint to reduce request volume.
+    Create a vector store file by attaching a [File](https://developers.openai.com/api/reference/resources/files) to a [vector store](https://developers.openai.com/api/reference/resources/vector_stores).
 
     ## Parameters
 
@@ -677,7 +691,7 @@ defmodule ExOpenAI.VectorStores do
       The ID of the vector store for which to create a File.
 
     * `file_id` - **required** - `String.t()`
-      A [File](https://platform.openai.com/docs/api-reference/files) ID that the vector store should use. Useful for tools like `file_search` that can access files. For multi-file ingestion, we recommend [`file_batches`](https://platform.openai.com/docs/api-reference/vector-stores-file-batches/createBatch) to minimize per-vector-store write requests.
+      A [File](https://developers.openai.com/api/reference/resources/files) ID that the vector store should use. Useful for tools like `file_search` that can access files. For multi-file ingestion, we recommend [`file_batches`](https://developers.openai.com/api/reference/resources/vector_stores/subresources/file_batches/methods/create) to minimize per-vector-store write requests.
 
     ## Options
 
@@ -730,7 +744,9 @@ defmodule ExOpenAI.VectorStores do
 
   (
     @doc """
-    Delete a vector store file. This will remove the file from the vector store but the file itself will not be deleted. To delete the file, use the [delete file](https://platform.openai.com/docs/api-reference/files/delete) endpoint.
+    Delete vector store file
+
+    Delete a vector store file. This will remove the file from the vector store but the file itself will not be deleted. To delete the file, use the [delete file](https://developers.openai.com/api/reference/resources/files/methods/delete) endpoint.
 
     ## Parameters
 
@@ -785,6 +801,8 @@ defmodule ExOpenAI.VectorStores do
 
   (
     @doc """
+    Retrieve vector store file
+
     Retrieves a vector store file.
 
     ## Parameters
@@ -838,6 +856,8 @@ defmodule ExOpenAI.VectorStores do
 
   (
     @doc """
+    Update vector store file attributes
+
     Update attributes on a vector store file.
 
     ## Parameters
@@ -894,6 +914,8 @@ defmodule ExOpenAI.VectorStores do
 
   (
     @doc """
+    Retrieve vector store file content
+
     Retrieve the parsed contents of a vector store file.
 
     ## Parameters
@@ -949,6 +971,8 @@ defmodule ExOpenAI.VectorStores do
 
   (
     @doc """
+    Search vector store
+
     Search a vector store for relevant chunks based on a query and file attributes filter.
 
     ## Parameters

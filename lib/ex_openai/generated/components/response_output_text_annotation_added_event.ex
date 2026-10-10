@@ -7,7 +7,7 @@ defmodule ExOpenAI.Components.ResponseOutputTextAnnotationAddedEvent do
 
   ## Fields
 
-  * `:annotation` - **required** - `map()`
+  * `:annotation` - **required** - `ExOpenAI.Components.Annotation.t() | nil`
     The annotation object being added. (See annotation schema for details.)
 
   * `:annotation_index` - **required** - `integer()`
@@ -31,7 +31,7 @@ defmodule ExOpenAI.Components.ResponseOutputTextAnnotationAddedEvent do
   """
   @type t() :: %{
           __struct__: __MODULE__,
-          annotation: map(),
+          annotation: ExOpenAI.Components.Annotation.t() | nil,
           annotation_index: integer(),
           content_index: integer(),
           item_id: String.t(),
@@ -43,7 +43,7 @@ defmodule ExOpenAI.Components.ResponseOutputTextAnnotationAddedEvent do
   @type input() ::
           t()
           | %{
-              required(:annotation) => map(),
+              required(:annotation) => ExOpenAI.Components.Annotation.input() | nil,
               required(:annotation_index) => integer(),
               required(:content_index) => integer(),
               required(:item_id) => String.t(),

@@ -8,6 +8,9 @@ defmodule ExOpenAI.Components.UsageWebSearchCallsResult do
 
   * `:api_key_id` - **optional** - `String.t() | nil`
 
+  * `:api_source` - **optional** - `:agents_api | :unlabeled | nil`
+    When grouped by `api_source`, `agents_api` identifies attributed Agents API activity and `unlabeled` includes all records without published source attribution, including historical and unknown origins. Unlabeled does not imply direct API usage. Without source grouping, this field is null.
+
   * `:context_level` - **optional** - `String.t() | nil`
 
   * `:model` - **optional** - `String.t() | nil`
@@ -28,6 +31,7 @@ defmodule ExOpenAI.Components.UsageWebSearchCallsResult do
   @type t() :: %{
           __struct__: __MODULE__,
           api_key_id: (String.t() | nil) | nil,
+          api_source: ((:agents_api | :unlabeled) | nil) | nil,
           context_level: (String.t() | nil) | nil,
           model: (String.t() | nil) | nil,
           num_model_requests: integer(),
@@ -41,6 +45,7 @@ defmodule ExOpenAI.Components.UsageWebSearchCallsResult do
           t()
           | %{
               optional(:api_key_id) => String.t() | nil,
+              optional(:api_source) => ((:agents_api | :unlabeled) | String.t()) | nil,
               optional(:context_level) => String.t() | nil,
               optional(:model) => String.t() | nil,
               required(:num_model_requests) => integer(),
@@ -51,6 +56,7 @@ defmodule ExOpenAI.Components.UsageWebSearchCallsResult do
             }
   defstruct [
     :api_key_id,
+    :api_source,
     :context_level,
     :model,
     :num_model_requests,

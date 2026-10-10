@@ -31,7 +31,7 @@ defmodule ExOpenAI.Components.RealtimeSessionCreateRequest do
   limit output tokens, or `inf` for the maximum available tokens for a
   given model. Defaults to `inf`.
 
-  * `:modalities` - **optional** - `any()`
+  * `:modalities` - **optional** - `list(:text | :audio)`
     The set of modalities the model can respond with. To disable audio,
   set this to ["text"].
 
@@ -77,6 +77,7 @@ defmodule ExOpenAI.Components.RealtimeSessionCreateRequest do
   `marin`, and `cedar`. You may also provide a custom voice object with an
   `id`, for example `{ "id": "voice_1234" }`. Voice cannot be changed during
   the session once the model has responded with audio at least once.
+  Custom voices must be created from audio samples.
   """
   @type t() :: %{
           __struct__: __MODULE__,
@@ -85,7 +86,7 @@ defmodule ExOpenAI.Components.RealtimeSessionCreateRequest do
           input_audio_transcription: %{optional(:model) => String.t()} | nil,
           instructions: String.t() | nil,
           max_response_output_tokens: (integer() | :inf) | nil,
-          modalities: any() | nil,
+          modalities: list(:text | :audio) | nil,
           output_audio_format: String.t() | nil,
           prompt: ExOpenAI.Components.Prompt.t() | nil,
           speed: number() | nil,
@@ -130,7 +131,7 @@ defmodule ExOpenAI.Components.RealtimeSessionCreateRequest do
               optional(:input_audio_transcription) => %{optional(:model) => String.t()},
               optional(:instructions) => String.t(),
               optional(:max_response_output_tokens) => integer() | :inf | String.t(),
-              optional(:modalities) => any(),
+              optional(:modalities) => list((:text | :audio) | String.t()),
               optional(:output_audio_format) => String.t(),
               optional(:prompt) => ExOpenAI.Components.Prompt.input(),
               optional(:speed) => number(),

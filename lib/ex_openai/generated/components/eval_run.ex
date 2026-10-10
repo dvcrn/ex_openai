@@ -14,7 +14,7 @@ defmodule ExOpenAI.Components.EvalRun do
   * `:data_source` - **required** - `map()`
     Information about the run's data source.
 
-  * `:error` - **required** - `ExOpenAI.Components.EvalApiError.t()`
+  * `:error` - **required** - `ExOpenAI.Components.EvalApiError.t() | nil`
 
   * `:eval_id` - **required** - `String.t()`
     The identifier of the associated evaluation.
@@ -24,10 +24,10 @@ defmodule ExOpenAI.Components.EvalRun do
 
   * `:metadata` - **required** - `ExOpenAI.Components.Metadata.t()`
 
-  * `:model` - **required** - `String.t()`
+  * `:model` - **required** - `String.t() | nil`
     The model that is evaluated, if applicable.
 
-  * `:name` - **required** - `String.t()`
+  * `:name` - **required** - `String.t() | nil`
     The name of the evaluation run.
 
   * `:object` - **required** - `:"eval.run"`
@@ -35,10 +35,10 @@ defmodule ExOpenAI.Components.EvalRun do
     Allowed values: `"eval.run"`
     Default: `"eval.run"`
 
-  * `:per_model_usage` - **required** - `list(%{ required(:cached_tokens) => integer(), required(:completion_tokens) => integer(), required(:invocation_count) => integer(), required(:model_name) => String.t(), required(:prompt_tokens) => integer(), required(:total_tokens) => integer() })`
+  * `:per_model_usage` - **required** - `list(%{ required(:cached_tokens) => integer(), required(:completion_tokens) => integer(), required(:invocation_count) => integer(), required(:model_name) => String.t(), required(:prompt_tokens) => integer(), required(:total_tokens) => integer() }) | nil`
     Usage statistics for each model during the evaluation run.
 
-  * `:per_testing_criteria_results` - **required** - `list(%{ required(:failed) => integer(), required(:passed) => integer(), required(:testing_criteria) => String.t() })`
+  * `:per_testing_criteria_results` - **required** - `list(%{ required(:failed) => integer(), required(:passed) => integer(), required(:testing_criteria) => String.t() }) | nil`
     Results per testing criteria applied during the evaluation run.
 
   * `:report_url` - **required** - `String.t()`
@@ -55,12 +55,12 @@ defmodule ExOpenAI.Components.EvalRun do
           __struct__: __MODULE__,
           created_at: integer(),
           data_source: map(),
-          error: ExOpenAI.Components.EvalApiError.t(),
+          error: ExOpenAI.Components.EvalApiError.t() | nil,
           eval_id: String.t(),
           id: String.t(),
           metadata: ExOpenAI.Components.Metadata.t(),
-          model: String.t(),
-          name: String.t(),
+          model: String.t() | nil,
+          name: String.t() | nil,
           object: :"eval.run",
           per_model_usage:
             list(%{
@@ -70,13 +70,15 @@ defmodule ExOpenAI.Components.EvalRun do
               required(:model_name) => String.t(),
               required(:prompt_tokens) => integer(),
               required(:total_tokens) => integer()
-            }),
+            })
+            | nil,
           per_testing_criteria_results:
             list(%{
               required(:failed) => integer(),
               required(:passed) => integer(),
               required(:testing_criteria) => String.t()
-            }),
+            })
+            | nil,
           report_url: String.t(),
           result_counts: %{
             required(:errored) => integer(),
@@ -95,12 +97,12 @@ defmodule ExOpenAI.Components.EvalRun do
                 (ExOpenAI.Components.CreateEvalJsonlRunDataSource.input()
                  | ExOpenAI.Components.CreateEvalCompletionsRunDataSource.input())
                 | ExOpenAI.Components.CreateEvalResponsesRunDataSource.input(),
-              required(:error) => ExOpenAI.Components.EvalApiError.input(),
+              required(:error) => ExOpenAI.Components.EvalApiError.input() | nil,
               required(:eval_id) => String.t(),
               required(:id) => String.t(),
               required(:metadata) => ExOpenAI.Components.Metadata.input(),
-              required(:model) => String.t(),
-              required(:name) => String.t(),
+              required(:model) => String.t() | nil,
+              required(:name) => String.t() | nil,
               required(:object) => :"eval.run" | String.t(),
               required(:per_model_usage) =>
                 list(%{
@@ -110,13 +112,15 @@ defmodule ExOpenAI.Components.EvalRun do
                   required(:model_name) => String.t(),
                   required(:prompt_tokens) => integer(),
                   required(:total_tokens) => integer()
-                }),
+                })
+                | nil,
               required(:per_testing_criteria_results) =>
                 list(%{
                   required(:failed) => integer(),
                   required(:passed) => integer(),
                   required(:testing_criteria) => String.t()
-                }),
+                })
+                | nil,
               required(:report_url) => String.t(),
               required(:result_counts) => %{
                 required(:errored) => integer(),

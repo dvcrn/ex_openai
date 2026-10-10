@@ -7,7 +7,7 @@ defmodule ExOpenAI.Components.CreateThreadAndRunRequest do
   ## Fields
 
   * `:assistant_id` - **required** - `String.t()`
-    The ID of the [assistant](https://platform.openai.com/docs/api-reference/assistants) to use to execute this run.
+    The ID of the [assistant](https://developers.openai.com/api/docs/assistants/migration) to use to execute this run.
 
   * `:instructions` - **optional** - `String.t() | nil`
     Override the default system message of the assistant. This is useful for modifying the behavior on a per-run basis.
@@ -23,7 +23,7 @@ defmodule ExOpenAI.Components.CreateThreadAndRunRequest do
   * `:metadata` - **optional** - `ExOpenAI.Components.Metadata.t()`
 
   * `:model` - **optional** - `String.t() | :"gpt-5" | :"gpt-5-mini" | :"gpt-5-nano" | :"gpt-5-2025-08-07" | :"gpt-5-mini-2025-08-07" | :"gpt-5-nano-2025-08-07" | :"gpt-4.1" | :"gpt-4.1-mini" | :"gpt-4.1-nano" | :"gpt-4.1-2025-04-14" | :"gpt-4.1-mini-2025-04-14" | :"gpt-4.1-nano-2025-04-14" | :"gpt-4o" | :"gpt-4o-2024-11-20" | :"gpt-4o-2024-08-06" | :"gpt-4o-2024-05-13" | :"gpt-4o-mini" | :"gpt-4o-mini-2024-07-18" | :"gpt-4.5-preview" | :"gpt-4.5-preview-2025-02-27" | :"gpt-4-turbo" | :"gpt-4-turbo-2024-04-09" | :"gpt-4-0125-preview" | :"gpt-4-turbo-preview" | :"gpt-4-1106-preview" | :"gpt-4-vision-preview" | :"gpt-4" | :"gpt-4-0314" | :"gpt-4-0613" | :"gpt-4-32k" | :"gpt-4-32k-0314" | :"gpt-4-32k-0613" | :"gpt-3.5-turbo" | :"gpt-3.5-turbo-16k" | :"gpt-3.5-turbo-0613" | :"gpt-3.5-turbo-1106" | :"gpt-3.5-turbo-0125" | :"gpt-3.5-turbo-16k-0613" | nil`
-    The ID of the [Model](https://platform.openai.com/docs/api-reference/models) to be used to execute this run. If a value is provided here, it will override the model associated with the assistant. If not, the model associated with the assistant will be used.
+    The ID of the [Model](https://developers.openai.com/api/reference/resources/models) to be used to execute this run. If a value is provided here, it will override the model associated with the assistant. If not, the model associated with the assistant will be used.
 
   * `:parallel_tool_calls` - **optional** - `ExOpenAI.Components.ParallelToolCalls.t()`
 
@@ -65,43 +65,44 @@ defmodule ExOpenAI.Components.CreateThreadAndRunRequest do
           max_prompt_tokens: integer() | nil,
           metadata: ExOpenAI.Components.Metadata.t() | nil,
           model:
-            (String.t()
-             | ((((((((((((((((((((((((((((((((((((:"gpt-5" | :"gpt-5-mini") | :"gpt-5-nano")
-                                                 | :"gpt-5-2025-08-07")
-                                                | :"gpt-5-mini-2025-08-07")
-                                               | :"gpt-5-nano-2025-08-07")
-                                              | :"gpt-4.1")
-                                             | :"gpt-4.1-mini")
-                                            | :"gpt-4.1-nano")
-                                           | :"gpt-4.1-2025-04-14")
-                                          | :"gpt-4.1-mini-2025-04-14")
-                                         | :"gpt-4.1-nano-2025-04-14")
-                                        | :"gpt-4o")
-                                       | :"gpt-4o-2024-11-20")
-                                      | :"gpt-4o-2024-08-06")
-                                     | :"gpt-4o-2024-05-13")
-                                    | :"gpt-4o-mini")
-                                   | :"gpt-4o-mini-2024-07-18")
-                                  | :"gpt-4.5-preview")
-                                 | :"gpt-4.5-preview-2025-02-27")
-                                | :"gpt-4-turbo")
-                               | :"gpt-4-turbo-2024-04-09")
-                              | :"gpt-4-0125-preview")
-                             | :"gpt-4-turbo-preview")
-                            | :"gpt-4-1106-preview")
-                           | :"gpt-4-vision-preview")
-                          | :"gpt-4")
-                         | :"gpt-4-0314")
-                        | :"gpt-4-0613")
-                       | :"gpt-4-32k")
-                      | :"gpt-4-32k-0314")
-                     | :"gpt-4-32k-0613")
-                    | :"gpt-3.5-turbo")
-                   | :"gpt-3.5-turbo-16k")
-                  | :"gpt-3.5-turbo-0613")
-                 | :"gpt-3.5-turbo-1106")
-                | :"gpt-3.5-turbo-0125")
-             | :"gpt-3.5-turbo-16k-0613")
+            ((String.t()
+              | ((((((((((((((((((((((((((((((((((((:"gpt-5" | :"gpt-5-mini") | :"gpt-5-nano")
+                                                  | :"gpt-5-2025-08-07")
+                                                 | :"gpt-5-mini-2025-08-07")
+                                                | :"gpt-5-nano-2025-08-07")
+                                               | :"gpt-4.1")
+                                              | :"gpt-4.1-mini")
+                                             | :"gpt-4.1-nano")
+                                            | :"gpt-4.1-2025-04-14")
+                                           | :"gpt-4.1-mini-2025-04-14")
+                                          | :"gpt-4.1-nano-2025-04-14")
+                                         | :"gpt-4o")
+                                        | :"gpt-4o-2024-11-20")
+                                       | :"gpt-4o-2024-08-06")
+                                      | :"gpt-4o-2024-05-13")
+                                     | :"gpt-4o-mini")
+                                    | :"gpt-4o-mini-2024-07-18")
+                                   | :"gpt-4.5-preview")
+                                  | :"gpt-4.5-preview-2025-02-27")
+                                 | :"gpt-4-turbo")
+                                | :"gpt-4-turbo-2024-04-09")
+                               | :"gpt-4-0125-preview")
+                              | :"gpt-4-turbo-preview")
+                             | :"gpt-4-1106-preview")
+                            | :"gpt-4-vision-preview")
+                           | :"gpt-4")
+                          | :"gpt-4-0314")
+                         | :"gpt-4-0613")
+                        | :"gpt-4-32k")
+                       | :"gpt-4-32k-0314")
+                      | :"gpt-4-32k-0613")
+                     | :"gpt-3.5-turbo")
+                    | :"gpt-3.5-turbo-16k")
+                   | :"gpt-3.5-turbo-0613")
+                  | :"gpt-3.5-turbo-1106")
+                 | :"gpt-3.5-turbo-0125")
+              | :"gpt-3.5-turbo-16k-0613")
+             | nil)
             | nil,
           parallel_tool_calls: ExOpenAI.Components.ParallelToolCalls.t() | nil,
           response_format: ExOpenAI.Components.AssistantsApiResponseFormatOption.t() | nil,

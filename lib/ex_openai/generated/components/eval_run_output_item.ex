@@ -34,7 +34,7 @@ defmodule ExOpenAI.Components.EvalRunOutputItem do
   * `:run_id` - **required** - `String.t()`
     The identifier of the evaluation run associated with this output item.
 
-  * `:sample` - **required** - `%{ required(:error) => ExOpenAI.Components.EvalApiError.t(), required(:finish_reason) => String.t(), required(:input) => list(%{required(:content) => String.t(), required(:role) => String.t()}), required(:max_completion_tokens) => integer(), required(:model) => String.t(), required(:output) => list(%{optional(:content) => String.t(), optional(:role) => String.t()}), required(:seed) => integer(), required(:temperature) => number(), required(:top_p) => number(), required(:usage) => %{ required(:cached_tokens) => integer(), required(:completion_tokens) => integer(), required(:prompt_tokens) => integer(), required(:total_tokens) => integer() } }`
+  * `:sample` - **required** - `%{ required(:error) => ExOpenAI.Components.EvalApiError.t() | nil, required(:finish_reason) => String.t(), required(:input) => list(%{required(:content) => String.t(), required(:role) => String.t()}), required(:max_completion_tokens) => integer(), required(:model) => String.t(), required(:output) => list(%{optional(:content) => String.t(), optional(:role) => String.t()}), required(:seed) => integer(), required(:temperature) => number(), required(:top_p) => number(), required(:usage) => %{ required(:cached_tokens) => integer(), required(:completion_tokens) => integer(), required(:prompt_tokens) => integer(), required(:total_tokens) => integer() } }`
     A sample containing the input and output of the evaluation run.
 
   * `:status` - **required** - `String.t()`
@@ -51,7 +51,7 @@ defmodule ExOpenAI.Components.EvalRunOutputItem do
           results: list(ExOpenAI.Components.EvalRunOutputItemResult.t()),
           run_id: String.t(),
           sample: %{
-            required(:error) => ExOpenAI.Components.EvalApiError.t(),
+            required(:error) => ExOpenAI.Components.EvalApiError.t() | nil,
             required(:finish_reason) => String.t(),
             required(:input) =>
               list(%{required(:content) => String.t(), required(:role) => String.t()}),
@@ -84,7 +84,7 @@ defmodule ExOpenAI.Components.EvalRunOutputItem do
               required(:results) => list(ExOpenAI.Components.EvalRunOutputItemResult.input()),
               required(:run_id) => String.t(),
               required(:sample) => %{
-                required(:error) => ExOpenAI.Components.EvalApiError.input(),
+                required(:error) => ExOpenAI.Components.EvalApiError.input() | nil,
                 required(:finish_reason) => String.t(),
                 required(:input) =>
                   list(%{required(:content) => String.t(), required(:role) => String.t()}),

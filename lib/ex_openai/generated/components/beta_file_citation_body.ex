@@ -13,7 +13,7 @@ defmodule ExOpenAI.Components.BetaFileCitationBody do
     The filename of the file cited.
 
   * `:index` - **required** - `integer()`
-    The index of the file in the list of files.
+    The index in the output text at which to insert the file citation.
 
   * `:type` - **required** - `:file_citation`
     The type of the file citation. Always `file_citation`.

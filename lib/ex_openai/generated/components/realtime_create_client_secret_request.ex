@@ -4,7 +4,7 @@ defmodule ExOpenAI.Components.RealtimeCreateClientSecretRequest do
   @moduledoc """
   Create a session and client secret for the Realtime API. The request can specify
   either a realtime or a transcription session configuration.
-  [Learn more about the Realtime API](https://platform.openai.com/docs/guides/realtime).
+  [Learn more about the Realtime API](https://developers.openai.com/api/docs/guides/realtime).
 
 
   ## Fields

@@ -11,7 +11,7 @@ defmodule ExOpenAI.Components.FineTuningJob do
     The Unix timestamp (in seconds) for when the fine-tuning job was created.
     Format: `unixtime`
 
-  * `:error` - **required** - `%{ required(:code) => String.t(), required(:message) => String.t(), required(:param) => String.t() | nil } | nil`
+  * `:error` - **required** - `%{ required(:code) => String.t(), required(:message) => String.t(), required(:param) => String.t() | nil } | nil | map()`
 
   * `:estimated_finish` - **optional** - `integer() | nil`
 
@@ -19,7 +19,7 @@ defmodule ExOpenAI.Components.FineTuningJob do
 
   * `:finished_at` - **required** - `integer() | nil`
 
-  * `:hyperparameters` - **required** - `%{ optional(:batch_size) => :auto | integer() | nil, optional(:learning_rate_multiplier) => :auto | number(), optional(:n_epochs) => :auto | integer() }`
+  * `:hyperparameters` - **optional** - `%{ optional(:batch_size) => :auto | integer() | nil, optional(:learning_rate_multiplier) => :auto | number(), optional(:n_epochs) => :auto | integer() } | nil`
     The hyperparameters used for the fine-tuning job. This value will only be returned when running `supervised` jobs.
 
   * `:id` - **required** - `String.t()`
@@ -29,7 +29,7 @@ defmodule ExOpenAI.Components.FineTuningJob do
 
   * `:metadata` - **optional** - `ExOpenAI.Components.Metadata.t()`
 
-  * `:method` - **optional** - `ExOpenAI.Components.FineTuneMethod.t()`
+  * `:method` - **optional** - `ExOpenAI.Components.FineTuneMethod.t() | nil`
 
   * `:model` - **required** - `String.t()`
     The base model that is being fine-tuned.
@@ -42,19 +42,19 @@ defmodule ExOpenAI.Components.FineTuningJob do
     The organization that owns the fine-tuning job.
 
   * `:result_files` - **required** - `list(String.t())`
-    The compiled results file ID(s) for the fine-tuning job. You can retrieve the results with the [Files API](https://platform.openai.com/docs/api-reference/files/retrieve-contents).
+    The compiled results file ID(s) for the fine-tuning job. You can retrieve the results with the [Files API](https://developers.openai.com/api/reference/resources/files/methods/content).
 
-  * `:seed` - **required** - `integer()`
+  * `:seed` - **required** - `integer() | nil`
     The seed used for the fine-tuning job.
 
-  * `:status` - **required** - `:validating_files | :queued | :running | :succeeded | :failed | :cancelled`
-    The current status of the fine-tuning job, which can be either `validating_files`, `queued`, `running`, `succeeded`, `failed`, or `cancelled`.
-    Allowed values: `"validating_files"`, `"queued"`, `"running"`, `"succeeded"`, `"failed"`, `"cancelled"`
+  * `:status` - **required** - `:validating_files | :queued | :running | :succeeded | :failed | :cancelled | :pausing | :paused`
+    The current status of the fine-tuning job, which can be `validating_files`, `queued`, `running`, `pausing`, `paused`, `succeeded`, `failed`, or `cancelled`.
+    Allowed values: `"validating_files"`, `"queued"`, `"running"`, `"succeeded"`, `"failed"`, `"cancelled"`, `"pausing"`, `"paused"`
 
   * `:trained_tokens` - **required** - `integer() | nil`
 
   * `:training_file` - **required** - `String.t()`
-    The file ID used for training. You can retrieve the training data with the [Files API](https://platform.openai.com/docs/api-reference/files/retrieve-contents).
+    The file ID used for training. You can retrieve the training data with the [Files API](https://developers.openai.com/api/reference/resources/files/methods/content).
 
   * `:validation_file` - **required** - `String.t() | nil`
   """
@@ -62,31 +62,36 @@ defmodule ExOpenAI.Components.FineTuningJob do
           __struct__: __MODULE__,
           created_at: integer(),
           error:
-            %{
-              required(:code) => String.t(),
-              required(:message) => String.t(),
-              required(:param) => String.t() | nil
-            }
-            | nil,
+            (%{
+               required(:code) => String.t(),
+               required(:message) => String.t(),
+               required(:param) => String.t() | nil
+             }
+             | nil)
+            | map(),
           estimated_finish: (integer() | nil) | nil,
           fine_tuned_model: String.t() | nil,
           finished_at: integer() | nil,
-          hyperparameters: %{
-            optional(:batch_size) => (:auto | integer()) | nil,
-            optional(:learning_rate_multiplier) => :auto | number(),
-            optional(:n_epochs) => :auto | integer()
-          },
+          hyperparameters:
+            %{
+              optional(:batch_size) => (:auto | integer()) | nil,
+              optional(:learning_rate_multiplier) => :auto | number(),
+              optional(:n_epochs) => :auto | integer()
+            }
+            | nil,
           id: String.t(),
           integrations: (list(ExOpenAI.Components.FineTuningIntegration.t()) | nil) | nil,
           metadata: ExOpenAI.Components.Metadata.t() | nil,
-          method: ExOpenAI.Components.FineTuneMethod.t() | nil,
+          method: (ExOpenAI.Components.FineTuneMethod.t() | nil) | nil,
           model: String.t(),
           object: :"fine_tuning.job",
           organization_id: String.t(),
           result_files: list(String.t()),
-          seed: integer(),
+          seed: integer() | nil,
           status:
-            ((((:validating_files | :queued) | :running) | :succeeded) | :failed) | :cancelled,
+            ((((((:validating_files | :queued) | :running) | :succeeded) | :failed) | :cancelled)
+             | :pausing)
+            | :paused,
           trained_tokens: integer() | nil,
           training_file: String.t(),
           validation_file: String.t() | nil
@@ -97,33 +102,38 @@ defmodule ExOpenAI.Components.FineTuningJob do
           | %{
               required(:created_at) => integer(),
               required(:error) =>
-                %{
-                  required(:code) => String.t(),
-                  required(:message) => String.t(),
-                  required(:param) => String.t() | nil
-                }
-                | nil,
+                (%{
+                   required(:code) => String.t(),
+                   required(:message) => String.t(),
+                   required(:param) => String.t() | nil
+                 }
+                 | nil)
+                | map(),
               optional(:estimated_finish) => integer() | nil,
               required(:fine_tuned_model) => String.t() | nil,
               required(:finished_at) => integer() | nil,
-              required(:hyperparameters) => %{
-                optional(:batch_size) => ((:auto | String.t()) | integer()) | nil,
-                optional(:learning_rate_multiplier) => (:auto | String.t()) | number(),
-                optional(:n_epochs) => (:auto | String.t()) | integer()
-              },
+              optional(:hyperparameters) =>
+                %{
+                  optional(:batch_size) => ((:auto | String.t()) | integer()) | nil,
+                  optional(:learning_rate_multiplier) => (:auto | String.t()) | number(),
+                  optional(:n_epochs) => (:auto | String.t()) | integer()
+                }
+                | nil,
               required(:id) => String.t(),
               optional(:integrations) =>
                 list(ExOpenAI.Components.FineTuningIntegration.input()) | nil,
               optional(:metadata) => ExOpenAI.Components.Metadata.input(),
-              optional(:method) => ExOpenAI.Components.FineTuneMethod.input(),
+              optional(:method) => ExOpenAI.Components.FineTuneMethod.input() | nil,
               required(:model) => String.t(),
               required(:object) => :"fine_tuning.job" | String.t(),
               required(:organization_id) => String.t(),
               required(:result_files) => list(String.t()),
-              required(:seed) => integer(),
+              required(:seed) => integer() | nil,
               required(:status) =>
-                (((((:validating_files | :queued) | :running) | :succeeded) | :failed)
-                 | :cancelled)
+                (((((((:validating_files | :queued) | :running) | :succeeded) | :failed)
+                   | :cancelled)
+                  | :pausing)
+                 | :paused)
                 | String.t(),
               required(:trained_tokens) => integer() | nil,
               required(:training_file) => String.t(),

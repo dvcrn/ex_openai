@@ -6,6 +6,8 @@ defmodule ExOpenAI.Components.PromptCacheOptions do
 
   ## Fields
 
+  * `:comparison_response_id` - **optional** - `String.t() | nil`
+
   * `:mode` - **required** - `ExOpenAI.Components.PromptCacheModeEnum.t()`
     Whether implicit prompt-cache breakpoints were enabled.
 
@@ -14,6 +16,7 @@ defmodule ExOpenAI.Components.PromptCacheOptions do
   """
   @type t() :: %{
           __struct__: __MODULE__,
+          comparison_response_id: (String.t() | nil) | nil,
           mode: ExOpenAI.Components.PromptCacheModeEnum.t(),
           ttl: ExOpenAI.Components.PromptCacheTTLEnum.t()
         }
@@ -21,8 +24,9 @@ defmodule ExOpenAI.Components.PromptCacheOptions do
   @type input() ::
           t()
           | %{
+              optional(:comparison_response_id) => String.t() | nil,
               required(:mode) => ExOpenAI.Components.PromptCacheModeEnum.input(),
               required(:ttl) => ExOpenAI.Components.PromptCacheTTLEnum.input()
             }
-  defstruct [:mode, :ttl]
+  defstruct [:comparison_response_id, :mode, :ttl]
 end

@@ -2,12 +2,12 @@ defmodule ExOpenAI.Components.RunObject do
   use ExOpenAI.Jason
 
   @moduledoc """
-  Represents an execution run on a [thread](https://platform.openai.com/docs/api-reference/threads).
+  Represents an execution run on a [thread](https://developers.openai.com/api/docs/assistants/migration).
 
   ## Fields
 
   * `:assistant_id` - **required** - `String.t()`
-    The ID of the [assistant](https://platform.openai.com/docs/api-reference/assistants) used for execution of this run.
+    The ID of the [assistant](https://developers.openai.com/api/docs/assistants/migration) used for execution of this run.
 
   * `:cancelled_at` - **required** - `integer() | nil`
     The Unix timestamp (in seconds) for when the run was cancelled.
@@ -36,7 +36,7 @@ defmodule ExOpenAI.Components.RunObject do
     Details on why the run is incomplete. Will be `null` if the run is not incomplete.
 
   * `:instructions` - **required** - `String.t()`
-    The instructions that the [assistant](https://platform.openai.com/docs/api-reference/assistants) used for this run.
+    The instructions that the [assistant](https://developers.openai.com/api/docs/assistants/migration) used for this run.
 
   * `:last_error` - **required** - `%{ required(:code) => :server_error | :rate_limit_exceeded | :invalid_prompt, required(:message) => String.t() } | nil`
     The last error associated with this run. Will be `null` if there are no errors.
@@ -52,7 +52,7 @@ defmodule ExOpenAI.Components.RunObject do
   * `:metadata` - **required** - `ExOpenAI.Components.Metadata.t()`
 
   * `:model` - **required** - `String.t()`
-    The model that the [assistant](https://platform.openai.com/docs/api-reference/assistants) used for this run.
+    The model that the [assistant](https://developers.openai.com/api/docs/assistants/migration) used for this run.
 
   * `:object` - **required** - `:"thread.run"`
     The object type, which is always `thread.run`.
@@ -77,19 +77,19 @@ defmodule ExOpenAI.Components.RunObject do
     The sampling temperature used for this run. If not set, defaults to 1.
 
   * `:thread_id` - **required** - `String.t()`
-    The ID of the [thread](https://platform.openai.com/docs/api-reference/threads) that was executed on as a part of this run.
+    The ID of the [thread](https://developers.openai.com/api/docs/assistants/migration) that was executed on as a part of this run.
 
-  * `:tool_choice` - **required** - `map()`
+  * `:tool_choice` - **required** - `ExOpenAI.Components.AssistantsApiToolChoiceOption.t() | nil`
 
   * `:tools` - **required** - `list( ExOpenAI.Components.AssistantToolsCode.t() | ExOpenAI.Components.AssistantToolsFileSearch.t() | ExOpenAI.Components.AssistantToolsFunction.t() )`
-    The list of tools that the [assistant](https://platform.openai.com/docs/api-reference/assistants) used for this run.
+    The list of tools that the [assistant](https://developers.openai.com/api/docs/assistants/migration) used for this run.
     Default: `[]`
     Constraints: maxItems: 20
 
   * `:top_p` - **optional** - `number() | nil`
     The nucleus sampling value used for this run. If not set, defaults to 1.
 
-  * `:truncation_strategy` - **required** - `%{optional(:last_messages) => integer() | nil, required(:type) => :auto | :last_messages}`
+  * `:truncation_strategy` - **required** - `ExOpenAI.Components.TruncationObject.t() | nil`
 
   * `:usage` - **required** - `ExOpenAI.Components.RunCompletionUsage.t()`
   """
@@ -135,7 +135,7 @@ defmodule ExOpenAI.Components.RunObject do
             | :expired,
           temperature: number() | nil,
           thread_id: String.t(),
-          tool_choice: map(),
+          tool_choice: ExOpenAI.Components.AssistantsApiToolChoiceOption.t() | nil,
           tools:
             list(
               (ExOpenAI.Components.AssistantToolsCode.t()
@@ -143,10 +143,7 @@ defmodule ExOpenAI.Components.RunObject do
               | ExOpenAI.Components.AssistantToolsFunction.t()
             ),
           top_p: number() | nil,
-          truncation_strategy: %{
-            optional(:last_messages) => integer() | nil,
-            required(:type) => :auto | :last_messages
-          },
+          truncation_strategy: ExOpenAI.Components.TruncationObject.t() | nil,
           usage: ExOpenAI.Components.RunCompletionUsage.t()
         }
   @typedoc "Accepted struct or atom-keyed input map."
@@ -197,7 +194,8 @@ defmodule ExOpenAI.Components.RunObject do
                 | String.t(),
               optional(:temperature) => number() | nil,
               required(:thread_id) => String.t(),
-              required(:tool_choice) => map(),
+              required(:tool_choice) =>
+                ExOpenAI.Components.AssistantsApiToolChoiceOption.input() | nil,
               required(:tools) =>
                 list(
                   (ExOpenAI.Components.AssistantToolsCode.input()
@@ -205,10 +203,8 @@ defmodule ExOpenAI.Components.RunObject do
                   | ExOpenAI.Components.AssistantToolsFunction.input()
                 ),
               optional(:top_p) => number() | nil,
-              required(:truncation_strategy) => %{
-                optional(:last_messages) => integer() | nil,
-                required(:type) => (:auto | :last_messages) | String.t()
-              },
+              required(:truncation_strategy) =>
+                ExOpenAI.Components.TruncationObject.input() | nil,
               required(:usage) => ExOpenAI.Components.RunCompletionUsage.input()
             }
   defstruct [

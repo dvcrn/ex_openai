@@ -4,6 +4,8 @@ defmodule ExOpenAI.Assistants do
   """
   (
     @doc """
+    List assistants
+
     Returns a list of assistants.
 
     ## Options
@@ -65,13 +67,15 @@ defmodule ExOpenAI.Assistants do
 
   (
     @doc """
+    Create assistant
+
     Create an assistant with a model and instructions.
 
     ## Parameters
 
     * `model` - **required** - `String.t() | ExOpenAI.Components.AssistantSupportedModels.input()`
-      ID of the model to use. You can use the [List models](https://platform.openai.com/docs/api-reference/models/list) API to see all of your available models, or see our [Model overview](https://platform.openai.com/docs/models) for descriptions of them.
-      Example: `"gpt-4o"`
+      ID of the model to use. You can use the [List models](https://developers.openai.com/api/reference/resources/models/methods/list) API to see all of your available models, or see our [Model overview](https://developers.openai.com/api/docs/models) for descriptions of them.
+      Example: `"gpt-4.1"`
 
     ## Options
 
@@ -204,6 +208,8 @@ defmodule ExOpenAI.Assistants do
 
   (
     @doc """
+    Delete assistant
+
     Delete an assistant.
 
     ## Parameters
@@ -250,6 +256,8 @@ defmodule ExOpenAI.Assistants do
 
   (
     @doc """
+    Retrieve assistant
+
     Retrieves an assistant.
 
     ## Parameters
@@ -296,6 +304,8 @@ defmodule ExOpenAI.Assistants do
 
   (
     @doc """
+    Modify assistant
+
     Modifies an assistant.
 
     ## Parameters
@@ -312,7 +322,7 @@ defmodule ExOpenAI.Assistants do
     * `metadata` - **optional** - `ExOpenAI.Components.Metadata.input()`
 
     * `model` - **optional** - `String.t() | ExOpenAI.Components.AssistantSupportedModels.input()`
-      ID of the model to use. You can use the [List models](https://platform.openai.com/docs/api-reference/models/list) API to see all of your available models, or see our [Model overview](https://platform.openai.com/docs/models) for descriptions of them.
+      ID of the model to use. You can use the [List models](https://developers.openai.com/api/reference/resources/models/methods/list) API to see all of your available models, or see our [Model overview](https://developers.openai.com/api/docs/models) for descriptions of them.
 
     * `name` - **optional** - `String.t() | nil`
 

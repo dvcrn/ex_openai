@@ -7,7 +7,7 @@ defmodule ExOpenAI.Components.CreateCompletionResponse do
 
   ## Fields
 
-  * `:choices` - **required** - `list(%{ required(:finish_reason) => :stop | :length | :content_filter, required(:index) => integer(), required(:logprobs) => %{ optional(:text_offset) => list(integer()), optional(:token_logprobs) => list(number()), optional(:tokens) => list(String.t()), optional(:top_logprobs) => list(map()) } | nil, required(:text) => String.t() })`
+  * `:choices` - **required** - `list(%{ required(:finish_reason) => :stop | :length | :content_filter | nil, required(:index) => integer(), required(:logprobs) => %{ optional(:text_offset) => list(integer()), optional(:token_logprobs) => list(number()), optional(:tokens) => list(String.t()), optional(:top_logprobs) => list(map()) } | nil, required(:text) => String.t() })`
     The list of completion choices the model generated for the input prompt.
 
   * `:created` - **required** - `integer()`
@@ -35,7 +35,7 @@ defmodule ExOpenAI.Components.CreateCompletionResponse do
           __struct__: __MODULE__,
           choices:
             list(%{
-              required(:finish_reason) => (:stop | :length) | :content_filter,
+              required(:finish_reason) => ((:stop | :length) | :content_filter) | nil,
               required(:index) => integer(),
               required(:logprobs) =>
                 %{
@@ -60,7 +60,8 @@ defmodule ExOpenAI.Components.CreateCompletionResponse do
           | %{
               required(:choices) =>
                 list(%{
-                  required(:finish_reason) => ((:stop | :length) | :content_filter) | String.t(),
+                  required(:finish_reason) =>
+                    (((:stop | :length) | :content_filter) | String.t()) | nil,
                   required(:index) => integer(),
                   required(:logprobs) =>
                     %{

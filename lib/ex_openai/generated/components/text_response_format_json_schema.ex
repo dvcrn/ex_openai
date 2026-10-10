@@ -3,7 +3,7 @@ defmodule ExOpenAI.Components.TextResponseFormatJsonSchema do
 
   @moduledoc """
   JSON Schema response format. Used to generate structured JSON responses.
-  Learn more about [Structured Outputs](https://platform.openai.com/docs/guides/structured-outputs).
+  Learn more about [Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs).
 
 
   ## Fields

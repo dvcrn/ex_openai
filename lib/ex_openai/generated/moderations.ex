@@ -4,8 +4,10 @@ defmodule ExOpenAI.Moderations do
   """
   (
     @doc """
+    Create moderation
+
     Classifies if text and/or image inputs are potentially harmful. Learn
-    more in the [moderation guide](https://platform.openai.com/docs/guides/moderation).
+    more in the [moderation guide](https://developers.openai.com/api/docs/guides/moderation).
 
 
     ## Parameters
@@ -18,8 +20,8 @@ defmodule ExOpenAI.Moderations do
 
     * `model` - **optional** - `String.t() | :"omni-moderation-latest" | :"omni-moderation-2024-09-26" | :"text-moderation-latest" | :"text-moderation-stable" | String.t()`
       The content moderation model you would like to use. Learn more in
-    [the moderation guide](https://platform.openai.com/docs/guides/moderation), and learn about
-    available models [here](https://platform.openai.com/docs/models#moderation).
+    [the moderation guide](https://developers.openai.com/api/docs/guides/moderation), and learn about
+    available models [here](https://developers.openai.com/api/docs/guides/moderation).
       Default: `"omni-moderation-latest"`
       Example: `"omni-moderation-2024-09-26"`
     """

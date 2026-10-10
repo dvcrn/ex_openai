@@ -2,7 +2,7 @@ defmodule ExOpenAI.Components.ErrorEvent do
   use ExOpenAI.Jason
 
   @moduledoc """
-  Occurs when an [error](https://platform.openai.com/docs/guides/error-codes#api-errors) occurs. This can happen due to an internal server error or a timeout.
+  Occurs when an [error](https://developers.openai.com/api/docs/guides/error-codes#api-errors) occurs. This can happen due to an internal server error or a timeout.
 
   ## Fields
 

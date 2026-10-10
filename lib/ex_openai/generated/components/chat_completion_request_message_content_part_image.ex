@@ -2,12 +2,12 @@ defmodule ExOpenAI.Components.ChatCompletionRequestMessageContentPartImage do
   use ExOpenAI.Jason
 
   @moduledoc """
-  Learn about [image inputs](https://platform.openai.com/docs/guides/vision).
+  Learn about [image inputs](https://developers.openai.com/api/docs/guides/images-vision).
 
 
   ## Fields
 
-  * `:image_url` - **required** - `%{optional(:detail) => :auto | :low | :high, required(:url) => String.t()}`
+  * `:image_url` - **required** - `%{optional(:detail) => :auto | :low | :high | :original, required(:url) => String.t()}`
 
   * `:prompt_cache_breakpoint` - **optional** - `ExOpenAI.Components.PromptCacheBreakpointParam.t()`
 
@@ -17,7 +17,10 @@ defmodule ExOpenAI.Components.ChatCompletionRequestMessageContentPartImage do
   """
   @type t() :: %{
           __struct__: __MODULE__,
-          image_url: %{optional(:detail) => (:auto | :low) | :high, required(:url) => String.t()},
+          image_url: %{
+            optional(:detail) => ((:auto | :low) | :high) | :original,
+            required(:url) => String.t()
+          },
           prompt_cache_breakpoint: ExOpenAI.Components.PromptCacheBreakpointParam.t() | nil,
           type: :image_url
         }
@@ -26,7 +29,7 @@ defmodule ExOpenAI.Components.ChatCompletionRequestMessageContentPartImage do
           t()
           | %{
               required(:image_url) => %{
-                optional(:detail) => ((:auto | :low) | :high) | String.t(),
+                optional(:detail) => (((:auto | :low) | :high) | :original) | String.t(),
                 required(:url) => String.t()
               },
               optional(:prompt_cache_breakpoint) =>

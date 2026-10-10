@@ -10,14 +10,14 @@ defmodule ExOpenAI.Components.CompletionUsage do
     Number of tokens in the generated completion.
     Default: `0`
 
-  * `:completion_tokens_details` - **optional** - `%{ optional(:accepted_prediction_tokens) => integer(), optional(:audio_tokens) => integer(), optional(:reasoning_tokens) => integer(), optional(:rejected_prediction_tokens) => integer() }`
+  * `:completion_tokens_details` - **optional** - `%{ optional(:accepted_prediction_tokens) => integer(), optional(:audio_tokens) => integer(), optional(:reasoning_tokens) => integer(), optional(:rejected_prediction_tokens) => integer(), optional(:text_tokens) => integer() }`
     Breakdown of tokens used in a completion.
 
   * `:prompt_tokens` - **required** - `integer()`
     Number of tokens in the prompt.
     Default: `0`
 
-  * `:prompt_tokens_details` - **optional** - `%{ optional(:audio_tokens) => integer(), optional(:cache_write_tokens) => integer(), optional(:cached_tokens) => integer() }`
+  * `:prompt_tokens_details` - **optional** - `%{ optional(:audio_tokens) => integer(), optional(:cache_write_tokens) => integer(), optional(:cached_tokens) => integer(), optional(:image_tokens) => integer(), optional(:text_tokens) => integer() }`
     Breakdown of tokens used in the prompt.
 
   * `:total_tokens` - **required** - `integer()`
@@ -32,7 +32,8 @@ defmodule ExOpenAI.Components.CompletionUsage do
               optional(:accepted_prediction_tokens) => integer(),
               optional(:audio_tokens) => integer(),
               optional(:reasoning_tokens) => integer(),
-              optional(:rejected_prediction_tokens) => integer()
+              optional(:rejected_prediction_tokens) => integer(),
+              optional(:text_tokens) => integer()
             }
             | nil,
           prompt_tokens: integer(),
@@ -40,7 +41,9 @@ defmodule ExOpenAI.Components.CompletionUsage do
             %{
               optional(:audio_tokens) => integer(),
               optional(:cache_write_tokens) => integer(),
-              optional(:cached_tokens) => integer()
+              optional(:cached_tokens) => integer(),
+              optional(:image_tokens) => integer(),
+              optional(:text_tokens) => integer()
             }
             | nil,
           total_tokens: integer()
@@ -54,13 +57,16 @@ defmodule ExOpenAI.Components.CompletionUsage do
                 optional(:accepted_prediction_tokens) => integer(),
                 optional(:audio_tokens) => integer(),
                 optional(:reasoning_tokens) => integer(),
-                optional(:rejected_prediction_tokens) => integer()
+                optional(:rejected_prediction_tokens) => integer(),
+                optional(:text_tokens) => integer()
               },
               required(:prompt_tokens) => integer(),
               optional(:prompt_tokens_details) => %{
                 optional(:audio_tokens) => integer(),
                 optional(:cache_write_tokens) => integer(),
-                optional(:cached_tokens) => integer()
+                optional(:cached_tokens) => integer(),
+                optional(:image_tokens) => integer(),
+                optional(:text_tokens) => integer()
               },
               required(:total_tokens) => integer()
             }

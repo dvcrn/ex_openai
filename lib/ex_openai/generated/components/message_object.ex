@@ -2,7 +2,7 @@ defmodule ExOpenAI.Components.MessageObject do
   use ExOpenAI.Jason
 
   @moduledoc """
-  Represents a message within a [thread](https://platform.openai.com/docs/api-reference/threads).
+  Represents a message within a [thread](https://developers.openai.com/api/docs/assistants/migration).
 
   ## Fields
 
@@ -43,7 +43,7 @@ defmodule ExOpenAI.Components.MessageObject do
     Allowed values: `"in_progress"`, `"incomplete"`, `"completed"`
 
   * `:thread_id` - **required** - `String.t()`
-    The [thread](https://platform.openai.com/docs/api-reference/threads) ID that this message belongs to.
+    The [thread](https://developers.openai.com/api/docs/assistants/migration) ID that this message belongs to.
   """
   @type t() :: %{
           __struct__: __MODULE__,

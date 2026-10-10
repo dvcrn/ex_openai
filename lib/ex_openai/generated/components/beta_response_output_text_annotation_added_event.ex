@@ -10,7 +10,7 @@ defmodule ExOpenAI.Components.BetaResponseOutputTextAnnotationAddedEvent do
   * `:agent` - **optional** - `ExOpenAI.Components.BetaAgentTag.t() | nil`
     The agent that owns this multi-agent streaming event.
 
-  * `:annotation` - **required** - `map()`
+  * `:annotation` - **required** - `ExOpenAI.Components.BetaAnnotation.t() | nil`
     The annotation object being added. (See annotation schema for details.)
 
   * `:annotation_index` - **required** - `integer()`
@@ -35,7 +35,7 @@ defmodule ExOpenAI.Components.BetaResponseOutputTextAnnotationAddedEvent do
   @type t() :: %{
           __struct__: __MODULE__,
           agent: (ExOpenAI.Components.BetaAgentTag.t() | nil) | nil,
-          annotation: map(),
+          annotation: ExOpenAI.Components.BetaAnnotation.t() | nil,
           annotation_index: integer(),
           content_index: integer(),
           item_id: String.t(),
@@ -48,7 +48,7 @@ defmodule ExOpenAI.Components.BetaResponseOutputTextAnnotationAddedEvent do
           t()
           | %{
               optional(:agent) => ExOpenAI.Components.BetaAgentTag.input() | nil,
-              required(:annotation) => map(),
+              required(:annotation) => ExOpenAI.Components.BetaAnnotation.input() | nil,
               required(:annotation_index) => integer(),
               required(:content_index) => integer(),
               required(:item_id) => String.t(),

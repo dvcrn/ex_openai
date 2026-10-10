@@ -8,7 +8,6 @@ defmodule ExOpenAI.Components.NamespaceToolParam do
 
   * `:description` - **required** - `String.t()`
     A description of the namespace shown to the model.
-    Constraints: minLength: 1
 
   * `:name` - **required** - `String.t()`
     The namespace name used in tool calls (for example, `crm`).

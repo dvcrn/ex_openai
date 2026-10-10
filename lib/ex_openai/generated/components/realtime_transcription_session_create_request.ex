@@ -17,7 +17,7 @@ defmodule ExOpenAI.Components.RealtimeTranscriptionSessionCreateRequest do
     Allowed values: `"pcm16"`, `"g711_ulaw"`, `"g711_alaw"`
     Default: `"pcm16"`
 
-  * `:input_audio_noise_reduction` - **optional** - `%{optional(:type) => ExOpenAI.Components.NoiseReductionType.t()}`
+  * `:input_audio_noise_reduction` - **optional** - `any()`
     Configuration for input audio noise reduction. This can be set to `null` to turn off.
   Noise reduction filters audio added to the input audio buffer before it is sent to VAD and the model.
   Filtering the audio can improve VAD and turn detection accuracy (reducing false positives) and model performance by improving perception of the input audio.
@@ -33,8 +33,7 @@ defmodule ExOpenAI.Components.RealtimeTranscriptionSessionCreateRequest do
           __struct__: __MODULE__,
           include: list(:"item.input_audio_transcription.logprobs") | nil,
           input_audio_format: ((:pcm16 | :g711_ulaw) | :g711_alaw) | nil,
-          input_audio_noise_reduction:
-            %{optional(:type) => ExOpenAI.Components.NoiseReductionType.t()} | nil,
+          input_audio_noise_reduction: any() | nil,
           input_audio_transcription: ExOpenAI.Components.AudioTranscription.t() | nil,
           turn_detection:
             %{

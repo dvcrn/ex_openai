@@ -3,7 +3,7 @@ defmodule ExOpenAI.Components.WebhookRealtimeCallIncoming do
 
   @moduledoc """
   Sent when an incoming API SIP session is available for Realtime acceptance.
-  The same pending session can also emit `live.call.incoming`; the first
+  The same pending session can also emit `live.transport.incoming`; the first
   successful Realtime or Live accept endpoint selects the runtime surface.
 
 
@@ -13,7 +13,7 @@ defmodule ExOpenAI.Components.WebhookRealtimeCallIncoming do
     The Unix timestamp (in seconds) of when the model response was completed.
     Format: `unixtime`
 
-  * `:data` - **required** - `%{ required(:call_id) => String.t(), required(:sip_headers) => list(%{required(:name) => String.t(), required(:value) => String.t()}) }`
+  * `:data` - **required** - `%{ required(:call_id) => String.t(), required(:sip_headers) => list(%{required(:name) => String.t(), required(:value) => String.t()}), optional(:sip_media_security) => :rtp | :srtp | String.t() }`
     Event data payload.
 
   * `:id` - **required** - `String.t()`
@@ -33,7 +33,8 @@ defmodule ExOpenAI.Components.WebhookRealtimeCallIncoming do
           data: %{
             required(:call_id) => String.t(),
             required(:sip_headers) =>
-              list(%{required(:name) => String.t(), required(:value) => String.t()})
+              list(%{required(:name) => String.t(), required(:value) => String.t()}),
+            optional(:sip_media_security) => (:rtp | :srtp) | String.t()
           },
           id: String.t(),
           object: :event | nil,
@@ -47,7 +48,8 @@ defmodule ExOpenAI.Components.WebhookRealtimeCallIncoming do
               required(:data) => %{
                 required(:call_id) => String.t(),
                 required(:sip_headers) =>
-                  list(%{required(:name) => String.t(), required(:value) => String.t()})
+                  list(%{required(:name) => String.t(), required(:value) => String.t()}),
+                optional(:sip_media_security) => ((:rtp | :srtp) | String.t()) | String.t()
               },
               required(:id) => String.t(),
               optional(:object) => :event | String.t(),

@@ -4,26 +4,26 @@ defmodule ExOpenAI.Codegen.SchemaOverlayTest do
   alias ExOpenAI.Codegen.{DocsParser, SchemaOverlay, SchemaResolver, SourceFileGenerator}
   alias ExOpenAI.Codegen.DocsParser.Schema
 
+  # Upstream already defines this response, so the overlap checks run against
+  # the real document.
+  @addition %{
+    "target" => ["paths", "/audio/transcriptions", "post", "responses", "200", "content"],
+    "add" => %{"text/plain" => %{"schema" => %{"type" => "string"}}}
+  }
+
   setup_all do
     yaml = File.read!("lib/ex_openai/docs/docs.yaml")
-    overlay = YamlElixir.read_from_file!("lib/ex_openai/docs/overlay.yaml")
 
     %{
       raw: YamlElixir.read_from_string!(yaml),
-      overlay: overlay,
       original: DocsParser.get_documentation(yaml),
       corrected: SourceFileGenerator.load_documentation()
     }
   end
 
-  test "audio additions preserve JSON responses and supply text return types", context do
+  test "audio text formats come from upstream responses", context do
     for path <- ["/audio/transcriptions", "/audio/translations"] do
-      original = context.original.paths[path].operations["post"]
       corrected = context.corrected.paths[path].operations["post"]
-      refute Map.has_key?(original.responses["200"].content, "text/plain")
-
-      assert corrected.responses["200"].content["application/json"] ==
-               original.responses["200"].content["application/json"]
 
       assert %Schema{type: "string"} =
                SchemaResolver.response_schema(corrected, :success, "text/plain")
@@ -46,7 +46,7 @@ defmodule ExOpenAI.Codegen.SchemaOverlayTest do
     end
   end
 
-  test "Assistants event envelopes are inferred from the corrected response schema", context do
+  test "Assistants event envelopes are inferred from the upstream response schema", context do
     for path <- [
           "/threads/runs",
           "/threads/{thread_id}/runs",
@@ -92,25 +92,36 @@ defmodule ExOpenAI.Codegen.SchemaOverlayTest do
     end
   end
 
-  test "upstream additions force review even when the value agrees", context do
-    [addition | _] = context.overlay
-    updated = SchemaOverlay.apply!(context.raw, [addition])
+  test "the bundled overlay applies cleanly", context do
+    assert SchemaOverlay.apply!(
+             context.raw,
+             YamlElixir.read_from_file!("lib/ex_openai/docs/overlay.yaml")
+           ) ==
+             context.raw
+  end
 
+  test "additions absent upstream are merged", context do
+    target = @addition["target"]
+    stripped = update_in(context.raw, target, &Map.delete(&1, "text/plain"))
+
+    assert get_in(SchemaOverlay.apply!(stripped, [@addition]), target) ==
+             get_in(context.raw, target)
+  end
+
+  test "upstream additions force review even when the value agrees", context do
     assert_raise ArgumentError, ~r/upstream already defines/, fn ->
-      SchemaOverlay.apply!(updated, [addition])
+      SchemaOverlay.apply!(context.raw, [@addition])
     end
   end
 
   test "upstream conflicts cannot be overwritten", context do
-    [addition | _] = context.overlay
-
     updated =
-      put_in(context.raw, addition["target"] ++ ["text/plain"], %{
+      put_in(context.raw, @addition["target"] ++ ["text/plain"], %{
         "schema" => %{"type" => "object"}
       })
 
     assert_raise ArgumentError, ~r/upstream already defines/, fn ->
-      SchemaOverlay.apply!(updated, [addition])
+      SchemaOverlay.apply!(updated, [@addition])
     end
   end
 
@@ -118,7 +129,7 @@ defmodule ExOpenAI.Codegen.SchemaOverlayTest do
     updated = update_in(context.raw, ["paths"], &Map.delete(&1, "/audio/transcriptions"))
 
     assert_raise ArgumentError, ~r/target no longer exists/, fn ->
-      SchemaOverlay.apply!(updated, context.overlay)
+      SchemaOverlay.apply!(updated, [@addition])
     end
   end
 end

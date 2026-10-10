@@ -4,6 +4,8 @@ defmodule ExOpenAI.Videos do
   """
   (
     @doc """
+    List videos
+
     List recently generated videos for the current project.
 
     ## Options
@@ -59,6 +61,8 @@ defmodule ExOpenAI.Videos do
 
   (
     @doc """
+    Create a video
+
     Create a new video generation job from a prompt and optional reference assets.
 
     ## Options
@@ -130,6 +134,8 @@ defmodule ExOpenAI.Videos do
 
   (
     @doc """
+    Create a character
+
     Create a character from an uploaded video.
 
     ## Options
@@ -182,6 +188,8 @@ defmodule ExOpenAI.Videos do
 
   (
     @doc """
+    Retrieve a character
+
     Fetch a character.
 
     ## Parameters
@@ -228,6 +236,8 @@ defmodule ExOpenAI.Videos do
 
   (
     @doc """
+    Create a video edit
+
     Create a new video generation job by editing a source video or existing generated video.
 
     ## Options
@@ -281,6 +291,8 @@ defmodule ExOpenAI.Videos do
 
   (
     @doc """
+    Create a video extension
+
     Create an extension of a completed video.
 
     ## Options
@@ -338,6 +350,8 @@ defmodule ExOpenAI.Videos do
 
   (
     @doc """
+    Delete a video
+
     Permanently delete a completed or failed video and its stored assets.
 
     ## Parameters
@@ -384,6 +398,8 @@ defmodule ExOpenAI.Videos do
 
   (
     @doc """
+    Retrieve a video
+
     Fetch the latest metadata for a generated video.
 
     ## Parameters
@@ -430,6 +446,8 @@ defmodule ExOpenAI.Videos do
 
   (
     @doc """
+    Download video content
+
     Download the generated video bytes or a derived preview asset.
 
     Streams the rendered video content for the specified video job.
@@ -491,6 +509,8 @@ defmodule ExOpenAI.Videos do
 
   (
     @doc """
+    Create a video remix
+
     Create a remix of a completed video using a refreshed prompt.
 
     ## Parameters

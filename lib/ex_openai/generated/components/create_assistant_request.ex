@@ -13,7 +13,7 @@ defmodule ExOpenAI.Components.CreateAssistantRequest do
   * `:metadata` - **optional** - `ExOpenAI.Components.Metadata.t()`
 
   * `:model` - **required** - `String.t() | ExOpenAI.Components.AssistantSupportedModels.t()`
-    ID of the model to use. You can use the [List models](https://platform.openai.com/docs/api-reference/models/list) API to see all of your available models, or see our [Model overview](https://platform.openai.com/docs/models) for descriptions of them.
+    ID of the model to use. You can use the [List models](https://developers.openai.com/api/reference/resources/models/methods/list) API to see all of your available models, or see our [Model overview](https://developers.openai.com/api/docs/models) for descriptions of them.
 
   * `:name` - **optional** - `String.t() | nil`
 

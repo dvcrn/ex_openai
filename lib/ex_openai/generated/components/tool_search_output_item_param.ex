@@ -15,7 +15,7 @@ defmodule ExOpenAI.Components.ToolSearchOutputItemParam do
 
   * `:status` - **optional** - `ExOpenAI.Components.FunctionCallItemStatus.t() | nil`
 
-  * `:tools` - **required** - `list(ExOpenAI.Components.Tool.t())`
+  * `:tools` - **required** - `list(ExOpenAI.Components.ToolSearchOutputTool.t())`
     The loaded tool definitions returned by the tool search output.
 
   * `:type` - **required** - `:tool_search_output`
@@ -29,7 +29,7 @@ defmodule ExOpenAI.Components.ToolSearchOutputItemParam do
           execution: ExOpenAI.Components.ToolSearchExecutionType.t() | nil,
           id: (String.t() | nil) | nil,
           status: (ExOpenAI.Components.FunctionCallItemStatus.t() | nil) | nil,
-          tools: list(ExOpenAI.Components.Tool.t()),
+          tools: list(ExOpenAI.Components.ToolSearchOutputTool.t()),
           type: :tool_search_output
         }
   @typedoc "Accepted struct or atom-keyed input map."
@@ -40,7 +40,7 @@ defmodule ExOpenAI.Components.ToolSearchOutputItemParam do
               optional(:execution) => ExOpenAI.Components.ToolSearchExecutionType.input(),
               optional(:id) => String.t() | nil,
               optional(:status) => ExOpenAI.Components.FunctionCallItemStatus.input() | nil,
-              required(:tools) => list(ExOpenAI.Components.Tool.input()),
+              required(:tools) => list(ExOpenAI.Components.ToolSearchOutputTool.input()),
               required(:type) => :tool_search_output | String.t()
             }
   defstruct [:call_id, :execution, :id, :status, :tools, :type]

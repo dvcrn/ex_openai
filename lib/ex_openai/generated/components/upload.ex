@@ -18,7 +18,8 @@ defmodule ExOpenAI.Components.Upload do
     The Unix timestamp (in seconds) for when the Upload will expire.
     Format: `unixtime`
 
-  * `:file` - **optional** - `%{ required(:bytes) => integer(), required(:created_at) => integer(), optional(:expires_at) => integer(), required(:filename) => String.t(), required(:id) => String.t(), required(:object) => :file, required(:purpose) => :assistants | :assistants_output | :batch | :batch_output | :"fine-tune" | :"fine-tune-results" | :vision | :user_data, required(:status) => :uploaded | :processed | :error, optional(:status_details) => String.t() }`
+  * `:file` - **optional** - `ExOpenAI.Components.OpenAIFile.t() | nil`
+    The ready File object after the Upload is completed.
 
   * `:filename` - **required** - `String.t()`
     The name of the file to be uploaded.
@@ -31,7 +32,7 @@ defmodule ExOpenAI.Components.Upload do
     Allowed values: `"upload"`
 
   * `:purpose` - **required** - `String.t()`
-    The intended purpose of the file. [Please refer here](https://platform.openai.com/docs/api-reference/files/object#files/object-purpose) for acceptable values.
+    The intended purpose of the file. [Please refer here](https://developers.openai.com/api/reference/resources/files#%28resource%29%20files%20%3E%20%28model%29%20file_object%20%3E%20%28schema%29%20%3E%20%28property%29%20purpose) for acceptable values.
 
   * `:status` - **required** - `:pending | :completed | :cancelled | :expired`
     The status of the Upload.
@@ -42,23 +43,7 @@ defmodule ExOpenAI.Components.Upload do
           bytes: integer(),
           created_at: integer(),
           expires_at: integer(),
-          file:
-            %{
-              required(:bytes) => integer(),
-              required(:created_at) => integer(),
-              optional(:expires_at) => integer(),
-              required(:filename) => String.t(),
-              required(:id) => String.t(),
-              required(:object) => :file,
-              required(:purpose) =>
-                ((((((:assistants | :assistants_output) | :batch) | :batch_output) | :"fine-tune")
-                  | :"fine-tune-results")
-                 | :vision)
-                | :user_data,
-              required(:status) => (:uploaded | :processed) | :error,
-              optional(:status_details) => String.t()
-            }
-            | nil,
+          file: (ExOpenAI.Components.OpenAIFile.t() | nil) | nil,
           filename: String.t(),
           id: String.t(),
           object: :upload | nil,
@@ -72,23 +57,7 @@ defmodule ExOpenAI.Components.Upload do
               required(:bytes) => integer(),
               required(:created_at) => integer(),
               required(:expires_at) => integer(),
-              optional(:file) => %{
-                required(:bytes) => integer(),
-                required(:created_at) => integer(),
-                optional(:expires_at) => integer(),
-                required(:filename) => String.t(),
-                required(:id) => String.t(),
-                required(:object) => :file | String.t(),
-                required(:purpose) =>
-                  (((((((:assistants | :assistants_output) | :batch) | :batch_output)
-                      | :"fine-tune")
-                     | :"fine-tune-results")
-                    | :vision)
-                   | :user_data)
-                  | String.t(),
-                required(:status) => ((:uploaded | :processed) | :error) | String.t(),
-                optional(:status_details) => String.t()
-              },
+              optional(:file) => ExOpenAI.Components.OpenAIFile.input() | nil,
               required(:filename) => String.t(),
               required(:id) => String.t(),
               optional(:object) => :upload | String.t(),

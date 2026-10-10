@@ -2,7 +2,7 @@ defmodule ExOpenAI.Components.TranscriptTextSegmentEvent do
   use ExOpenAI.Jason
 
   @moduledoc """
-  Emitted when a diarized transcription returns a completed segment with speaker information. Only emitted when you [create a transcription](https://platform.openai.com/docs/api-reference/audio/create-transcription) with `stream` set to `true` and `response_format` set to `diarized_json`.
+  Emitted when a diarized transcription returns a completed segment with speaker information. Only emitted when you [create a transcription](https://developers.openai.com/api/reference/resources/audio/subresources/transcriptions/methods/create) with `stream` set to `true` and `response_format` set to `diarized_json`.
 
 
   ## Fields

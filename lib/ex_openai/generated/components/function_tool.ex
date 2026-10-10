@@ -2,11 +2,13 @@ defmodule ExOpenAI.Components.FunctionTool do
   use ExOpenAI.Jason
 
   @moduledoc """
-  Defines a function in your own code the model can choose to call. Learn more about [function calling](https://platform.openai.com/docs/guides/function-calling).
+  Defines a function in your own code the model can choose to call. Learn more about [function calling](https://developers.openai.com/api/docs/guides/function-calling).
 
   ## Fields
 
   * `:allowed_callers` - **optional** - `list(ExOpenAI.Components.CallableToolAllowedCaller.t()) | nil`
+
+  * `:async` - **optional** - `boolean()`
 
   * `:defer_loading` - **optional** - `boolean()`
     Whether this function is deferred and loaded via tool search.
@@ -30,6 +32,7 @@ defmodule ExOpenAI.Components.FunctionTool do
   @type t() :: %{
           __struct__: __MODULE__,
           allowed_callers: (list(ExOpenAI.Components.CallableToolAllowedCaller.t()) | nil) | nil,
+          async: boolean() | nil,
           defer_loading: boolean() | nil,
           description: (String.t() | nil) | nil,
           name: String.t(),
@@ -44,6 +47,7 @@ defmodule ExOpenAI.Components.FunctionTool do
           | %{
               optional(:allowed_callers) =>
                 list(ExOpenAI.Components.CallableToolAllowedCaller.input()) | nil,
+              optional(:async) => boolean(),
               optional(:defer_loading) => boolean(),
               optional(:description) => String.t() | nil,
               required(:name) => String.t(),
@@ -54,6 +58,7 @@ defmodule ExOpenAI.Components.FunctionTool do
             }
   defstruct [
     :allowed_callers,
+    :async,
     :defer_loading,
     :description,
     :name,

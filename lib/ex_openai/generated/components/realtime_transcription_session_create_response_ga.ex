@@ -7,7 +7,7 @@ defmodule ExOpenAI.Components.RealtimeTranscriptionSessionCreateResponseGA do
 
   ## Fields
 
-  * `:audio` - **optional** - `%{ optional(:input) => %{ optional(:format) => ExOpenAI.Components.RealtimeAudioFormats.t(), optional(:noise_reduction) => %{optional(:type) => ExOpenAI.Components.NoiseReductionType.t()}, optional(:transcription) => ExOpenAI.Components.AudioTranscriptionResponse.t(), optional(:turn_detection) => %{ optional(:prefix_padding_ms) => integer(), optional(:silence_duration_ms) => integer(), optional(:threshold) => number(), optional(:type) => String.t() } | nil } }`
+  * `:audio` - **optional** - `%{ optional(:input) => %{ optional(:format) => ExOpenAI.Components.RealtimeAudioFormats.t(), optional(:noise_reduction) => %{optional(:type) => ExOpenAI.Components.NoiseReductionType.t()} | nil, optional(:transcription) => ExOpenAI.Components.AudioTranscriptionResponse.t() | nil, optional(:turn_detection) => %{ optional(:prefix_padding_ms) => integer(), optional(:silence_duration_ms) => integer(), optional(:threshold) => number(), optional(:type) => String.t() } | nil } }`
     Configuration for input audio for the session.
 
   * `:expires_at` - **optional** - `integer()`
@@ -17,7 +17,7 @@ defmodule ExOpenAI.Components.RealtimeTranscriptionSessionCreateResponseGA do
   * `:id` - **required** - `String.t()`
     Unique identifier for the session that looks like `sess_1234567890abcdef`.
 
-  * `:include` - **optional** - `list(:"item.input_audio_transcription.logprobs")`
+  * `:include` - **optional** - `list(:"item.input_audio_transcription.logprobs") | nil`
     Additional fields to include in server outputs.
   - `item.input_audio_transcription.logprobs`: Include logprobs for input audio transcription.
 
@@ -34,10 +34,10 @@ defmodule ExOpenAI.Components.RealtimeTranscriptionSessionCreateResponseGA do
             %{
               optional(:input) => %{
                 optional(:format) => ExOpenAI.Components.RealtimeAudioFormats.t(),
-                optional(:noise_reduction) => %{
-                  optional(:type) => ExOpenAI.Components.NoiseReductionType.t()
-                },
-                optional(:transcription) => ExOpenAI.Components.AudioTranscriptionResponse.t(),
+                optional(:noise_reduction) =>
+                  %{optional(:type) => ExOpenAI.Components.NoiseReductionType.t()} | nil,
+                optional(:transcription) =>
+                  ExOpenAI.Components.AudioTranscriptionResponse.t() | nil,
                 optional(:turn_detection) =>
                   %{
                     optional(:prefix_padding_ms) => integer(),
@@ -62,11 +62,10 @@ defmodule ExOpenAI.Components.RealtimeTranscriptionSessionCreateResponseGA do
               optional(:audio) => %{
                 optional(:input) => %{
                   optional(:format) => ExOpenAI.Components.RealtimeAudioFormats.input(),
-                  optional(:noise_reduction) => %{
-                    optional(:type) => ExOpenAI.Components.NoiseReductionType.input()
-                  },
+                  optional(:noise_reduction) =>
+                    %{optional(:type) => ExOpenAI.Components.NoiseReductionType.input()} | nil,
                   optional(:transcription) =>
-                    ExOpenAI.Components.AudioTranscriptionResponse.input(),
+                    ExOpenAI.Components.AudioTranscriptionResponse.input() | nil,
                   optional(:turn_detection) =>
                     %{
                       optional(:prefix_padding_ms) => integer(),
@@ -79,7 +78,8 @@ defmodule ExOpenAI.Components.RealtimeTranscriptionSessionCreateResponseGA do
               },
               optional(:expires_at) => integer(),
               required(:id) => String.t(),
-              optional(:include) => list(:"item.input_audio_transcription.logprobs" | String.t()),
+              optional(:include) =>
+                list(:"item.input_audio_transcription.logprobs" | String.t()) | nil,
               required(:object) => String.t(),
               required(:type) => :transcription | String.t()
             }

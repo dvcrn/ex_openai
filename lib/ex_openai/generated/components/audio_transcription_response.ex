@@ -6,7 +6,7 @@ defmodule ExOpenAI.Components.AudioTranscriptionResponse do
 
   ## Fields
 
-  * `:language` - **optional** - `String.t()`
+  * `:language` - **optional** - `String.t() | nil`
     The language of the input audio.
 
   * `:languages` - **optional** - `list(String.t())`
@@ -38,7 +38,7 @@ defmodule ExOpenAI.Components.AudioTranscriptionResponse do
   @type input() ::
           t()
           | %{
-              optional(:language) => String.t(),
+              optional(:language) => String.t() | nil,
               optional(:languages) => list(String.t()),
               optional(:model) =>
                 String.t()

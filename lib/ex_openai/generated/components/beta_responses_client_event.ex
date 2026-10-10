@@ -5,12 +5,14 @@ defmodule ExOpenAI.Components.BetaResponsesClientEvent do
 
   ## Type
 
-  `ExOpenAI.Components.BetaResponsesClientEventResponseCreate.t() | ExOpenAI.Components.BetaResponseInjectEvent.t()`
+  `ExOpenAI.Components.BetaResponsesClientEventResponseCreate.t() | ExOpenAI.Components.BetaResponseSteerEvent.t() | ExOpenAI.Components.BetaResponseInjectEvent.t()`
   """
   @type t() ::
-          ExOpenAI.Components.BetaResponsesClientEventResponseCreate.t()
+          (ExOpenAI.Components.BetaResponsesClientEventResponseCreate.t()
+           | ExOpenAI.Components.BetaResponseSteerEvent.t())
           | ExOpenAI.Components.BetaResponseInjectEvent.t()
   @type input() ::
-          ExOpenAI.Components.BetaResponsesClientEventResponseCreate.input()
+          (ExOpenAI.Components.BetaResponsesClientEventResponseCreate.input()
+           | ExOpenAI.Components.BetaResponseSteerEvent.input())
           | ExOpenAI.Components.BetaResponseInjectEvent.input()
 end

@@ -4,6 +4,8 @@ defmodule ExOpenAI.Files do
   """
   (
     @doc """
+    List files
+
     Returns a list of files.
 
     ## Options
@@ -68,6 +70,8 @@ defmodule ExOpenAI.Files do
 
   (
     @doc """
+    Upload file
+
     Upload a file that can be used across various endpoints. Individual files
     can be up to 512 MB, and each project can store up to 2.5 TB of files in
     total. There is no organization-wide storage limit. Uploads to this
@@ -75,18 +79,18 @@ defmodule ExOpenAI.Files do
     user.
 
     - The Assistants API supports files up to 2 million tokens and of specific
-      file types. See the [Assistants Tools guide](https://platform.openai.com/docs/assistants/tools) for
+      file types. See the [Assistants Tools guide](https://developers.openai.com/api/docs/guides/tools) for
       details.
     - The Fine-tuning API only supports `.jsonl` files. The input also has
       certain required formats for fine-tuning
-      [chat](https://platform.openai.com/docs/api-reference/fine-tuning/chat-input) or
-      [completions](https://platform.openai.com/docs/api-reference/fine-tuning/completions-input) models.
+      [chat](https://developers.openai.com/api/docs/guides/supervised-fine-tuning#formatting-your-data) or
+      [completions](https://developers.openai.com/api/docs/guides/supervised-fine-tuning#formatting-your-data) models.
     - The Batch API only supports `.jsonl` files up to 200 MB in size. The input
       also has a specific required
-      [format](https://platform.openai.com/docs/api-reference/batch/request-input).
+      [format](https://developers.openai.com/api/docs/guides/batch#1-prepare-your-batch-file).
     - For Retrieval or `file_search` ingestion, upload files here first. If
       you need to attach multiple uploaded files to the same vector store, use
-      [`/vector_stores/{vector_store_id}/file_batches`](https://platform.openai.com/docs/api-reference/vector-stores-file-batches/createBatch)
+      [`/vector_stores/{vector_store_id}/file_batches`](https://developers.openai.com/api/reference/resources/vector_stores/subresources/file_batches/methods/create)
       instead of attaching them one by one. Vector store attachment has separate
       limits from file upload, including 2,000 attached files per minute per
       organization.
@@ -160,6 +164,8 @@ defmodule ExOpenAI.Files do
 
   (
     @doc """
+    Delete file
+
     Delete a file and remove it from all vector stores.
 
     ## Parameters
@@ -206,6 +212,8 @@ defmodule ExOpenAI.Files do
 
   (
     @doc """
+    Retrieve file
+
     Returns information about a specific file.
 
     ## Parameters
@@ -252,7 +260,9 @@ defmodule ExOpenAI.Files do
 
   (
     @doc """
-    Returns the contents of the specified file.
+    Retrieve file content
+
+    Returns a response containing the contents of the specified file.
 
     ## Parameters
 
@@ -262,7 +272,7 @@ defmodule ExOpenAI.Files do
     (
       @type download_file_opt() :: ExOpenAI.request_option()
       @spec download_file(file_id :: String.t(), opts :: [download_file_opt()]) ::
-              {:ok, String.t()} | {:error, any()}
+              {:ok, binary()} | {:error, any()}
     )
 
     def download_file(file_id, opts \\ []) do
@@ -280,7 +290,7 @@ defmodule ExOpenAI.Files do
       convert_response = fn response ->
         ExOpenAI.Codegen.ResponseConverter.convert_response(
           response,
-          %ExOpenAI.Codegen.DocsParser.Schema{type: "string"}
+          %ExOpenAI.Codegen.DocsParser.Schema{type: "string", format: "binary"}
         )
       end
 

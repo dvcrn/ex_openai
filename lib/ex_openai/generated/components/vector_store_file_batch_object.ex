@@ -15,16 +15,16 @@ defmodule ExOpenAI.Components.VectorStoreFileBatchObject do
   * `:id` - **required** - `String.t()`
     The identifier, which can be referenced in API endpoints.
 
-  * `:object` - **required** - `:"vector_store.files_batch"`
+  * `:object` - **required** - `:"vector_store.file_batch"`
     The object type, which is always `vector_store.file_batch`.
-    Allowed values: `"vector_store.files_batch"`
+    Allowed values: `"vector_store.file_batch"`
 
   * `:status` - **required** - `:in_progress | :completed | :cancelled | :failed`
     The status of the vector store files batch, which can be either `in_progress`, `completed`, `cancelled` or `failed`.
     Allowed values: `"in_progress"`, `"completed"`, `"cancelled"`, `"failed"`
 
   * `:vector_store_id` - **required** - `String.t()`
-    The ID of the [vector store](https://platform.openai.com/docs/api-reference/vector-stores/object) that the [File](https://platform.openai.com/docs/api-reference/files) is attached to.
+    The ID of the [vector store](https://developers.openai.com/api/reference/resources/vector_stores) that the [File](https://developers.openai.com/api/reference/resources/files) is attached to.
   """
   @type t() :: %{
           __struct__: __MODULE__,
@@ -37,7 +37,7 @@ defmodule ExOpenAI.Components.VectorStoreFileBatchObject do
             required(:total) => integer()
           },
           id: String.t(),
-          object: :"vector_store.files_batch",
+          object: :"vector_store.file_batch",
           status: ((:in_progress | :completed) | :cancelled) | :failed,
           vector_store_id: String.t()
         }
@@ -54,7 +54,7 @@ defmodule ExOpenAI.Components.VectorStoreFileBatchObject do
                 required(:total) => integer()
               },
               required(:id) => String.t(),
-              required(:object) => :"vector_store.files_batch" | String.t(),
+              required(:object) => :"vector_store.file_batch" | String.t(),
               required(:status) =>
                 (((:in_progress | :completed) | :cancelled) | :failed) | String.t(),
               required(:vector_store_id) => String.t()

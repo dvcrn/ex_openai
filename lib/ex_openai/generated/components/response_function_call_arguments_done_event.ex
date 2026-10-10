@@ -12,9 +12,6 @@ defmodule ExOpenAI.Components.ResponseFunctionCallArgumentsDoneEvent do
   * `:item_id` - **required** - `String.t()`
     The ID of the item.
 
-  * `:name` - **required** - `String.t()`
-    The name of the function that was called.
-
   * `:output_index` - **required** - `integer()`
     The index of the output item.
 
@@ -28,7 +25,6 @@ defmodule ExOpenAI.Components.ResponseFunctionCallArgumentsDoneEvent do
           __struct__: __MODULE__,
           arguments: String.t(),
           item_id: String.t(),
-          name: String.t(),
           output_index: integer(),
           sequence_number: integer(),
           type: :"response.function_call_arguments.done"
@@ -39,10 +35,9 @@ defmodule ExOpenAI.Components.ResponseFunctionCallArgumentsDoneEvent do
           | %{
               required(:arguments) => String.t(),
               required(:item_id) => String.t(),
-              required(:name) => String.t(),
               required(:output_index) => integer(),
               required(:sequence_number) => integer(),
               required(:type) => :"response.function_call_arguments.done" | String.t()
             }
-  defstruct [:arguments, :item_id, :name, :output_index, :sequence_number, :type]
+  defstruct [:arguments, :item_id, :output_index, :sequence_number, :type]
 end

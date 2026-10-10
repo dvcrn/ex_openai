@@ -16,6 +16,8 @@ defmodule ExOpenAI.Components.CreateChatCompletionResponse do
   * `:id` - **required** - `String.t()`
     A unique identifier for the chat completion.
 
+  * `:metadata` - **optional** - `ExOpenAI.Components.Metadata.t()`
+
   * `:model` - **required** - `String.t()`
     The model used for the chat completion.
 
@@ -53,6 +55,7 @@ defmodule ExOpenAI.Components.CreateChatCompletionResponse do
             }),
           created: integer(),
           id: String.t(),
+          metadata: ExOpenAI.Components.Metadata.t() | nil,
           model: String.t(),
           moderation: (ExOpenAI.Components.ChatCompletionModeration.t() | nil) | nil,
           object: :"chat.completion",
@@ -82,6 +85,7 @@ defmodule ExOpenAI.Components.CreateChatCompletionResponse do
                 }),
               required(:created) => integer(),
               required(:id) => String.t(),
+              optional(:metadata) => ExOpenAI.Components.Metadata.input(),
               required(:model) => String.t(),
               optional(:moderation) => ExOpenAI.Components.ChatCompletionModeration.input() | nil,
               required(:object) => :"chat.completion" | String.t(),
@@ -93,6 +97,7 @@ defmodule ExOpenAI.Components.CreateChatCompletionResponse do
     :choices,
     :created,
     :id,
+    :metadata,
     :model,
     :moderation,
     :object,
