@@ -92,7 +92,7 @@ defmodule ExOpenAI.Codegen.SchemaOverlayTest do
     end
   end
 
-  test "the bundled overlay applies cleanly", context do
+  test "the bundled overlay parses and applies", context do
     assert SchemaOverlay.apply!(
              context.raw,
              YamlElixir.read_from_file!("lib/ex_openai/docs/overlay.yaml")
